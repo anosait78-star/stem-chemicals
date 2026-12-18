@@ -1,0 +1,34 @@
+# STEM Chemicals website
+
+Next.js + Payload CMS + PostgreSQL. The full plan is in `../PLAN.md`, the design reference is `../index.html`.
+
+## Run it
+
+Needs pnpm 10 and Docker Desktop running. pnpm downloads the right Node version by itself.
+
+```powershell
+pnpm install
+Copy-Item .env.example .env   # first time only, then fill in PAYLOAD_SECRET
+pnpm db:up
+pnpm dev
+```
+
+| What | Where |
+|---|---|
+| Website | http://localhost:30000 |
+| Admin panel | http://localhost:30000/admin |
+| Test email inbox (Mailpit) | http://localhost:18025 |
+| PostgreSQL | 127.0.0.1:15432 |
+
+The first visit to `/admin` asks you to create the first user.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm build` | Production build |
+| `pnpm typecheck` / `pnpm lint` | Code checks |
+| `pnpm test:int` | Unit and integration tests (needs the database) |
+| `pnpm test:e2e` | Browser tests, in the installed Google Chrome |
+| `pnpm generate:types` | Run after changing collections |
+| `pnpm db:down` | Stop the database. Data is kept |

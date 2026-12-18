@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/* Dark mode follows the data-theme attribute on <html> */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Brand tokens, taken from the prototype (index.html) */
+:root {
+  --bg: #f6f8f4;
+  --surface: #ffffff;
+  --surface-2: #eef3ec;
+  --text: #14251a;
+  --muted: #5b6b60;
+  --border: #dde6da;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b140f;
+  --surface: #132019;
+  --surface-2: #192a20;
+  --text: #e5eee7;
+  --muted: #9db0a3;
+  --border: #25392d;
+}
+
+@theme inline {
+  --font-sans: 'Cairo Variable', system-ui, sans-serif;
+
+  --color-primary: #1f7a3a;
+  --color-primary-dark: #165529;
+  --color-secondary: #e0a526;
+  --color-leaf: #3dbe1c;
+  --color-whatsapp: #25d366;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+}
+
+@layer base {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+}

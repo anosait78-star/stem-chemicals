@@ -1,0 +1,30 @@
+# Local development services only. Production files live in deploy/ (phase 7).
+name: stem-chemicals
+
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193
+    environment:
+      POSTGRES_USER: stem
+      POSTGRES_PASSWORD: stem_local
+      POSTGRES_DB: stem
+    ports: # above 15000: Windows may reserve lower ones after a restart
+      - '127.0.0.1:15432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U stem -d stem']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports: # above 15000: Windows may reserve lower ones after a restart
+      - '127.0.0.1:15025:1025' # SMTP
+      - '127.0.0.1:18025:8025' # Inbox UI
+    mem_limit: 64m
+
+volumes:
+  pgdata:

@@ -1,0 +1,9 @@
+{
+  "site": {
+    "name": "STEM Chemicals",
+    "tagline": "Egyptian fertilizers, world-class quality, bigger harvests",
+    "description": "An Egyptian maker of granular, soluble and liquid fertilizers, with simple fertilization programs for Egypt's key crops."
+  },
+  "nav": { "switchLanguage": "عربي" },
+  "home": { "status": "Website under construction" }
+}

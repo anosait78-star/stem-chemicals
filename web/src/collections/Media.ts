@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { allow, anyone } from '@/access'
 import { groups, l } from '@/lib/labels'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 const webp = { formatOptions: { format: 'webp' as const }, withoutEnlargement: true }
 
@@ -27,6 +28,7 @@ export const Media: CollectionConfig = {
       { name: 'large', width: 1600, ...webp },
     ],
   },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     {
       name: 'alt',

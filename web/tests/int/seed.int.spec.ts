@@ -5,14 +5,14 @@ import { beforeAll, expect, it } from 'vitest'
 import config from '@/payload.config'
 import { seed } from '@/seed'
 
+import { clear } from '../helpers/clear'
+
 let payload: Payload
 let first: Record<string, number>
 
 beforeAll(async () => {
   payload = await getPayload({ config })
-  for (const collection of ['products', 'crops', 'deficiencies', 'distributors', 'posts', 'certificates'] as const) {
-    await payload.db.deleteMany({ collection, where: {} })
-  }
+  await clear(payload, ['products', 'crops', 'deficiencies', 'distributors', 'posts', 'certificates'])
   first = await seed(payload)
 })
 

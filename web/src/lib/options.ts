@@ -107,3 +107,10 @@ export const governorates = [
   option('northsinai', 'شمال سيناء', 'North Sinai'),
   option('southsinai', 'جنوب سيناء', 'South Sinai'),
 ]
+
+/** The label of one option, in one language */
+export const optionLabel = (
+  options: { value: string; label: { ar: string; en: string } }[],
+  value: string,
+  locale: 'ar' | 'en',
+) => options.find((o) => o.value === value)?.label[locale] ?? value

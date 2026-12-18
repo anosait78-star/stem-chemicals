@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import config from '@/payload.config'
 import type { Crop, User } from '@/payload-types'
 
+import { clear } from '../helpers/clear'
 import { tinyPdf } from '../helpers/pdf'
 
 let payload: Payload
@@ -18,9 +19,7 @@ beforeAll(async () => {
   payload = await getPayload({ config })
   expect(payload.db).toBeDefined()
   // Straight to the database: the hooks rightly refuse to remove the last admin
-  for (const collection of ['distributors', 'applications', 'crops', 'products', 'users'] as const) {
-    await payload.db.deleteMany({ collection, where: {} })
-  }
+  await clear(payload, ['distributors', 'applications', 'crops', 'products', 'users'])
   // The first account asks for "sales" but must become the admin
   admin = await payload.create({
     collection: 'users',

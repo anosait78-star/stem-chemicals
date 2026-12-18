@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { agronomistSavesDraftsOnly, reviewedContentAccess } from '@/access'
 import { demoField, publishedAtField, slugField } from '@/fields'
 import { groups, l } from '@/lib/labels'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
@@ -10,7 +11,11 @@ export const Posts: CollectionConfig = {
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'kind', 'publishedAt', '_status'], group: groups.content },
   defaultSort: '-publishedAt',
   access: reviewedContentAccess,
-  hooks: { beforeOperation: [agronomistSavesDraftsOnly] },
+  hooks: {
+    beforeOperation: [agronomistSavesDraftsOnly],
+    afterChange: [refreshAfterChange],
+    afterDelete: [refreshAfterDelete],
+  },
   versions: { drafts: true, maxPerDoc: 30 },
   fields: [
     slugField,

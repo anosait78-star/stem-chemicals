@@ -1,49 +1,211 @@
-@import 'tailwindcss';
+/* Tailwind utilities are available for new work. Its reset is left out, because site.css has its own. */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 
-/* Dark mode follows the data-theme attribute on <html> */
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-
-/* Brand tokens, taken from the prototype (index.html) */
-:root {
-  --bg: #f6f8f4;
-  --surface: #ffffff;
-  --surface-2: #eef3ec;
-  --text: #14251a;
-  --muted: #5b6b60;
-  --border: #dde6da;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-[data-theme='dark'] {
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b140f;
-  --surface: #132019;
-  --surface-2: #192a20;
-  --text: #e5eee7;
-  --muted: #9db0a3;
-  --border: #25392d;
 }
 
-@theme inline {
-  --font-sans: 'Cairo Variable', system-ui, sans-serif;
-
-  --color-primary: #1f7a3a;
-  --color-primary-dark: #165529;
-  --color-secondary: #e0a526;
-  --color-leaf: #3dbe1c;
-  --color-whatsapp: #25d366;
-
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
+body.site {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer base {
-  body {
-    background: var(--color-bg);
-    color: var(--color-text);
-    line-height: 1.75;
-  }
+body.locked {
+  overflow: hidden;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid var(--s);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -60px;
+  inset-inline-start: 12px;
+  z-index: 200;
+  padding: 8px 16px;
+  border-radius: 0 0 10px 10px;
+  background: var(--s);
+  color: #231a05;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Uploaded pictures take the place of the dashed boxes */
+.photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news .photo {
+  aspect-ratio: 16/9;
+  border-radius: 0;
+}
+
+.pc-top .photo {
+  aspect-ratio: 16/10;
+}
+
+.pd-vis .photo {
+  aspect-ratio: 1/1;
+}
+
+.story .photo {
+  aspect-ratio: 4/3;
+}
+
+.chair .photo {
+  aspect-ratio: 4/5;
+}
+
+.prose {
+  max-width: 760px;
+  margin-inline: auto;
+  font-size: 17.5px;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h2 {
+  font-size: 24px;
+}
+
+.prose h3 {
+  font-size: 20px;
+}
+
+.prose a {
+  color: var(--p);
+  text-decoration: underline;
+}
+
+[data-theme='dark'] .prose a {
+  color: #7fd69a;
+}
+
+.cert .ph,
+.cert .photo {
+  aspect-ratio: 4/3;
+  margin-top: 6px;
+}
+
+fieldset.fg {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+fieldset.fg legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.h1-like {
+  margin: 6px 0 0 !important;
+  font-size: clamp(22px, 3cqi, 32px) !important;
+  font-weight: 800;
+  opacity: 1 !important;
+}
+
+.pt0 > .wrap:first-child {
+  margin-top: 32px;
+}
+
+.top-aligned {
+  align-items: start;
+}
+
+.ibox .intro {
+  margin-bottom: 18px;
+}
+
+.schedule {
+  margin-top: 24px;
+}
+
+.centered {
+  justify-content: center;
+}
+
+.defs .def {
+  padding: 0;
+}
+
+.def .el {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.crop-hero {
+  margin-top: 14px;
+}
+
+.dgrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px;
+}
+
+.dcard h2 {
+  font-size: 18px;
+}
+
+.dcard p {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.dcard p .ic {
+  margin-top: 3px;
+}
+
+.dbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
 }

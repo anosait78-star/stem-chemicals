@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { allow, anyone, hiddenExcept } from '@/access'
 import { demoField, orderField } from '@/fields'
 import { groups, l } from '@/lib/labels'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 export const Certificates: CollectionConfig = {
   slug: 'certificates',
@@ -15,6 +16,7 @@ export const Certificates: CollectionConfig = {
   },
   defaultSort: 'order',
   access: { read: anyone, create: allow('admin'), update: allow('admin'), delete: allow('admin') },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     orderField,
     demoField,

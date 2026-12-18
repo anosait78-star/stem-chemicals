@@ -3,6 +3,7 @@ import type { GlobalConfig, TextField, TextFieldSingleValidation } from 'payload
 import { allow, anyone, hiddenExcept } from '@/access'
 import { linesField, locationField } from '@/fields'
 import { groups, l } from '@/lib/labels'
+import { refreshAfterGlobal } from '@/lib/revalidate'
 
 const internationalNumber: TextFieldSingleValidation = (value) =>
   /^\d{10,15}$/.test(value || '') ||
@@ -16,6 +17,7 @@ export const SiteSettings: GlobalConfig = {
   label: l('إعدادات الموقع', 'Site settings'),
   admin: { group: groups.system, hidden: hiddenExcept('admin') },
   access: { read: anyone, update: allow('admin') },
+  hooks: { afterChange: [refreshAfterGlobal] },
   fields: [
     {
       type: 'tabs',

@@ -4,6 +4,7 @@ import { agronomistSavesDraftsOnly, reviewedContentAccess } from '@/access'
 import { colorField, demoField, orderField, reviewedField, slugField } from '@/fields'
 import { groups, l } from '@/lib/labels'
 import { cropIcons, elements, needLevels, stages } from '@/lib/options'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 export const Crops: CollectionConfig = {
   slug: 'crops',
@@ -11,7 +12,11 @@ export const Crops: CollectionConfig = {
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'season', 'reviewed', '_status'], group: groups.content },
   defaultSort: 'order',
   access: reviewedContentAccess,
-  hooks: { beforeOperation: [agronomistSavesDraftsOnly] },
+  hooks: {
+    beforeOperation: [agronomistSavesDraftsOnly],
+    afterChange: [refreshAfterChange],
+    afterDelete: [refreshAfterDelete],
+  },
   versions: { drafts: true, maxPerDoc: 30 },
   fields: [
     slugField,

@@ -4,6 +4,7 @@ import { allow, allowField, hiddenExcept } from '@/access'
 import { demoField, locationField } from '@/fields'
 import { groups, l } from '@/lib/labels'
 import { distributorTypes, governorates } from '@/lib/options'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 const visibleOrStaff: Access = ({ req }) => (req.user ? true : { visible: { equals: true } })
 
@@ -32,6 +33,7 @@ export const Distributors: CollectionConfig = {
     update: allow('admin', 'sales'),
     delete: allow('admin'),
   },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     {
       name: 'visible',

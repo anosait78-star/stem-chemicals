@@ -4,6 +4,7 @@ import { agronomistSavesDraftsOnly, reviewedContentAccess } from '@/access'
 import { demoField, orderField, reviewedField, slugField } from '@/fields'
 import { groups, l } from '@/lib/labels'
 import { elements } from '@/lib/options'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 export const Deficiencies: CollectionConfig = {
   slug: 'deficiencies',
@@ -11,7 +12,11 @@ export const Deficiencies: CollectionConfig = {
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'element', 'reviewed', '_status'], group: groups.content },
   defaultSort: 'order',
   access: reviewedContentAccess,
-  hooks: { beforeOperation: [agronomistSavesDraftsOnly] },
+  hooks: {
+    beforeOperation: [agronomistSavesDraftsOnly],
+    afterChange: [refreshAfterChange],
+    afterDelete: [refreshAfterDelete],
+  },
   versions: { drafts: true, maxPerDoc: 30 },
   fields: [
     slugField,

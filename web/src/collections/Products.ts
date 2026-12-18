@@ -4,6 +4,7 @@ import { allow, publishedOrStaff } from '@/access'
 import { colorField, demoField, linesField, orderField, slugField } from '@/fields'
 import { groups, l } from '@/lib/labels'
 import { elementGroups, elements, forms, methods, stages, storageWarnings } from '@/lib/options'
+import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
 
 const onlyPdf = { mimeType: { equals: 'application/pdf' } }
 
@@ -19,6 +20,7 @@ export const Products: CollectionConfig = {
   defaultSort: 'order',
   access: { read: publishedOrStaff, create: allow('admin'), update: allow('admin'), delete: allow('admin') },
   versions: { drafts: true, maxPerDoc: 30 },
+  hooks: { afterChange: [refreshAfterChange], afterDelete: [refreshAfterDelete] },
   fields: [
     slugField,
     orderField,

@@ -1,46 +1,55 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
-import { DistributorList } from '@/components/DistributorList'
-import { DistributorBand, PageHead } from '@/components/ui'
-import { getDistributors, getSettings, pageLocale } from '@/lib/site'
+import { DistributorExplorer } from '@/components/DistributorExplorer'
+import { DistributorBand, PageHead, SectionHead } from '@/components/ui'
+import { Link } from '@/i18n/navigation'
+import { distributorSummaries } from '@/lib/distributors'
+import { governorates } from '@/lib/options'
+import { getSettings, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/distributors'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await pageLocale(params)
   const t = await getTranslations('ui')
-  return { title: t('nav_distributors'), description: t('dist_sub') }
+  return { title: t('dist_title'), description: t('dist_sub') }
 }
 
 export default async function DistributorsPage({ params }: Props) {
   const locale = await pageLocale(params)
   const [t, distributors, { stats }] = await Promise.all([
     getTranslations('ui'),
-    getDistributors(locale),
+    distributorSummaries(locale),
     getSettings(locale),
   ])
-  // Only what a visitor needs leaves the server
-  const list = distributors.flatMap(({ id, name, type, governorate, city, address, phone, whatsapp, location }) =>
-    typeof location?.lat === 'number' && typeof location.lng === 'number'
-      ? [
-          {
-            ...{ id, name, type, governorate, city, address, phone },
-            whatsapp: whatsapp || phone,
-            lat: location.lat,
-            lng: location.lng,
-          },
-        ]
-      : [],
-  )
+  const covered = governorates.flatMap((g) => {
+    const count = distributors.filter((d) => d.governorate === g.value).length
+    return count ? [{ slug: g.value, name: g.label[locale], count }] : []
+  })
+
   return (
     <>
-      <PageHead title={t('nav_distributors')} text={t('dist_sub')} />
+      <PageHead title={t('dist_title')} text={t('dist_sub')} />
       <section className="sec pt0">
         <div className="wrap">
-          <DistributorList distributors={list} />
+          <DistributorExplorer distributors={distributors} />
         </div>
       </section>
+      {covered.length > 0 && (
+        <section className="sec alt">
+          <div className="wrap">
+            <SectionHead title={t('by_gov')} />
+            <div className="crop-chips centered">
+              {covered.map(({ slug, name, count }) => (
+                <Link className="gov-chip" href={`/distributors/${slug}`} key={slug}>
+                  {name} <span className="badge b-p">{count}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <DistributorBand governorates={stats.governorates} />
     </>
   )

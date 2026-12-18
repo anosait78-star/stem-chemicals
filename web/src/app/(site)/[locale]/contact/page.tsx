@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 
+import { FactoryMap } from '@/components/FactoryMap'
+import { ContactForm } from '@/components/forms/ContactForm'
 import { Icon } from '@/components/Icon'
 import { PageHead } from '@/components/ui'
 import { mapsPlace, phoneLink, whatsappLink } from '@/lib/format'
@@ -38,15 +40,18 @@ function Item({ icon, label, children, href }: { icon: string; label: string; ch
 
 export default async function ContactPage({ params }: Props) {
   const locale = await pageLocale(params)
-  const [t, s] = await Promise.all([getTranslations('ui'), getSettings(locale)])
+  const [t, site, s] = await Promise.all([getTranslations('ui'), getTranslations('site'), getSettings(locale)])
   const { lat, lng } = s.location ?? {}
-  const map = typeof lat === 'number' && typeof lng === 'number' ? mapsPlace(lat, lng) : undefined
+  const place = typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : null
+  const map = place ? mapsPlace(place.lat, place.lng) : undefined
 
   return (
     <>
       <PageHead title={t('contact_title')} text={t('contact_sub')} />
       <section className="sec">
-        <div className="wrap g3">
+        <div className="wrap contact">
+          <div>
+            <div className="cinfo">
           <Item icon="phone" label={t('phone_l')} href={phoneLink(s.phone)}>
             <b className="ltr">{s.phone}</b>
           </Item>
@@ -70,6 +75,10 @@ export default async function ContactPage({ params }: Props) {
               <b>{s.hours}</b>
             </Item>
           )}
+            </div>
+            {place && <FactoryMap name={site('name')} address={s.address} {...place} />}
+          </div>
+          <ContactForm />
         </div>
       </section>
     </>

@@ -1,6 +1,6 @@
 import type { GlobalConfig, TextField, TextFieldSingleValidation } from 'payload'
 
-import { allow, anyone, hiddenExcept } from '@/access'
+import { allow, allowField, anyone, hiddenExcept } from '@/access'
 import { linesField, locationField } from '@/fields'
 import { groups, l } from '@/lib/labels'
 import { refreshAfterGlobal } from '@/lib/revalidate'
@@ -29,6 +29,18 @@ export const SiteSettings: GlobalConfig = {
             { name: 'hotline', type: 'text', label: l('الخط الساخن', 'Hotline') },
             { name: 'whatsapp', type: 'text', required: true, validate: internationalNumber, label: l('واتساب', 'WhatsApp') },
             { name: 'email', type: 'email', required: true, label: l('الإيميل', 'Email') },
+            {
+              name: 'salesEmail',
+              type: 'email',
+              label: l('إيميل استلام الطلبات', 'Email that receives requests'),
+              access: { read: allowField('admin') },
+              admin: {
+                description: l(
+                  'الطلبات والرسايل بتتبعت هنا. مش بيظهر في الموقع. لو فاضي بتتبعت للإيميل العام.',
+                  'Requests and messages go here. Never shown on the site. If empty, the public email is used.',
+                ),
+              },
+            },
             { name: 'address', type: 'text', localized: true, required: true, label: l('العنوان', 'Address') },
             { name: 'hours', type: 'text', localized: true, label: l('مواعيد العمل', 'Working hours') },
             locationField,

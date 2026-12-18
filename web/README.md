@@ -44,6 +44,14 @@ The first visit to `/admin` asks you to create the first user.
 
 Prototype content is marked as **demo data** in the panel. Nothing marked demo may remain at launch.
 
+## Forms
+
+`POST /api/forms/application | contact | quote` is the only way in from outside. It checks the origin, the size, a limit of
+10 tries per address every 10 minutes, a hidden trap field, the rules in `src/lib/forms.ts` (shared with the browser) and
+Cloudflare Turnstile. Emails go to "Email that receives requests" in Site settings. Locally they land in Mailpit.
+
+Accepting an application creates a hidden distributor. Sales set its place on the map, then make it visible.
+
 ## When you change collections
 
 `pnpm dev` updates the local database by itself. If it asks whether a column was created or renamed, answer in the terminal.

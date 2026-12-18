@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
+import { QuoteButton } from '@/components/forms/QuoteButton'
 import { Icon } from '@/components/Icon'
 import { CropChip, NutrientChip, PageHead, Picture, ProductCard, SectionHead, vars } from '@/components/ui'
 import { ELEMENTS } from '@/lib/elements'
@@ -82,6 +83,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
               <p className="desc">{product.description}</p>
               <div className="pd-actions">
+                <QuoteButton product={product.id} products={products.map(({ id, name }) => ({ id, name }))} />
                 <a
                   className="btn btn-wa btn-lg"
                   href={whatsappLink(settings.whatsapp, t('wa_product') + product.name)}

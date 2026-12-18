@@ -2,6 +2,7 @@ import { randomInt } from 'crypto'
 import type { CollectionConfig, TextFieldSingleValidation } from 'payload'
 
 import { allow, hiddenExcept } from '@/access'
+import { syncDistributor } from '@/lib/acceptApplication'
 import { groups, l } from '@/lib/labels'
 import { applicationStatuses, distributorTypes, governorates } from '@/lib/options'
 import { normalizeEgyptianMobile } from '@/lib/phone'
@@ -34,6 +35,7 @@ export const Applications: CollectionConfig = {
         return data
       },
     ],
+    afterChange: [syncDistributor],
   },
   fields: [
     {
@@ -44,7 +46,13 @@ export const Applications: CollectionConfig = {
       index: true,
       options: applicationStatuses,
       label: l('الحالة', 'Status'),
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: l(
+          'لما تختار "مقبول" بيتعمل موزع مخفي. افتحه من تحت، حدد مكانه، وعلّم "ظاهر على الخريطة".',
+          'Choosing "Accepted" creates a hidden distributor. Open it below, set its place, then make it visible.',
+        ),
+      },
     },
     {
       name: 'reference',
@@ -120,6 +128,14 @@ export const Applications: CollectionConfig = {
         { name: 'commercialRegister', type: 'upload', relationTo: 'documents', label: l('السجل التجاري', 'Commercial register') },
         { name: 'taxCard', type: 'upload', relationTo: 'documents', label: l('البطاقة الضريبية', 'Tax card') },
       ],
+    },
+    {
+      name: 'distributor',
+      type: 'join',
+      collection: 'distributors',
+      on: 'application',
+      label: l('الموزع على الخريطة', 'Distributor on the map'),
+      admin: { allowCreate: false, defaultColumns: ['name', 'visible', 'governorate'] },
     },
     { name: 'notes', type: 'textarea', maxLength: 2000, label: l('ملاحظات مقدم الطلب', 'Applicant notes') },
   ],

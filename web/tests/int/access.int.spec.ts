@@ -168,6 +168,68 @@ describe('sales', () => {
   })
 })
 
+describe('accepting an application', () => {
+  it('creates one hidden distributor, and hides it when the acceptance is taken back', async () => {
+    const application = await payload.create({
+      collection: 'applications',
+      data: {
+        fullName: 'منى',
+        company: 'شركة القبول',
+        type: 'agent',
+        governorate: 'luxor',
+        city: 'إسنا',
+        address: 'شارع المحطة',
+        mobile: '01112345678',
+        status: 'new',
+      },
+    })
+    const setStatus = (status: 'review' | 'accepted' | 'rejected') =>
+      payload.update({ collection: 'applications', id: application.id, data: { status }, ...as(sales) })
+    const find = async () =>
+      (await payload.find({ collection: 'distributors', where: { application: { equals: application.id } } })).docs
+
+    await setStatus('review')
+    expect(await find()).toHaveLength(0)
+    await setStatus('accepted')
+    const [distributor] = await find()
+    expect(distributor).toMatchObject({
+      name: 'شركة القبول',
+      type: 'agent',
+      governorate: 'luxor',
+      phone: '01112345678',
+      visible: false,
+    })
+    await payload.update({
+      collection: 'distributors',
+      id: distributor.id,
+      data: { visible: true, location: { lat: 25.29, lng: 32.55 } },
+      ...as(sales),
+    })
+    await setStatus('rejected')
+    expect((await find())[0].visible).toBe(false)
+    await setStatus('accepted')
+    expect(await find()).toHaveLength(1)
+  })
+
+  it('keeps the sales email private', async () => {
+    await payload.updateGlobal({
+      slug: 'site-settings',
+      data: {
+        salesEmail: 'private@test.example',
+        email: 'public@test.example',
+        phone: '1',
+        whatsapp: '201000000000',
+        address: 'a',
+        stats: { founded: 2001, years: 25, capacity: 1, governorates: 1 },
+      },
+    })
+    const read = (user: User | null) => payload.findGlobal({ slug: 'site-settings', ...as(user) })
+    expect((await read(admin)).salesEmail).toBe('private@test.example')
+    for (const user of [null, sales, agronomist]) expect((await read(user)).salesEmail).toBeUndefined()
+    expect((await read(null)).email).toBe('public@test.example')
+  })
+})
+
 describe('private documents', () => {
   const pdf = tinyPdf()
   const upload = (data: Buffer, name = 'سجل تجاري محمد.pdf') =>

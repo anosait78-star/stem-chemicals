@@ -83,7 +83,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    applications: {
+      distributor: 'distributors';
+    };
+  };
   collectionsSelect: {
     products: ProductsSelect<false> | ProductsSelect<true>;
     crops: CropsSelect<false> | CropsSelect<true>;
@@ -434,6 +438,9 @@ export interface Certificate {
  */
 export interface Application {
   id: number;
+  /**
+   * Choosing "Accepted" creates a hidden distributor. Open it below, set its place, then make it visible.
+   */
   status: 'new' | 'review' | 'accepted' | 'rejected';
   reference?: string | null;
   internalNotes?: string | null;
@@ -478,6 +485,11 @@ export interface Application {
   products?: (number | Product)[] | null;
   commercialRegister?: (number | null) | Document;
   taxCard?: (number | null) | Document;
+  distributor?: {
+    docs?: (number | Distributor)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   notes?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -500,55 +512,6 @@ export interface Document {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "messages".
- */
-export interface Message {
-  id: number;
-  handled?: boolean | null;
-  kind: 'contact' | 'quote';
-  name: string;
-  mobile: string;
-  email?: string | null;
-  subject?: string | null;
-  message?: string | null;
-  product?: (number | null) | Product;
-  tons?: number | null;
-  governorate?:
-    | (
-        | 'cairo'
-        | 'giza'
-        | 'alex'
-        | 'qalyubia'
-        | 'sharqia'
-        | 'dakahlia'
-        | 'gharbia'
-        | 'monufia'
-        | 'kafr'
-        | 'beheira'
-        | 'damietta'
-        | 'portsaid'
-        | 'ismailia'
-        | 'suez'
-        | 'faiyum'
-        | 'benisuef'
-        | 'minya'
-        | 'asyut'
-        | 'sohag'
-        | 'qena'
-        | 'luxor'
-        | 'aswan'
-        | 'redsea'
-        | 'newvalley'
-        | 'matrouh'
-        | 'northsinai'
-        | 'southsinai'
-      )
-    | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -603,12 +566,61 @@ export interface Distributor {
    */
   whatsapp?: string | null;
   /**
-   * In Google Maps, right-click the place and copy the two numbers.
+   * Click the place on the map, or type the two numbers from Google Maps.
    */
   location?: {
     lat?: number | null;
     lng?: number | null;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  handled?: boolean | null;
+  kind: 'contact' | 'quote';
+  name: string;
+  mobile: string;
+  email?: string | null;
+  subject?: string | null;
+  message?: string | null;
+  product?: (number | null) | Product;
+  tons?: number | null;
+  governorate?:
+    | (
+        | 'cairo'
+        | 'giza'
+        | 'alex'
+        | 'qalyubia'
+        | 'sharqia'
+        | 'dakahlia'
+        | 'gharbia'
+        | 'monufia'
+        | 'kafr'
+        | 'beheira'
+        | 'damietta'
+        | 'portsaid'
+        | 'ismailia'
+        | 'suez'
+        | 'faiyum'
+        | 'benisuef'
+        | 'minya'
+        | 'asyut'
+        | 'sohag'
+        | 'qena'
+        | 'luxor'
+        | 'aswan'
+        | 'redsea'
+        | 'newvalley'
+        | 'matrouh'
+        | 'northsinai'
+        | 'southsinai'
+      )
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -938,6 +950,7 @@ export interface ApplicationsSelect<T extends boolean = true> {
   products?: T;
   commercialRegister?: T;
   taxCard?: T;
+  distributor?: T;
   notes?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1129,10 +1142,14 @@ export interface SiteSetting {
   hotline?: string | null;
   whatsapp: string;
   email: string;
+  /**
+   * Requests and messages go here. Never shown on the site. If empty, the public email is used.
+   */
+  salesEmail?: string | null;
   address: string;
   hours?: string | null;
   /**
-   * In Google Maps, right-click the place and copy the two numbers.
+   * Click the place on the map, or type the two numbers from Google Maps.
    */
   location?: {
     lat?: number | null;
@@ -1196,6 +1213,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   hotline?: T;
   whatsapp?: T;
   email?: T;
+  salesEmail?: T;
   address?: T;
   hours?: T;
   location?:

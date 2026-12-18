@@ -416,7 +416,7 @@ textarea.inp{min-height:110px;resize:vertical}
 .pin-factory{background:#c0392b}
 .pin-new{box-shadow:0 0 0 5px rgba(224,165,38,.45),0 4px 10px rgba(0,0,0,.3)}
 .pop{font-family:'Cairo',sans-serif;min-width:220px}
-.pop h4{font-size:16px;margin:0 0 4px;font-weight:800}
+.pop h3{font-size:16px;margin:0 0 4px;font-weight:800}
 .pop p{margin:4px 0!important;font-size:13px;color:#555;display:flex;gap:6px;align-items:flex-start}
 .pop .ic{width:15px;height:15px;margin-top:3px}
 .pop .pbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
@@ -462,7 +462,7 @@ textarea.inp{min-height:110px;resize:vertical}
 .file .fn{font-size:13.5px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .file .ic{color:var(--p)}
 .side-box{padding:28px;position:sticky;top:96px}
-.side-box h3{font-size:19px;margin-bottom:16px}
+.side-box h2{font-size:19px;margin-bottom:16px}
 .steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s;display:flex;flex-direction:column;gap:14px}
 .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
 .steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--s);color:#231a05;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}

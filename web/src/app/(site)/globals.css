@@ -40,7 +40,7 @@ body.locked {
 
 .skip-link {
   position: fixed;
-  top: -60px;
+  top: -100px;
   inset-inline-start: 12px;
   z-index: 200;
   padding: 8px 16px;
@@ -208,4 +208,208 @@ fieldset.fg legend {
   gap: 8px;
   margin-top: auto;
   padding-top: 8px;
+}
+
+/* Forms */
+fieldset.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.field .err {
+  display: block;
+}
+
+.form-title {
+  margin-bottom: 20px !important;
+}
+
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.bot-check {
+  min-height: 65px;
+  margin: 20px 0 12px;
+}
+
+.form-problem {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 12px !important;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #d93a3a 10%, var(--surface));
+  color: #b32626;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .form-problem,
+[data-theme='dark'] .field .err,
+[data-theme='dark'] .req {
+  color: #ff9a9a;
+}
+
+.form-privacy {
+  margin-top: 12px !important;
+}
+
+.form-privacy a {
+  text-decoration: underline;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.file {
+  position: relative;
+}
+
+.file input {
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  cursor: pointer;
+}
+
+.file:focus-within,
+.success:focus {
+  outline: 3px solid var(--s);
+  outline-offset: 2px;
+}
+
+.side-box h2 + .steps {
+  margin-top: 0;
+}
+
+.side-box .list {
+  margin-bottom: 28px;
+}
+
+dialog.quote {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  color: var(--text);
+}
+
+dialog.quote::backdrop {
+  background: rgba(5, 15, 8, 0.55);
+}
+
+.quote-in {
+  position: relative;
+  padding: 28px;
+}
+
+.quote-in > h2 {
+  font-size: 22px;
+  padding-inline-end: 50px;
+}
+
+.quote-in > p {
+  margin-bottom: 20px;
+}
+
+/* Distributors */
+.dfilters.no-gov {
+  grid-template-columns: 1fr 1.6fr auto;
+}
+
+ul.dlist-in {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2.dlist-h {
+  font-size: 16px;
+}
+
+.ditem {
+  cursor: default;
+}
+
+.ditem button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ditem button b {
+  display: inline;
+  margin: 0;
+}
+
+.ditem .dlinks {
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.ditem .dlinks a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding-block: 4px;
+  color: var(--p);
+  font-weight: 700;
+}
+
+[data-theme='dark'] .ditem .dlinks a {
+  color: #7fd69a;
+}
+
+.gov-chip {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.gov-chip:hover {
+  border-color: var(--p);
+}
+
+.pop .pbtns.single {
+  grid-template-columns: 1fr;
+}
+
+/* Popups stay white in both themes */
+.pop {
+  color: #14251a;
+}
+
+@media (max-width: 640px) {
+  .dfilters.no-gov {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ci .link {
+  display: block;
 }

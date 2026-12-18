@@ -84,8 +84,8 @@ export const locationField: GroupField = {
   label: l('المكان على الخريطة', 'Map location'),
   admin: {
     description: l(
-      'من Google Maps: دوس كليك يمين على المكان وانسخ الرقمين.',
-      'In Google Maps, right-click the place and copy the two numbers.',
+      'دوس على الخريطة في مكان الموزع، أو اكتب الرقمين من Google Maps.',
+      'Click the place on the map, or type the two numbers from Google Maps.',
     ),
   },
   fields: [
@@ -95,6 +95,11 @@ export const locationField: GroupField = {
         coordinate('lat', 21, 32, 'خط العرض', 'Latitude'),
         coordinate('lng', 24, 37, 'خط الطول', 'Longitude'),
       ],
+    },
+    {
+      name: 'picker',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/LocationPicker#LocationPicker' } },
     },
   ],
 }

@@ -28,7 +28,23 @@ The first visit to `/admin` asks you to create the first user.
 |---|---|
 | `pnpm build` | Production build |
 | `pnpm typecheck` / `pnpm lint` | Code checks |
-| `pnpm test:int` | Unit and integration tests (needs the database) |
+| `pnpm test:int` | Unit and integration tests (needs `pnpm db:up`; uses its own `stem_test` database) |
 | `pnpm test:e2e` | Browser tests, in the installed Google Chrome |
 | `pnpm generate:types` | Run after changing collections |
+| `pnpm seed` | Load the prototype content. Safe to repeat: never changes existing content |
 | `pnpm db:down` | Stop the database. Data is kept |
+
+## Roles
+
+| Role | Can do |
+|---|---|
+| Admin | Everything. The first account created is always an admin |
+| Sales | Applications, messages, distributors and private documents |
+| Agronomist | Writes drafts of crops, deficiencies and posts. Only admins publish |
+
+Prototype content is marked as **demo data** in the panel. Nothing marked demo may remain at launch.
+
+## When you change collections
+
+`pnpm dev` updates the local database by itself. If it asks whether a column was created or renamed, answer in the terminal.
+Production needs migrations instead: they are created in phase 7.

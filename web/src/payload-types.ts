@@ -67,8 +67,17 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    products: Product;
+    crops: Crop;
+    deficiencies: Deficiency;
+    posts: Post;
+    certificates: Certificate;
+    applications: Application;
+    messages: Message;
+    distributors: Distributor;
+    documents: Document;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +85,17 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    crops: CropsSelect<false> | CropsSelect<true>;
+    deficiencies: DeficienciesSelect<false> | DeficienciesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    certificates: CertificatesSelect<false> | CertificatesSelect<true>;
+    applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
+    messages: MessagesSelect<false> | MessagesSelect<true>;
+    distributors: DistributorsSelect<false> | DistributorsSelect<true>;
+    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +105,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('ar' | 'en') | ('ar' | 'en')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: 'ar' | 'en';
   widgets: {
     collections: CollectionsWidget;
@@ -119,10 +141,485 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  /**
+   * Like urea-46. Do not change it after publishing, or old links will break.
+   */
+  slug: string;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
+  color: string;
+  featured?: boolean | null;
+  /**
+   * Untick once the data is real.
+   */
+  demo?: boolean | null;
+  name: string;
+  /**
+   * Like 46-0-0
+   */
+  grade: string;
+  description: string;
+  image?: (number | null) | Media;
+  nutrients: {
+    element: 'N' | 'P' | 'K' | 'S' | 'Ca' | 'Mg' | 'Zn' | 'Fe' | 'Mn' | 'B';
+    percent: number;
+    id?: string | null;
+  }[];
+  elementGroups: ('N' | 'P' | 'K' | 'micro')[];
+  form: 'granular' | 'powder' | 'liquid';
+  methods: ('soil' | 'foliar' | 'drip')[];
+  stages: ('planting' | 'growth' | 'flowering' | 'fruiting')[];
+  crops?: (number | Crop)[] | null;
+  packaging?: string | null;
+  usage?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  features?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  storage?: ('dry' | 'sun' | 'stack' | 'away' | 'kids' | 'oxid' | 'freeze')[] | null;
+  leaflet?: (number | null) | Media;
+  sds?: (number | null) | Media;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describe it simply. Google and screen readers rely on it.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crops".
+ */
+export interface Crop {
+  id: number;
+  /**
+   * Like urea-46. Do not change it after publishing, or old links will break.
+   */
+  slug: string;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
+  icon: 'wheat' | 'corn' | 'rice' | 'cotton' | 'potato' | 'tomato' | 'citrus' | 'grape' | 'beet';
+  color: string;
+  /**
+   * Until this is ticked, the page shows a notice that the content is preliminary.
+   */
+  reviewed?: boolean | null;
+  /**
+   * Untick once the data is real.
+   */
+  demo?: boolean | null;
+  name: string;
+  season: string;
+  intro: string;
+  image?: (number | null) | Media;
+  needs?:
+    | {
+        element: 'N' | 'P' | 'K' | 'S' | 'Ca' | 'Mg' | 'Zn' | 'Fe' | 'Mn' | 'B';
+        level: '1' | '2' | '3';
+        id?: string | null;
+      }[]
+    | null;
+  schedule?:
+    | {
+        stage: 'planting' | 'growth' | 'flowering' | 'fruiting';
+        /**
+         * Optional, like "Grain filling".
+         */
+        title?: string | null;
+        instructions: string;
+        products?: (number | Product)[] | null;
+        id?: string | null;
+      }[]
+    | null;
+  deficiencies?: (number | Deficiency)[] | null;
+  products?: (number | Product)[] | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "deficiencies".
+ */
+export interface Deficiency {
+  id: number;
+  /**
+   * Like urea-46. Do not change it after publishing, or old links will break.
+   */
+  slug: string;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
+  /**
+   * Until this is ticked, the page shows a notice that the content is preliminary.
+   */
+  reviewed?: boolean | null;
+  /**
+   * Untick once the data is real.
+   */
+  demo?: boolean | null;
+  title: string;
+  element: 'N' | 'P' | 'K' | 'S' | 'Ca' | 'Mg' | 'Zn' | 'Fe' | 'Mn' | 'B';
+  symptoms: string;
+  treatment?: string | null;
+  image?: (number | null) | Media;
+  products?: (number | Product)[] | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  /**
+   * Like urea-46. Do not change it after publishing, or old links will break.
+   */
+  slug: string;
+  publishedAt?: string | null;
+  /**
+   * Untick once the data is real.
+   */
+  demo?: boolean | null;
+  kind: 'article' | 'news';
+  title: string;
+  excerpt: string;
+  image?: (number | null) | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  products?: (number | Product)[] | null;
+  crops?: (number | Crop)[] | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certificates".
+ */
+export interface Certificate {
+  id: number;
+  /**
+   * Lower numbers come first.
+   */
+  order?: number | null;
+  /**
+   * Untick once the data is real.
+   */
+  demo?: boolean | null;
+  /**
+   * Like ISO 9001
+   */
+  code: string;
+  edition?: string | null;
+  validUntil?: string | null;
+  title: string;
+  description: string;
+  benefit?: string | null;
+  image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications".
+ */
+export interface Application {
+  id: number;
+  status: 'new' | 'review' | 'accepted' | 'rejected';
+  reference?: string | null;
+  internalNotes?: string | null;
+  fullName: string;
+  company: string;
+  type: 'distributor' | 'agent';
+  governorate:
+    | 'cairo'
+    | 'giza'
+    | 'alex'
+    | 'qalyubia'
+    | 'sharqia'
+    | 'dakahlia'
+    | 'gharbia'
+    | 'monufia'
+    | 'kafr'
+    | 'beheira'
+    | 'damietta'
+    | 'portsaid'
+    | 'ismailia'
+    | 'suez'
+    | 'faiyum'
+    | 'benisuef'
+    | 'minya'
+    | 'asyut'
+    | 'sohag'
+    | 'qena'
+    | 'luxor'
+    | 'aswan'
+    | 'redsea'
+    | 'newvalley'
+    | 'matrouh'
+    | 'northsinai'
+    | 'southsinai';
+  city: string;
+  address: string;
+  mobile: string;
+  email?: string | null;
+  yearsOfExperience?: number | null;
+  monthlyTons?: number | null;
+  hasWarehouse?: ('yes' | 'no') | null;
+  products?: (number | Product)[] | null;
+  commercialRegister?: (number | null) | Document;
+  taxCard?: (number | null) | Document;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  originalName?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  handled?: boolean | null;
+  kind: 'contact' | 'quote';
+  name: string;
+  mobile: string;
+  email?: string | null;
+  subject?: string | null;
+  message?: string | null;
+  product?: (number | null) | Product;
+  tons?: number | null;
+  governorate?:
+    | (
+        | 'cairo'
+        | 'giza'
+        | 'alex'
+        | 'qalyubia'
+        | 'sharqia'
+        | 'dakahlia'
+        | 'gharbia'
+        | 'monufia'
+        | 'kafr'
+        | 'beheira'
+        | 'damietta'
+        | 'portsaid'
+        | 'ismailia'
+        | 'suez'
+        | 'faiyum'
+        | 'benisuef'
+        | 'minya'
+        | 'asyut'
+        | 'sohag'
+        | 'qena'
+        | 'luxor'
+        | 'aswan'
+        | 'redsea'
+        | 'newvalley'
+        | 'matrouh'
+        | 'northsinai'
+        | 'southsinai'
+      )
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "distributors".
+ */
+export interface Distributor {
+  id: number;
+  /**
+   * Set the location first, then tick this.
+   */
+  visible?: boolean | null;
+  /**
+   * Untick once the data is real.
+   */
+  demo?: boolean | null;
+  application?: (number | null) | Application;
+  name: string;
+  type: 'distributor' | 'agent';
+  governorate:
+    | 'cairo'
+    | 'giza'
+    | 'alex'
+    | 'qalyubia'
+    | 'sharqia'
+    | 'dakahlia'
+    | 'gharbia'
+    | 'monufia'
+    | 'kafr'
+    | 'beheira'
+    | 'damietta'
+    | 'portsaid'
+    | 'ismailia'
+    | 'suez'
+    | 'faiyum'
+    | 'benisuef'
+    | 'minya'
+    | 'asyut'
+    | 'sohag'
+    | 'qena'
+    | 'luxor'
+    | 'aswan'
+    | 'redsea'
+    | 'newvalley'
+    | 'matrouh'
+    | 'northsinai'
+    | 'southsinai';
+  city: string;
+  address: string;
+  phone: string;
+  /**
+   * Leave empty if same as phone.
+   */
+  whatsapp?: string | null;
+  /**
+   * In Google Maps, right-click the place and copy the two numbers.
+   */
+  location?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
+  name: string;
+  role: 'admin' | 'sales' | 'agronomist';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -142,25 +639,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -187,12 +665,48 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'crops';
+        value: number | Crop;
+      } | null)
+    | ({
+        relationTo: 'deficiencies';
+        value: number | Deficiency;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'certificates';
+        value: number | Certificate;
+      } | null)
+    | ({
+        relationTo: 'applications';
+        value: number | Application;
+      } | null)
+    | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
+        relationTo: 'distributors';
+        value: number | Distributor;
+      } | null)
+    | ({
+        relationTo: 'documents';
+        value: number | Document;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -238,26 +752,255 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "products_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface ProductsSelect<T extends boolean = true> {
+  slug?: T;
+  order?: T;
+  color?: T;
+  featured?: T;
+  demo?: T;
+  name?: T;
+  grade?: T;
+  description?: T;
+  image?: T;
+  nutrients?:
     | T
     | {
+        element?: T;
+        percent?: T;
         id?: T;
-        createdAt?: T;
-        expiresAt?: T;
       };
+  elementGroups?: T;
+  form?: T;
+  methods?: T;
+  stages?: T;
+  crops?: T;
+  packaging?: T;
+  usage?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  features?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  storage?: T;
+  leaflet?: T;
+  sds?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crops_select".
+ */
+export interface CropsSelect<T extends boolean = true> {
+  slug?: T;
+  order?: T;
+  icon?: T;
+  color?: T;
+  reviewed?: T;
+  demo?: T;
+  name?: T;
+  season?: T;
+  intro?: T;
+  image?: T;
+  needs?:
+    | T
+    | {
+        element?: T;
+        level?: T;
+        id?: T;
+      };
+  schedule?:
+    | T
+    | {
+        stage?: T;
+        title?: T;
+        instructions?: T;
+        products?: T;
+        id?: T;
+      };
+  deficiencies?: T;
+  products?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "deficiencies_select".
+ */
+export interface DeficienciesSelect<T extends boolean = true> {
+  slug?: T;
+  order?: T;
+  reviewed?: T;
+  demo?: T;
+  title?: T;
+  element?: T;
+  symptoms?: T;
+  treatment?: T;
+  image?: T;
+  products?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  slug?: T;
+  publishedAt?: T;
+  demo?: T;
+  kind?: T;
+  title?: T;
+  excerpt?: T;
+  image?: T;
+  content?: T;
+  products?: T;
+  crops?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certificates_select".
+ */
+export interface CertificatesSelect<T extends boolean = true> {
+  order?: T;
+  demo?: T;
+  code?: T;
+  edition?: T;
+  validUntil?: T;
+  title?: T;
+  description?: T;
+  benefit?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "applications_select".
+ */
+export interface ApplicationsSelect<T extends boolean = true> {
+  status?: T;
+  reference?: T;
+  internalNotes?: T;
+  fullName?: T;
+  company?: T;
+  type?: T;
+  governorate?: T;
+  city?: T;
+  address?: T;
+  mobile?: T;
+  email?: T;
+  yearsOfExperience?: T;
+  monthlyTons?: T;
+  hasWarehouse?: T;
+  products?: T;
+  commercialRegister?: T;
+  taxCard?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  handled?: T;
+  kind?: T;
+  name?: T;
+  mobile?: T;
+  email?: T;
+  subject?: T;
+  message?: T;
+  product?: T;
+  tons?: T;
+  governorate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "distributors_select".
+ */
+export interface DistributorsSelect<T extends boolean = true> {
+  visible?: T;
+  demo?: T;
+  application?: T;
+  name?: T;
+  type?: T;
+  governorate?: T;
+  city?: T;
+  address?: T;
+  phone?: T;
+  whatsapp?: T;
+  location?:
+    | T
+    | {
+        lat?: T;
+        lng?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents_select".
+ */
+export interface DocumentsSelect<T extends boolean = true> {
+  originalName?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -276,6 +1019,65 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        large?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +1118,149 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  phone: string;
+  hotline?: string | null;
+  whatsapp: string;
+  email: string;
+  address: string;
+  hours?: string | null;
+  /**
+   * In Google Maps, right-click the place and copy the two numbers.
+   */
+  location?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    youtube?: string | null;
+    linkedin?: string | null;
+  };
+  stats: {
+    founded: number;
+    years: number;
+    capacity: number;
+    governorates: number;
+  };
+  about?: {
+    storyTitle?: string | null;
+    story?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    storyImage?: (number | null) | Media;
+    timeline?:
+      | {
+          year: number;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    vision?: string | null;
+    mission?: string | null;
+    chairman?: {
+      name?: string | null;
+      title?: string | null;
+      message?: string | null;
+      photo?: (number | null) | Media;
+    };
+    productionLines?:
+      | {
+          name: string;
+          text: string;
+          capacity: number;
+          icon: 'layers' | 'flask' | 'drop' | 'package';
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  phone?: T;
+  hotline?: T;
+  whatsapp?: T;
+  email?: T;
+  address?: T;
+  hours?: T;
+  location?:
+    | T
+    | {
+        lat?: T;
+        lng?: T;
+      };
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+        youtube?: T;
+        linkedin?: T;
+      };
+  stats?:
+    | T
+    | {
+        founded?: T;
+        years?: T;
+        capacity?: T;
+        governorates?: T;
+      };
+  about?:
+    | T
+    | {
+        storyTitle?: T;
+        story?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        storyImage?: T;
+        timeline?:
+          | T
+          | {
+              year?: T;
+              text?: T;
+              id?: T;
+            };
+        vision?: T;
+        mission?: T;
+        chairman?:
+          | T
+          | {
+              name?: T;
+              title?: T;
+              message?: T;
+              photo?: T;
+            };
+        productionLines?:
+          | T
+          | {
+              name?: T;
+              text?: T;
+              capacity?: T;
+              icon?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

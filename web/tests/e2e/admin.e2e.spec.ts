@@ -1,41 +1,51 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
+import { getPayload } from 'payload'
+
+import config from '../../src/payload.config.js'
 import { login } from '../helpers/login'
-import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
+import { tinyPdf } from '../helpers/pdf'
+import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
 
-test.describe('Admin Panel', () => {
-  let page: Page
+const base = 'http://localhost:30000'
 
-  test.beforeAll(async ({ browser }) => {
-    await seedTestUser()
+test.beforeAll(seedTestUser)
+test.afterAll(cleanupTestUser)
 
-    const context = await browser.newContext()
-    page = await context.newPage()
+test('admin can open every section', async ({ page }) => {
+  test.setTimeout(240_000) // each section compiles on first visit
+  await login({ page, user: testUser })
+  const sections = [
+    'products', 'crops', 'deficiencies', 'posts', 'certificates', 'applications',
+    'messages', 'distributors', 'documents', 'media', 'users',
+  ]
+  for (const section of sections) {
+    await page.goto(`${base}/admin/collections/${section}`)
+    await expect(page.locator('.collection-list')).toBeVisible()
+  }
+  await page.goto(`${base}/admin/globals/site-settings`)
+  await expect(page.locator('#field-phone')).toBeVisible()
+})
+
+test('private documents open for staff only', async ({ page, playwright }) => {
+  const payload = await getPayload({ config })
+  const data = tinyPdf()
+  const document = await payload.create({
+    collection: 'documents',
+    data: {},
+    file: { data, mimetype: 'application/pdf', name: 'tax-card.pdf', size: data.length },
+  })
+  const url = `${base}/api/documents/file/${document.filename}`
+  try {
+    const visitor = await playwright.request.newContext()
+    expect((await visitor.get(url)).status()).toBe(403)
+    expect((await visitor.get(`${base}/api/documents/${document.id}`)).status()).toBe(403)
+    expect((await visitor.get(`${base}/api/applications`)).status()).toBe(403)
 
     await login({ page, user: testUser })
-  })
-
-  test.afterAll(async () => {
-    await cleanupTestUser()
-  })
-
-  test('can navigate to dashboard', async () => {
-    await page.goto('http://localhost:30000/admin')
-    await expect(page).toHaveURL('http://localhost:30000/admin')
-    const dashboardArtifact = page.locator('span[title="Dashboard"]').first()
-    await expect(dashboardArtifact).toBeVisible()
-  })
-
-  test('can navigate to list view', async () => {
-    await page.goto('http://localhost:30000/admin/collections/users')
-    await expect(page).toHaveURL('http://localhost:30000/admin/collections/users')
-    const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
-    await expect(listViewArtifact).toBeVisible()
-  })
-
-  test('can navigate to edit view', async () => {
-    await page.goto('http://localhost:30000/admin/collections/users/create')
-    await expect(page).toHaveURL(/\/admin\/collections\/users\/[a-zA-Z0-9-_]+/)
-    const editViewArtifact = page.locator('input[name="email"]')
-    await expect(editViewArtifact).toBeVisible()
-  })
+    const opened = await page.request.get(url)
+    expect(opened.status()).toBe(200)
+    expect(Buffer.compare(await opened.body(), data)).toBe(0)
+  } finally {
+    await payload.delete({ collection: 'documents', id: document.id })
+  }
 })

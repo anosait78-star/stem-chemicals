@@ -1,0 +1,2569 @@
+{
+  "CONFIG": {
+    "name": {
+      "ar": "استيم كيميكالز",
+      "en": "STEM Chemicals"
+    },
+    "tagline": {
+      "ar": "سماد مصري بجودة عالمية لمحصول أوفر",
+      "en": "Egyptian fertilizers, world-class quality, bigger harvests"
+    },
+    "colors": {
+      "primary": "#1F7A3A",
+      "secondary": "#E0A526"
+    },
+    "whatsapp": "201000000000",
+    "phone": "+20 2 1234 5678",
+    "hotline": "19000",
+    "email": "info@stem-chemicals.example",
+    "address": {
+      "ar": "المنطقة الصناعية الثالثة، مدينة العاشر من رمضان، الشرقية، مصر",
+      "en": "Industrial Zone 3, 10th of Ramadan City, Sharqia, Egypt"
+    },
+    "hours": {
+      "ar": "السبت – الخميس: 8 الصبح – 5 العصر",
+      "en": "Sat – Thu: 8:00 AM – 5:00 PM"
+    },
+    "factory": {
+      "lat": 30.295,
+      "lng": 31.747
+    },
+    "stats": {
+      "years": 25,
+      "capacity": 250000,
+      "products": 12,
+      "governorates": 22
+    },
+    "social": {
+      "facebook": "#",
+      "instagram": "#",
+      "youtube": "#",
+      "linkedin": "#"
+    },
+    "founded": 2001
+  },
+  "PRODUCTS": [
+    {
+      "id": "urea-46",
+      "featured": true,
+      "color": "#1E88E5",
+      "grade": "46-0-0",
+      "name": {
+        "ar": "يوريا ستيم 46%",
+        "en": "STEM Urea 46%"
+      },
+      "nutrients": [
+        [
+          "N",
+          46
+        ]
+      ],
+      "elements": [
+        "N"
+      ],
+      "methods": [
+        "soil"
+      ],
+      "form": "granular",
+      "stages": [
+        "growth"
+      ],
+      "crops": [
+        "wheat",
+        "corn",
+        "rice",
+        "cotton",
+        "potato",
+        "sugarbeet"
+      ],
+      "packaging": {
+        "ar": "شيكارة 50 كجم مبطّنة ضد الرطوبة",
+        "en": "50 kg moisture-lined bag"
+      },
+      "desc": {
+        "ar": "أعلى نسبة نيتروجين. بتدّي النبات لون أخضر قوي وتزوّد التفريع والنمو الخضري.",
+        "en": "The highest nitrogen content. Gives plants a strong green color and boosts tillering and vegetative growth."
+      },
+      "usage": {
+        "ar": [
+          "تتنثر حوالين النباتات قبل الري على طول.",
+          "القمح والذرة: 75 – 100 كجم للفدان على دفعتين.",
+          "ما تتحطش على ورق مبلول علشان ما يتحرقش."
+        ],
+        "en": [
+          "Broadcast around plants right before irrigation.",
+          "Wheat & corn: 75–100 kg/feddan in two doses.",
+          "Do not apply on wet leaves to avoid burning."
+        ]
+      },
+      "features": {
+        "ar": [
+          "تركيز عالي 46% نيتروجين",
+          "حبيبات منتظمة سهلة النثر",
+          "بتدوب بسرعة وتوصل للنبات",
+          "أوفر سعر لكل وحدة نيتروجين"
+        ],
+        "en": [
+          "High 46% nitrogen",
+          "Uniform granules, easy to spread",
+          "Dissolves fast and reaches the plant",
+          "Best price per unit of nitrogen"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "stack",
+        "away"
+      ]
+    },
+    {
+      "id": "an-335",
+      "featured": false,
+      "color": "#1565C0",
+      "grade": "33.5-0-0",
+      "name": {
+        "ar": "نترات نشادر ستيم 33.5%",
+        "en": "STEM Ammonium Nitrate 33.5%"
+      },
+      "nutrients": [
+        [
+          "N",
+          33.5
+        ]
+      ],
+      "elements": [
+        "N"
+      ],
+      "methods": [
+        "soil"
+      ],
+      "form": "granular",
+      "stages": [
+        "growth",
+        "flowering"
+      ],
+      "crops": [
+        "wheat",
+        "corn",
+        "cotton",
+        "potato",
+        "citrus",
+        "grapes",
+        "sugarbeet"
+      ],
+      "packaging": {
+        "ar": "شيكارة 50 كجم",
+        "en": "50 kg bag"
+      },
+      "desc": {
+        "ar": "نيتروجين سريع المفعول بنوعين (نتراتي وأمونيومي)، مناسب لكل الأراضي ولأغلب المحاصيل.",
+        "en": "Fast-acting nitrogen in two forms (nitrate & ammonium), suits all soils and most crops."
+      },
+      "usage": {
+        "ar": [
+          "تتنثر قبل الري مباشرة.",
+          "القطن: 60 كجم نيتروجين للفدان على دفعتين.",
+          "الموالح: على 3 دفعات من فبراير لحد يونيو."
+        ],
+        "en": [
+          "Broadcast right before irrigation.",
+          "Cotton: 60 kg N/feddan in two doses.",
+          "Citrus: three doses from February to June."
+        ]
+      },
+      "features": {
+        "ar": [
+          "مفعول سريع ومستمر",
+          "مناسب للأراضي الجيرية والطينية",
+          "فقد قليل بالتطاير"
+        ],
+        "en": [
+          "Fast and lasting effect",
+          "Suits calcareous and clay soils",
+          "Low volatilization loss"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "oxid",
+        "stack",
+        "away"
+      ]
+    },
+    {
+      "id": "as-21",
+      "featured": false,
+      "color": "#3949AB",
+      "grade": "21-0-0 +24S",
+      "name": {
+        "ar": "سلفات نشادر ستيم 20.6%",
+        "en": "STEM Ammonium Sulfate 20.6%"
+      },
+      "nutrients": [
+        [
+          "N",
+          20.6
+        ],
+        [
+          "S",
+          24
+        ]
+      ],
+      "elements": [
+        "N"
+      ],
+      "methods": [
+        "soil"
+      ],
+      "form": "granular",
+      "stages": [
+        "planting",
+        "growth"
+      ],
+      "crops": [
+        "rice",
+        "potato",
+        "corn",
+        "sugarbeet",
+        "grapes",
+        "wheat"
+      ],
+      "packaging": {
+        "ar": "شيكارة 50 كجم",
+        "en": "50 kg bag"
+      },
+      "desc": {
+        "ar": "نيتروجين + كبريت. بيساعد في خفض قلوية الأرض وتحسين امتصاص العناصر. ممتاز للأرز والبطاطس.",
+        "en": "Nitrogen plus sulfur. Helps lower soil alkalinity and improves nutrient uptake. Great for rice and potatoes."
+      },
+      "usage": {
+        "ar": [
+          "تتحط مع تجهيز الأرض أو كدفعة أولى.",
+          "الأرز: على دفعتين بعد الشتل بأسبوعين وبعد شهر."
+        ],
+        "en": [
+          "Apply at land preparation or as a first dose.",
+          "Rice: two doses, 2 weeks and 1 month after transplanting."
+        ]
+      },
+      "features": {
+        "ar": [
+          "فيه 24% كبريت",
+          "بيقلل قلوية الأرض",
+          "مناسب للأراضي الملحية والجيرية"
+        ],
+        "en": [
+          "Contains 24% sulfur",
+          "Reduces soil alkalinity",
+          "Suits saline and calcareous soils"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "stack",
+        "away"
+      ]
+    },
+    {
+      "id": "ssp-15",
+      "featured": true,
+      "color": "#EF6C00",
+      "grade": "0-15-0",
+      "name": {
+        "ar": "سوبر فوسفات أحادي ستيم 15%",
+        "en": "STEM Single Superphosphate 15%"
+      },
+      "nutrients": [
+        [
+          "P",
+          15
+        ],
+        [
+          "Ca",
+          19
+        ],
+        [
+          "S",
+          11
+        ]
+      ],
+      "elements": [
+        "P"
+      ],
+      "methods": [
+        "soil"
+      ],
+      "form": "granular",
+      "stages": [
+        "planting"
+      ],
+      "crops": [
+        "wheat",
+        "corn",
+        "rice",
+        "cotton",
+        "potato",
+        "sugarbeet",
+        "citrus",
+        "grapes"
+      ],
+      "packaging": {
+        "ar": "شيكارة 50 كجم",
+        "en": "50 kg bag"
+      },
+      "desc": {
+        "ar": "الأساس في أي برنامج تسميد. فوسفور لجذور قوية، ومعاه كالسيوم وكبريت ببلاش.",
+        "en": "The base of every program. Phosphorus for strong roots, with free calcium and sulfur."
+      },
+      "usage": {
+        "ar": [
+          "يتحط مع تجهيز الأرض قبل الزراعة ويتقلّب في التربة.",
+          "القمح: 150 كجم للفدان. البطاطس: 300 كجم للفدان."
+        ],
+        "en": [
+          "Apply at land preparation and mix into the soil.",
+          "Wheat: 150 kg/feddan. Potato: 300 kg/feddan."
+        ]
+      },
+      "features": {
+        "ar": [
+          "جذور أقوى وبداية أحسن للنبات",
+          "فيه كالسيوم 19% وكبريت 11%",
+          "حبيبات ما بتتكتلش"
+        ],
+        "en": [
+          "Stronger roots, better start",
+          "Contains 19% calcium and 11% sulfur",
+          "Non-caking granules"
+        ]
+      },
+      "storage": [
+        "dry",
+        "stack",
+        "away"
+      ]
+    },
+    {
+      "id": "map-12-61",
+      "featured": false,
+      "color": "#F57C00",
+      "grade": "12-61-0",
+      "name": {
+        "ar": "فوسفات أحادي الأمونيوم ستيم MAP",
+        "en": "STEM Mono-Ammonium Phosphate (MAP)"
+      },
+      "nutrients": [
+        [
+          "N",
+          12
+        ],
+        [
+          "P",
+          61
+        ]
+      ],
+      "elements": [
+        "N",
+        "P"
+      ],
+      "methods": [
+        "drip",
+        "foliar"
+      ],
+      "form": "powder",
+      "stages": [
+        "planting",
+        "growth"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "citrus",
+        "grapes",
+        "corn",
+        "cotton"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "فوسفور عالي جداً بيدوب 100% في المية. مثالي في أول الزراعة مع التنقيط لتكوين جذور قوية.",
+        "en": "Very high phosphorus, 100% water-soluble. Ideal early on through drip for strong roots."
+      },
+      "usage": {
+        "ar": [
+          "مع التنقيط: 3 – 5 كجم للفدان مرتين في الأسبوع.",
+          "رش: 2 – 3 جرام لكل لتر مية."
+        ],
+        "en": [
+          "Drip: 3–5 kg/feddan twice a week.",
+          "Foliar: 2–3 g per liter of water."
+        ]
+      },
+      "features": {
+        "ar": [
+          "بيدوب 100% من غير رواسب",
+          "ما بيسدّش النقاطات",
+          "نسبة فوسفور 61%"
+        ],
+        "en": [
+          "100% soluble, no residue",
+          "Will not clog drippers",
+          "61% phosphorus"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids",
+        "away"
+      ]
+    },
+    {
+      "id": "sop-50",
+      "featured": true,
+      "color": "#8E24AA",
+      "grade": "0-0-50 +18S",
+      "name": {
+        "ar": "سلفات بوتاسيوم ستيم 50%",
+        "en": "STEM Potassium Sulfate 50%"
+      },
+      "nutrients": [
+        [
+          "K",
+          50
+        ],
+        [
+          "S",
+          18
+        ]
+      ],
+      "elements": [
+        "K"
+      ],
+      "methods": [
+        "soil",
+        "drip",
+        "foliar"
+      ],
+      "form": "powder",
+      "stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "potato",
+        "tomato",
+        "citrus",
+        "grapes",
+        "sugarbeet",
+        "cotton",
+        "wheat",
+        "corn",
+        "rice"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "بوتاسيوم عالي الجودة لتكبير الثمار وتحسين لونها وطعمها وزيادة نسبة السكر.",
+        "en": "High-quality potassium to enlarge fruits, improve color and taste, and raise sugar content."
+      },
+      "usage": {
+        "ar": [
+          "أرضي: 50 – 100 كجم للفدان في مرحلة الثمار.",
+          "تنقيط: 3 – 5 كجم للفدان كل رية.",
+          "رش: 5 جرام لكل لتر."
+        ],
+        "en": [
+          "Soil: 50–100 kg/feddan at fruiting.",
+          "Drip: 3–5 kg/feddan per irrigation.",
+          "Foliar: 5 g per liter."
+        ]
+      },
+      "features": {
+        "ar": [
+          "خالي من الكلور",
+          "ثمار أكبر ولون أحلى",
+          "بيزوّد مقاومة النبات للعطش والأمراض"
+        ],
+        "en": [
+          "Chloride-free",
+          "Bigger fruits, better color",
+          "Improves drought and disease tolerance"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids"
+      ]
+    },
+    {
+      "id": "kno3",
+      "featured": false,
+      "color": "#6A1B9A",
+      "grade": "13-0-46",
+      "name": {
+        "ar": "نترات بوتاسيوم ستيم",
+        "en": "STEM Potassium Nitrate"
+      },
+      "nutrients": [
+        [
+          "N",
+          13
+        ],
+        [
+          "K",
+          46
+        ]
+      ],
+      "elements": [
+        "N",
+        "K"
+      ],
+      "methods": [
+        "drip",
+        "foliar"
+      ],
+      "form": "powder",
+      "stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "citrus",
+        "grapes",
+        "cotton"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "بوتاسيوم ونيتروجين نتراتي سريع الامتصاص. مناسب للتزهير والعقد وتضخم الثمار.",
+        "en": "Potassium and fast-absorbed nitrate nitrogen. Great for flowering, fruit set and sizing."
+      },
+      "usage": {
+        "ar": [
+          "تنقيط: 3 – 5 كجم للفدان.",
+          "رش: 5 – 10 جرام لكل لتر قبل التزهير وبعد العقد."
+        ],
+        "en": [
+          "Drip: 3–5 kg/feddan.",
+          "Foliar: 5–10 g per liter before flowering and after set."
+        ]
+      },
+      "features": {
+        "ar": [
+          "بيدوب بسرعة وبالكامل",
+          "بيحسّن العقد وحجم الثمار",
+          "مناسب للصوب والزراعات المكشوفة"
+        ],
+        "en": [
+          "Fully and quickly soluble",
+          "Improves fruit set and size",
+          "For greenhouses and open fields"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "oxid",
+        "kids"
+      ]
+    },
+    {
+      "id": "npk-20",
+      "featured": true,
+      "color": "#2E7D32",
+      "grade": "20-20-20",
+      "name": {
+        "ar": "ستيم NPK متوازن + عناصر صغرى",
+        "en": "STEM Balanced NPK + TE"
+      },
+      "nutrients": [
+        [
+          "N",
+          20
+        ],
+        [
+          "P",
+          20
+        ],
+        [
+          "K",
+          20
+        ],
+        [
+          "Zn",
+          0.05
+        ],
+        [
+          "Fe",
+          0.1
+        ],
+        [
+          "Mn",
+          0.05
+        ],
+        [
+          "B",
+          0.02
+        ]
+      ],
+      "elements": [
+        "N",
+        "P",
+        "K",
+        "micro"
+      ],
+      "methods": [
+        "drip",
+        "foliar"
+      ],
+      "form": "powder",
+      "stages": [
+        "growth",
+        "flowering"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "citrus",
+        "grapes",
+        "corn",
+        "cotton",
+        "wheat"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم / عبوة 1 كجم",
+        "en": "25 kg bag / 1 kg pack"
+      },
+      "desc": {
+        "ar": "تركيبة متوازنة فيها كل اللي النبات محتاجه في مرحلة النمو، ومعاها عناصر صغرى مخلبية.",
+        "en": "A balanced formula with everything plants need during growth, plus chelated micronutrients."
+      },
+      "usage": {
+        "ar": [
+          "تنقيط: 3 – 4 كجم للفدان 3 مرات في الأسبوع.",
+          "رش: 2 – 3 جرام لكل لتر كل 10 – 15 يوم."
+        ],
+        "en": [
+          "Drip: 3–4 kg/feddan three times a week.",
+          "Foliar: 2–3 g per liter every 10–15 days."
+        ]
+      },
+      "features": {
+        "ar": [
+          "متوازن 20-20-20",
+          "فيه حديد وزنك ومنجنيز وبورون",
+          "بيدوب بالكامل"
+        ],
+        "en": [
+          "Balanced 20-20-20",
+          "Includes iron, zinc, manganese, boron",
+          "Fully soluble"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids"
+      ]
+    },
+    {
+      "id": "npk-k",
+      "featured": false,
+      "color": "#558B2F",
+      "grade": "12-12-36",
+      "name": {
+        "ar": "ستيم NPK عالي البوتاسيوم",
+        "en": "STEM High-K NPK"
+      },
+      "nutrients": [
+        [
+          "N",
+          12
+        ],
+        [
+          "P",
+          12
+        ],
+        [
+          "K",
+          36
+        ]
+      ],
+      "elements": [
+        "N",
+        "P",
+        "K"
+      ],
+      "methods": [
+        "drip",
+        "foliar"
+      ],
+      "form": "powder",
+      "stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "grapes",
+        "citrus"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "مخصوص لمرحلة الثمار: بوتاسيوم عالي لتلوين الثمار وصلابتها وزيادة الوزن.",
+        "en": "Made for fruiting: high potassium for color, firmness and weight."
+      },
+      "usage": {
+        "ar": [
+          "تنقيط: 4 – 5 كجم للفدان مرتين في الأسبوع من بداية العقد.",
+          "رش: 3 جرام لكل لتر."
+        ],
+        "en": [
+          "Drip: 4–5 kg/feddan twice a week from fruit set.",
+          "Foliar: 3 g per liter."
+        ]
+      },
+      "features": {
+        "ar": [
+          "نسبة بوتاسيوم 36%",
+          "ثمار أتقل وأصلب",
+          "بيطوّل فترة التخزين بعد الحصاد"
+        ],
+        "en": [
+          "36% potassium",
+          "Heavier, firmer fruits",
+          "Longer post-harvest shelf life"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids"
+      ]
+    },
+    {
+      "id": "micro-chelate",
+      "featured": false,
+      "color": "#00897B",
+      "grade": "Fe·Zn·Mn",
+      "name": {
+        "ar": "ستيم ميكرو مخلبي (حديد + زنك + منجنيز)",
+        "en": "STEM Micro Chelate (Fe + Zn + Mn)"
+      },
+      "nutrients": [
+        [
+          "Fe",
+          6
+        ],
+        [
+          "Zn",
+          4
+        ],
+        [
+          "Mn",
+          3
+        ]
+      ],
+      "elements": [
+        "micro"
+      ],
+      "methods": [
+        "foliar",
+        "drip"
+      ],
+      "form": "liquid",
+      "stages": [
+        "growth",
+        "flowering"
+      ],
+      "crops": [
+        "citrus",
+        "grapes",
+        "tomato",
+        "potato",
+        "corn",
+        "rice",
+        "wheat",
+        "cotton",
+        "sugarbeet"
+      ],
+      "packaging": {
+        "ar": "جركن 1 لتر / 5 لتر / 20 لتر",
+        "en": "1 L / 5 L / 20 L jerrycan"
+      },
+      "desc": {
+        "ar": "عناصر صغرى مخلبية بتعالج الاصفرار وضعف النمو بسرعة، ومناسبة للأراضي الجيرية.",
+        "en": "Chelated micronutrients that quickly fix yellowing and weak growth; suits calcareous soils."
+      },
+      "usage": {
+        "ar": [
+          "رش: 1 – 1.5 مل لكل لتر مية.",
+          "تنقيط: 1 لتر للفدان كل 15 يوم."
+        ],
+        "en": [
+          "Foliar: 1–1.5 ml per liter.",
+          "Drip: 1 L/feddan every 15 days."
+        ]
+      },
+      "features": {
+        "ar": [
+          "مخلبي EDTA سريع الامتصاص",
+          "بيعالج الاصفرار في أيام",
+          "آمن على الأوراق"
+        ],
+        "en": [
+          "Fast-absorbed EDTA chelate",
+          "Fixes yellowing in days",
+          "Safe on leaves"
+        ]
+      },
+      "storage": [
+        "sun",
+        "freeze",
+        "kids",
+        "away"
+      ]
+    },
+    {
+      "id": "zinc-15",
+      "featured": false,
+      "color": "#00796B",
+      "grade": "Zn 15%",
+      "name": {
+        "ar": "زنك مخلبي ستيم 15%",
+        "en": "STEM Zinc Chelate 15%"
+      },
+      "nutrients": [
+        [
+          "Zn",
+          15
+        ]
+      ],
+      "elements": [
+        "micro"
+      ],
+      "methods": [
+        "foliar",
+        "drip"
+      ],
+      "form": "powder",
+      "stages": [
+        "planting",
+        "growth"
+      ],
+      "crops": [
+        "wheat",
+        "corn",
+        "rice",
+        "citrus",
+        "cotton"
+      ],
+      "packaging": {
+        "ar": "كيس 1 كجم",
+        "en": "1 kg pouch"
+      },
+      "desc": {
+        "ar": "زنك مركّز ضروري للقمح والذرة والأرز والموالح. بيمنع صغر الأوراق وتقزّم النبات.",
+        "en": "Concentrated zinc essential for wheat, corn, rice and citrus. Prevents small leaves and stunting."
+      },
+      "usage": {
+        "ar": [
+          "رش: 0.5 – 1 جرام لكل لتر مية.",
+          "تنقيط: 250 – 500 جرام للفدان."
+        ],
+        "en": [
+          "Foliar: 0.5–1 g per liter.",
+          "Drip: 250–500 g/feddan."
+        ]
+      },
+      "features": {
+        "ar": [
+          "زنك 15% مخلبي",
+          "بيدوب بالكامل",
+          "بيزوّد التفريع والمحصول"
+        ],
+        "en": [
+          "15% chelated zinc",
+          "Fully soluble",
+          "Increases tillering and yield"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids"
+      ]
+    },
+    {
+      "id": "cab-liquid",
+      "featured": false,
+      "color": "#0097A7",
+      "grade": "Ca 10% + B",
+      "name": {
+        "ar": "ستيم كالسيوم بورون سائل",
+        "en": "STEM Calcium Boron Liquid"
+      },
+      "nutrients": [
+        [
+          "Ca",
+          10
+        ],
+        [
+          "B",
+          0.5
+        ]
+      ],
+      "elements": [
+        "micro"
+      ],
+      "methods": [
+        "foliar"
+      ],
+      "form": "liquid",
+      "stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "citrus",
+        "grapes",
+        "cotton",
+        "sugarbeet"
+      ],
+      "packaging": {
+        "ar": "جركن 1 لتر / 5 لتر / 20 لتر",
+        "en": "1 L / 5 L / 20 L jerrycan"
+      },
+      "desc": {
+        "ar": "بيحسّن العقد ويقلل تساقط الزهور ويمنع تعفن طرف الثمرة وتشققها.",
+        "en": "Improves fruit set, reduces flower drop and prevents blossom-end rot and cracking."
+      },
+      "usage": {
+        "ar": [
+          "رش: 2 – 3 مل لكل لتر قبل التزهير وبعد العقد.",
+          "يتكرر كل 10 – 14 يوم."
+        ],
+        "en": [
+          "Foliar: 2–3 ml per liter before flowering and after set.",
+          "Repeat every 10–14 days."
+        ]
+      },
+      "features": {
+        "ar": [
+          "كالسيوم + بورون في عبوة واحدة",
+          "بيقلل تساقط العقد",
+          "ثمار أصلب وتخزين أطول"
+        ],
+        "en": [
+          "Calcium + boron in one pack",
+          "Reduces fruit drop",
+          "Firmer fruits, longer storage"
+        ]
+      },
+      "storage": [
+        "sun",
+        "freeze",
+        "kids",
+        "away"
+      ]
+    }
+  ],
+  "CROPS": [
+    {
+      "id": "wheat",
+      "icon": "wheat",
+      "color": "#C99A2E",
+      "name": {
+        "ar": "القمح",
+        "en": "Wheat"
+      },
+      "season": {
+        "ar": "شتوي · نوفمبر – مايو",
+        "en": "Winter · Nov – May"
+      },
+      "intro": {
+        "ar": "القمح محتاج نيتروجين كتير في أول حياته علشان التفريع، وفوسفور للجذور، وزنك علشان السنبلة تبقى كاملة.",
+        "en": "Wheat needs plenty of nitrogen early for tillering, phosphorus for roots, and zinc for full ears."
+      },
+      "needs": [
+        [
+          "N",
+          3
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          1
+        ],
+        [
+          "Zn",
+          2
+        ]
+      ],
+      "stageNames": {
+        "fruiting": {
+          "ar": "امتلاء الحبوب",
+          "en": "Grain filling"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "مع تجهيز الأرض: 150 كجم سوبر فوسفات للفدان + 50 كجم سلفات نشادر.",
+          "en": "At land prep: 150 kg superphosphate + 50 kg ammonium sulfate per feddan.",
+          "p": [
+            "ssp-15",
+            "as-21"
+          ]
+        },
+        "growth": {
+          "ar": "يوريا 100 كجم للفدان على دفعتين: مع رية المحاياة والرية التانية. رش زنك لو الورق صفّر.",
+          "en": "Urea 100 kg/feddan in two doses at the 1st and 2nd irrigations. Spray zinc if leaves yellow.",
+          "p": [
+            "urea-46",
+            "zinc-15"
+          ]
+        },
+        "flowering": {
+          "ar": "رشة NPK متوازن 1 كجم للفدان لتقوية النبات قبل طرد السنابل.",
+          "en": "Spray balanced NPK 1 kg/feddan to strengthen plants before heading.",
+          "p": [
+            "npk-20"
+          ]
+        },
+        "fruiting": {
+          "ar": "رشة سلفات بوتاسيوم 1 كجم للفدان علشان الحبة تمتلي ويزيد الوزن.",
+          "en": "Spray potassium sulfate 1 kg/feddan for fuller, heavier grains.",
+          "p": [
+            "sop-50"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "P",
+        "Zn",
+        "K"
+      ],
+      "products": [
+        "urea-46",
+        "ssp-15",
+        "as-21",
+        "zinc-15",
+        "npk-20",
+        "sop-50"
+      ]
+    },
+    {
+      "id": "corn",
+      "icon": "corn",
+      "color": "#E0A526",
+      "name": {
+        "ar": "الذرة",
+        "en": "Corn"
+      },
+      "season": {
+        "ar": "صيفي · مايو – سبتمبر",
+        "en": "Summer · May – Sep"
+      },
+      "intro": {
+        "ar": "الذرة من أكتر المحاصيل استهلاكاً للنيتروجين، وحساسة جداً لنقص الزنك.",
+        "en": "Corn is one of the heaviest nitrogen users and very sensitive to zinc deficiency."
+      },
+      "needs": [
+        [
+          "N",
+          3
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          2
+        ],
+        [
+          "Zn",
+          3
+        ]
+      ],
+      "stageNames": {
+        "fruiting": {
+          "ar": "امتلاء الكيزان",
+          "en": "Ear filling"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات 200 كجم للفدان + زنك مخلبي رش بدري بعد الإنبات.",
+          "en": "Superphosphate 200 kg/feddan + early zinc spray after emergence.",
+          "p": [
+            "ssp-15",
+            "zinc-15"
+          ]
+        },
+        "growth": {
+          "ar": "يوريا أو نترات نشادر: 120 كجم نيتروجين للفدان على 3 دفعات قبل الري.",
+          "en": "Urea or ammonium nitrate: 120 kg N/feddan in three doses before irrigation.",
+          "p": [
+            "urea-46",
+            "an-335"
+          ]
+        },
+        "flowering": {
+          "ar": "رش NPK متوازن + عناصر صغرى قبل ظهور النورة المذكرة.",
+          "en": "Spray balanced NPK + micronutrients before tasseling.",
+          "p": [
+            "npk-20",
+            "micro-chelate"
+          ]
+        },
+        "fruiting": {
+          "ar": "سلفات بوتاسيوم 50 كجم للفدان علشان الكيزان تمتلي.",
+          "en": "Potassium sulfate 50 kg/feddan for well-filled ears.",
+          "p": [
+            "sop-50"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "Zn",
+        "P",
+        "K"
+      ],
+      "products": [
+        "urea-46",
+        "an-335",
+        "ssp-15",
+        "zinc-15",
+        "npk-20",
+        "sop-50"
+      ]
+    },
+    {
+      "id": "rice",
+      "icon": "rice",
+      "color": "#8D9440",
+      "name": {
+        "ar": "الأرز",
+        "en": "Rice"
+      },
+      "season": {
+        "ar": "صيفي · مايو – أكتوبر",
+        "en": "Summer · May – Oct"
+      },
+      "intro": {
+        "ar": "الأرز بيحب النيتروجين الأمونيومي (سلفات النشادر)، ونقص الزنك من أشهر مشاكله في أراضي الدلتا.",
+        "en": "Rice prefers ammonium nitrogen (ammonium sulfate); zinc deficiency is a common Delta problem."
+      },
+      "needs": [
+        [
+          "N",
+          3
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          1
+        ],
+        [
+          "Zn",
+          3
+        ]
+      ],
+      "stageNames": {
+        "flowering": {
+          "ar": "طرد السنابل",
+          "en": "Heading"
+        },
+        "fruiting": {
+          "ar": "امتلاء الحبوب",
+          "en": "Grain filling"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات 150 كجم قبل الغمر + سلفات نشادر في الأرض الطينية.",
+          "en": "Superphosphate 150 kg before flooding + ammonium sulfate in clay soil.",
+          "p": [
+            "ssp-15",
+            "as-21"
+          ]
+        },
+        "growth": {
+          "ar": "سلفات نشادر أو يوريا على دفعتين: بعد الشتل بأسبوعين وبعد شهر. الزنك ضروري.",
+          "en": "Ammonium sulfate or urea in two doses: 2 weeks and 1 month after transplanting. Zinc is a must.",
+          "p": [
+            "as-21",
+            "urea-46",
+            "zinc-15"
+          ]
+        },
+        "flowering": {
+          "ar": "رش عناصر صغرى لتقليل العقم في السنابل.",
+          "en": "Spray micronutrients to reduce panicle sterility.",
+          "p": [
+            "micro-chelate"
+          ]
+        },
+        "fruiting": {
+          "ar": "رش بوتاسيوم لتحسين امتلاء الحبوب.",
+          "en": "Spray potassium to improve grain filling.",
+          "p": [
+            "sop-50"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "Zn",
+        "P",
+        "Fe"
+      ],
+      "products": [
+        "as-21",
+        "urea-46",
+        "ssp-15",
+        "zinc-15",
+        "micro-chelate",
+        "sop-50"
+      ]
+    },
+    {
+      "id": "cotton",
+      "icon": "cotton",
+      "color": "#7E8FA3",
+      "name": {
+        "ar": "القطن",
+        "en": "Cotton"
+      },
+      "season": {
+        "ar": "صيفي · مارس – سبتمبر",
+        "en": "Summer · Mar – Sep"
+      },
+      "intro": {
+        "ar": "القطن محتاج بوتاسيوم كويس لجودة التيلة، وبورون علشان يقلل تساقط اللوز.",
+        "en": "Cotton needs good potassium for fiber quality and boron to reduce boll shedding."
+      },
+      "needs": [
+        [
+          "N",
+          2
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          3
+        ],
+        [
+          "B",
+          2
+        ]
+      ],
+      "stageNames": {
+        "fruiting": {
+          "ar": "تكوين اللوز",
+          "en": "Boll development"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات 150 كجم للفدان مع الخدمة.",
+          "en": "Superphosphate 150 kg/feddan at land prep.",
+          "p": [
+            "ssp-15"
+          ]
+        },
+        "growth": {
+          "ar": "نترات نشادر 60 كجم نيتروجين على دفعتين قبل رية المحاياة والرية التانية.",
+          "en": "Ammonium nitrate 60 kg N in two doses before the 1st and 2nd irrigations.",
+          "p": [
+            "an-335"
+          ]
+        },
+        "flowering": {
+          "ar": "رش كالسيوم بورون ونترات بوتاسيوم لتحسين العقد وتقليل التساقط.",
+          "en": "Spray calcium-boron and potassium nitrate to improve set and reduce shedding.",
+          "p": [
+            "cab-liquid",
+            "kno3"
+          ]
+        },
+        "fruiting": {
+          "ar": "سلفات أو نترات بوتاسيوم لتحسين وزن اللوز وجودة التيلة.",
+          "en": "Potassium sulfate or nitrate for heavier bolls and better fiber.",
+          "p": [
+            "sop-50",
+            "kno3"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "K",
+        "B",
+        "Mg"
+      ],
+      "products": [
+        "ssp-15",
+        "an-335",
+        "kno3",
+        "sop-50",
+        "cab-liquid"
+      ]
+    },
+    {
+      "id": "potato",
+      "icon": "potato",
+      "color": "#A8743A",
+      "name": {
+        "ar": "البطاطس",
+        "en": "Potato"
+      },
+      "season": {
+        "ar": "عروتين · صيفي ونيلي",
+        "en": "Two seasons · Spring & Autumn"
+      },
+      "intro": {
+        "ar": "البطاطس محصول شرِه: فوسفور لتكوين الدرنات، وبوتاسيوم لتضخمها، وكالسيوم لجودتها.",
+        "en": "Potato is a heavy feeder: phosphorus for tuber set, potassium for sizing, calcium for quality."
+      },
+      "needs": [
+        [
+          "N",
+          2
+        ],
+        [
+          "P",
+          3
+        ],
+        [
+          "K",
+          3
+        ],
+        [
+          "Ca",
+          2
+        ]
+      ],
+      "stageNames": {
+        "flowering": {
+          "ar": "تكوين الدرنات",
+          "en": "Tuber initiation"
+        },
+        "fruiting": {
+          "ar": "تضخم الدرنات",
+          "en": "Tuber bulking"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات 300 كجم + سلفات نشادر 100 كجم مع التجهيز.",
+          "en": "Superphosphate 300 kg + ammonium sulfate 100 kg at land prep.",
+          "p": [
+            "ssp-15",
+            "as-21"
+          ]
+        },
+        "growth": {
+          "ar": "MAP و NPK متوازن مع التنقيط في أول 40 يوم لتقوية الجذور.",
+          "en": "MAP and balanced NPK via drip in the first 40 days for strong roots.",
+          "p": [
+            "map-12-61",
+            "npk-20"
+          ]
+        },
+        "flowering": {
+          "ar": "نترات بوتاسيوم + كالسيوم بورون مع بداية تكوين الدرنات.",
+          "en": "Potassium nitrate + calcium-boron at tuber initiation.",
+          "p": [
+            "kno3",
+            "cab-liquid"
+          ]
+        },
+        "fruiting": {
+          "ar": "سلفات بوتاسيوم 100 – 150 كجم للفدان على دفعات.",
+          "en": "Potassium sulfate 100–150 kg/feddan in split doses.",
+          "p": [
+            "sop-50",
+            "npk-k"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "P",
+        "K",
+        "Ca"
+      ],
+      "products": [
+        "ssp-15",
+        "as-21",
+        "map-12-61",
+        "npk-20",
+        "kno3",
+        "sop-50",
+        "npk-k",
+        "cab-liquid"
+      ]
+    },
+    {
+      "id": "tomato",
+      "icon": "tomato",
+      "color": "#D84315",
+      "name": {
+        "ar": "الطماطم",
+        "en": "Tomato"
+      },
+      "season": {
+        "ar": "على مدار السنة (صوب ومكشوف)",
+        "en": "All year (greenhouse & open field)"
+      },
+      "intro": {
+        "ar": "الطماطم محتاجة توازن بين النيتروجين والبوتاسيوم، والكالسيوم مهم جداً علشان تعفن الطرف.",
+        "en": "Tomatoes need balanced N and K; calcium is key against blossom-end rot."
+      },
+      "needs": [
+        [
+          "N",
+          2
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          3
+        ],
+        [
+          "Ca",
+          3
+        ]
+      ],
+      "schedule": {
+        "planting": {
+          "ar": "MAP مع التنقيط في أول أسبوعين بعد الشتل.",
+          "en": "MAP via drip for the first two weeks after transplanting.",
+          "p": [
+            "map-12-61"
+          ]
+        },
+        "growth": {
+          "ar": "NPK متوازن 20-20-20 مع التنقيط 3 مرات في الأسبوع + عناصر صغرى.",
+          "en": "Balanced NPK 20-20-20 via drip three times weekly + micronutrients.",
+          "p": [
+            "npk-20",
+            "micro-chelate"
+          ]
+        },
+        "flowering": {
+          "ar": "كالسيوم بورون رش كل 10 أيام لتحسين العقد.",
+          "en": "Calcium-boron spray every 10 days for better set.",
+          "p": [
+            "cab-liquid",
+            "npk-k"
+          ]
+        },
+        "fruiting": {
+          "ar": "NPK عالي البوتاسيوم ونترات بوتاسيوم لتلوين الثمار وصلابتها.",
+          "en": "High-K NPK and potassium nitrate for color and firmness.",
+          "p": [
+            "npk-k",
+            "kno3"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "K",
+        "Ca",
+        "B"
+      ],
+      "products": [
+        "map-12-61",
+        "npk-20",
+        "npk-k",
+        "kno3",
+        "cab-liquid",
+        "micro-chelate"
+      ]
+    },
+    {
+      "id": "citrus",
+      "icon": "citrus",
+      "color": "#F29F05",
+      "name": {
+        "ar": "الموالح",
+        "en": "Citrus"
+      },
+      "season": {
+        "ar": "معمّر · التسميد من فبراير",
+        "en": "Perennial · Feeding from Feb"
+      },
+      "intro": {
+        "ar": "الموالح بتعاني كتير من نقص الحديد والزنك في الأراضي الجيرية، ومحتاجة بوتاسيوم لحجم الثمرة.",
+        "en": "Citrus often suffers iron and zinc deficiency in calcareous soils and needs potassium for fruit size."
+      },
+      "needs": [
+        [
+          "N",
+          2
+        ],
+        [
+          "K",
+          2
+        ],
+        [
+          "Zn",
+          3
+        ],
+        [
+          "Fe",
+          3
+        ]
+      ],
+      "stageNames": {
+        "planting": {
+          "ar": "الخدمة الشتوية",
+          "en": "Winter care"
+        },
+        "growth": {
+          "ar": "دفعة الربيع",
+          "en": "Spring flush"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات مع السماد البلدي في الخدمة الشتوية.",
+          "en": "Superphosphate with manure during winter care.",
+          "p": [
+            "ssp-15"
+          ]
+        },
+        "growth": {
+          "ar": "نترات نشادر على 3 دفعات من فبراير لحد يونيو + رش حديد وزنك مخلبي.",
+          "en": "Ammonium nitrate in three doses Feb–Jun + chelated iron & zinc spray.",
+          "p": [
+            "an-335",
+            "micro-chelate",
+            "zinc-15"
+          ]
+        },
+        "flowering": {
+          "ar": "رش كالسيوم بورون لتقليل تساقط العقد.",
+          "en": "Calcium-boron spray to reduce fruit drop.",
+          "p": [
+            "cab-liquid"
+          ]
+        },
+        "fruiting": {
+          "ar": "سلفات بوتاسيوم لتكبير حجم الثمرة وتحسين اللون.",
+          "en": "Potassium sulfate for bigger fruit and better color.",
+          "p": [
+            "sop-50",
+            "kno3"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "Zn",
+        "Fe",
+        "Mg"
+      ],
+      "products": [
+        "an-335",
+        "ssp-15",
+        "micro-chelate",
+        "zinc-15",
+        "cab-liquid",
+        "sop-50",
+        "kno3"
+      ]
+    },
+    {
+      "id": "grapes",
+      "icon": "grape",
+      "color": "#7B3F8C",
+      "name": {
+        "ar": "العنب",
+        "en": "Grapes"
+      },
+      "season": {
+        "ar": "معمّر · من التقليم للقطف",
+        "en": "Perennial · Pruning to harvest"
+      },
+      "intro": {
+        "ar": "العنب محتاج بوتاسيوم عالي لزيادة السكر واللون، وبورون علشان العقد.",
+        "en": "Grapes need high potassium for sugar and color, and boron for fruit set."
+      },
+      "needs": [
+        [
+          "N",
+          2
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          3
+        ],
+        [
+          "B",
+          2
+        ]
+      ],
+      "stageNames": {
+        "planting": {
+          "ar": "بعد التقليم",
+          "en": "After pruning"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات مع السماد العضوي في الخدمة الشتوية.",
+          "en": "Superphosphate with organic manure during winter care.",
+          "p": [
+            "ssp-15"
+          ]
+        },
+        "growth": {
+          "ar": "MAP و NPK متوازن مع التنقيط بعد تفتح البراعم.",
+          "en": "MAP and balanced NPK via drip after bud break.",
+          "p": [
+            "map-12-61",
+            "npk-20"
+          ]
+        },
+        "flowering": {
+          "ar": "كالسيوم بورون وعناصر صغرى قبل التزهير لتحسين العقد.",
+          "en": "Calcium-boron and micronutrients before bloom for better set.",
+          "p": [
+            "cab-liquid",
+            "micro-chelate"
+          ]
+        },
+        "fruiting": {
+          "ar": "نترات وسلفات بوتاسيوم لتحسين الحجم والسكر واللون.",
+          "en": "Potassium nitrate & sulfate for size, sugar and color.",
+          "p": [
+            "kno3",
+            "sop-50",
+            "npk-k"
+          ]
+        }
+      },
+      "deficiency": [
+        "K",
+        "Mg",
+        "B",
+        "Fe"
+      ],
+      "products": [
+        "ssp-15",
+        "map-12-61",
+        "npk-20",
+        "cab-liquid",
+        "kno3",
+        "sop-50",
+        "npk-k"
+      ]
+    },
+    {
+      "id": "sugarbeet",
+      "icon": "beet",
+      "color": "#AD1457",
+      "name": {
+        "ar": "بنجر السكر",
+        "en": "Sugar beet"
+      },
+      "season": {
+        "ar": "شتوي · سبتمبر – مايو",
+        "en": "Winter · Sep – May"
+      },
+      "intro": {
+        "ar": "البنجر محتاج بوتاسيوم لرفع نسبة السكر، والبورون ضروري علشان يمنع تعفن القلب.",
+        "en": "Sugar beet needs potassium for sugar content; boron is vital against heart rot."
+      },
+      "needs": [
+        [
+          "N",
+          2
+        ],
+        [
+          "P",
+          2
+        ],
+        [
+          "K",
+          3
+        ],
+        [
+          "B",
+          3
+        ]
+      ],
+      "stageNames": {
+        "flowering": {
+          "ar": "تكوين الجذور",
+          "en": "Root formation"
+        },
+        "fruiting": {
+          "ar": "تضخم الجذور",
+          "en": "Root bulking"
+        }
+      },
+      "schedule": {
+        "planting": {
+          "ar": "سوبر فوسفات 150 كجم للفدان مع التجهيز.",
+          "en": "Superphosphate 150 kg/feddan at land prep.",
+          "p": [
+            "ssp-15"
+          ]
+        },
+        "growth": {
+          "ar": "يوريا 80 كجم نيتروجين على دفعتين: بعد الخف وبعد شهر.",
+          "en": "Urea 80 kg N in two doses: after thinning and a month later.",
+          "p": [
+            "urea-46"
+          ]
+        },
+        "flowering": {
+          "ar": "رش بورون ضروري لمنع تعفن القلب.",
+          "en": "Boron spray is essential to prevent heart rot.",
+          "p": [
+            "cab-liquid"
+          ]
+        },
+        "fruiting": {
+          "ar": "سلفات بوتاسيوم 50 كجم للفدان لرفع نسبة السكر.",
+          "en": "Potassium sulfate 50 kg/feddan to raise sugar content.",
+          "p": [
+            "sop-50"
+          ]
+        }
+      },
+      "deficiency": [
+        "N",
+        "K",
+        "B",
+        "Mg"
+      ],
+      "products": [
+        "ssp-15",
+        "urea-46",
+        "sop-50",
+        "cab-liquid",
+        "micro-chelate"
+      ]
+    }
+  ],
+  "DISTRIBUTORS": [
+    {
+      "id": "d1",
+      "type": "agent",
+      "gov": "beheira",
+      "name": {
+        "ar": "مؤسسة النيل للأسمدة",
+        "en": "Nile Fertilizers Est."
+      },
+      "city": {
+        "ar": "دمنهور",
+        "en": "Damanhour"
+      },
+      "address": {
+        "ar": "شارع الجمهورية، أمام موقف كفر الدوار",
+        "en": "El Gomhoreya St., opposite Kafr El Dawar station"
+      },
+      "phone": "01001234501",
+      "lat": 31.0341,
+      "lng": 30.4682
+    },
+    {
+      "id": "d2",
+      "type": "agent",
+      "gov": "dakahlia",
+      "name": {
+        "ar": "الدلتا للتوريدات الزراعية",
+        "en": "Delta Agri Supplies"
+      },
+      "city": {
+        "ar": "المنصورة",
+        "en": "Mansoura"
+      },
+      "address": {
+        "ar": "طريق المنصورة – جمصة، بجوار الجمعية الزراعية",
+        "en": "Mansoura–Gamasa Rd., next to the agri co-op"
+      },
+      "phone": "01001234502",
+      "lat": 31.0409,
+      "lng": 31.3785
+    },
+    {
+      "id": "d3",
+      "type": "distributor",
+      "gov": "sharqia",
+      "name": {
+        "ar": "الشرقية الخضراء",
+        "en": "Green Sharqia"
+      },
+      "city": {
+        "ar": "الزقازيق",
+        "en": "Zagazig"
+      },
+      "address": {
+        "ar": "شارع فاروق، القومية",
+        "en": "Farouk St., El Qawmeya"
+      },
+      "phone": "01001234503",
+      "lat": 30.5877,
+      "lng": 31.502
+    },
+    {
+      "id": "d4",
+      "type": "distributor",
+      "gov": "gharbia",
+      "name": {
+        "ar": "الغربية للمستلزمات الزراعية",
+        "en": "Gharbia Agri Inputs"
+      },
+      "city": {
+        "ar": "طنطا",
+        "en": "Tanta"
+      },
+      "address": {
+        "ar": "شارع البحر، بجوار بنك التنمية الزراعية",
+        "en": "El Bahr St., next to the Agricultural Bank"
+      },
+      "phone": "01001234504",
+      "lat": 30.7865,
+      "lng": 31.0004
+    },
+    {
+      "id": "d5",
+      "type": "agent",
+      "gov": "kafr",
+      "name": {
+        "ar": "الحصاد لتجارة الأسمدة",
+        "en": "Al Hasad Fertilizer Trading"
+      },
+      "city": {
+        "ar": "كفر الشيخ",
+        "en": "Kafr El Sheikh"
+      },
+      "address": {
+        "ar": "طريق دسوق، عند كوبري الجامعة",
+        "en": "Desouk Rd., at the University bridge"
+      },
+      "phone": "01001234505",
+      "lat": 31.1107,
+      "lng": 30.9388
+    },
+    {
+      "id": "d6",
+      "type": "distributor",
+      "gov": "monufia",
+      "name": {
+        "ar": "المنوفية الزراعية",
+        "en": "Monufia Agri"
+      },
+      "city": {
+        "ar": "شبين الكوم",
+        "en": "Shebin El Kom"
+      },
+      "address": {
+        "ar": "شارع جمال عبد الناصر",
+        "en": "Gamal Abdel Nasser St."
+      },
+      "phone": "01001234506",
+      "lat": 30.5594,
+      "lng": 31.0115
+    },
+    {
+      "id": "d7",
+      "type": "distributor",
+      "gov": "qalyubia",
+      "name": {
+        "ar": "القليوبية للتنمية الزراعية",
+        "en": "Qalyubia Agri Development"
+      },
+      "city": {
+        "ar": "بنها",
+        "en": "Banha"
+      },
+      "address": {
+        "ar": "شارع فريد ندا",
+        "en": "Farid Nada St."
+      },
+      "phone": "01001234507",
+      "lat": 30.466,
+      "lng": 31.1858
+    },
+    {
+      "id": "d8",
+      "type": "agent",
+      "gov": "giza",
+      "name": {
+        "ar": "الجيزة للمخصبات",
+        "en": "Giza Fertilizers"
+      },
+      "city": {
+        "ar": "العياط",
+        "en": "El Ayyat"
+      },
+      "address": {
+        "ar": "الطريق الزراعي، مدخل العياط",
+        "en": "Agricultural Rd., El Ayyat entrance"
+      },
+      "phone": "01001234508",
+      "lat": 29.619,
+      "lng": 31.257
+    },
+    {
+      "id": "d9",
+      "type": "distributor",
+      "gov": "faiyum",
+      "name": {
+        "ar": "الفيوم الخضراء",
+        "en": "Green Faiyum"
+      },
+      "city": {
+        "ar": "الفيوم",
+        "en": "Faiyum"
+      },
+      "address": {
+        "ar": "شارع الحرية، بجوار السواقي",
+        "en": "El Horreya St., near the water wheels"
+      },
+      "phone": "01001234509",
+      "lat": 29.3084,
+      "lng": 30.8428
+    },
+    {
+      "id": "d10",
+      "type": "distributor",
+      "gov": "benisuef",
+      "name": {
+        "ar": "بني سويف الزراعية",
+        "en": "Beni Suef Agri"
+      },
+      "city": {
+        "ar": "بني سويف",
+        "en": "Beni Suef"
+      },
+      "address": {
+        "ar": "شارع صلاح سالم",
+        "en": "Salah Salem St."
+      },
+      "phone": "01001234510",
+      "lat": 29.0661,
+      "lng": 31.0994
+    },
+    {
+      "id": "d11",
+      "type": "agent",
+      "gov": "minya",
+      "name": {
+        "ar": "الصعيد للأسمدة",
+        "en": "Upper Egypt Fertilizers"
+      },
+      "city": {
+        "ar": "المنيا",
+        "en": "Minya"
+      },
+      "address": {
+        "ar": "كورنيش النيل، أمام مبنى المحافظة",
+        "en": "Nile Corniche, opposite the governorate building"
+      },
+      "phone": "01001234511",
+      "lat": 28.1099,
+      "lng": 30.7503
+    },
+    {
+      "id": "d12",
+      "type": "distributor",
+      "gov": "asyut",
+      "name": {
+        "ar": "أسيوط للمستلزمات",
+        "en": "Asyut Supplies"
+      },
+      "city": {
+        "ar": "أسيوط",
+        "en": "Asyut"
+      },
+      "address": {
+        "ar": "شارع الجمهورية",
+        "en": "El Gomhoreya St."
+      },
+      "phone": "01001234512",
+      "lat": 27.1809,
+      "lng": 31.1837
+    },
+    {
+      "id": "d13",
+      "type": "distributor",
+      "gov": "sohag",
+      "name": {
+        "ar": "سوهاج الزراعية",
+        "en": "Sohag Agri"
+      },
+      "city": {
+        "ar": "سوهاج",
+        "en": "Sohag"
+      },
+      "address": {
+        "ar": "شارع الكورنيش الغربي",
+        "en": "West Corniche St."
+      },
+      "phone": "01001234513",
+      "lat": 26.5591,
+      "lng": 31.6957
+    },
+    {
+      "id": "d14",
+      "type": "agent",
+      "gov": "qena",
+      "name": {
+        "ar": "قنا للتوريدات الزراعية",
+        "en": "Qena Agri Supplies"
+      },
+      "city": {
+        "ar": "قنا",
+        "en": "Qena"
+      },
+      "address": {
+        "ar": "شارع 26 يوليو",
+        "en": "26 July St."
+      },
+      "phone": "01001234514",
+      "lat": 26.1551,
+      "lng": 32.716
+    },
+    {
+      "id": "d15",
+      "type": "distributor",
+      "gov": "ismailia",
+      "name": {
+        "ar": "الإسماعيلية الحديثة",
+        "en": "Modern Ismailia"
+      },
+      "city": {
+        "ar": "الإسماعيلية",
+        "en": "Ismailia"
+      },
+      "address": {
+        "ar": "طريق القصاصين الزراعي",
+        "en": "El Qassasin Agricultural Rd."
+      },
+      "phone": "01001234515",
+      "lat": 30.5965,
+      "lng": 32.2715
+    }
+  ],
+  "GOVERNORATES": [
+    {
+      "k": "cairo",
+      "name": {
+        "ar": "القاهرة",
+        "en": "Cairo"
+      },
+      "lat": 30.0444,
+      "lng": 31.2357
+    },
+    {
+      "k": "giza",
+      "name": {
+        "ar": "الجيزة",
+        "en": "Giza"
+      },
+      "lat": 30.0131,
+      "lng": 31.2089
+    },
+    {
+      "k": "alex",
+      "name": {
+        "ar": "الإسكندرية",
+        "en": "Alexandria"
+      },
+      "lat": 31.2001,
+      "lng": 29.9187
+    },
+    {
+      "k": "qalyubia",
+      "name": {
+        "ar": "القليوبية",
+        "en": "Qalyubia"
+      },
+      "lat": 30.466,
+      "lng": 31.1858
+    },
+    {
+      "k": "sharqia",
+      "name": {
+        "ar": "الشرقية",
+        "en": "Sharqia"
+      },
+      "lat": 30.5877,
+      "lng": 31.502
+    },
+    {
+      "k": "dakahlia",
+      "name": {
+        "ar": "الدقهلية",
+        "en": "Dakahlia"
+      },
+      "lat": 31.0409,
+      "lng": 31.3785
+    },
+    {
+      "k": "gharbia",
+      "name": {
+        "ar": "الغربية",
+        "en": "Gharbia"
+      },
+      "lat": 30.7865,
+      "lng": 31.0004
+    },
+    {
+      "k": "monufia",
+      "name": {
+        "ar": "المنوفية",
+        "en": "Monufia"
+      },
+      "lat": 30.5594,
+      "lng": 31.0115
+    },
+    {
+      "k": "kafr",
+      "name": {
+        "ar": "كفر الشيخ",
+        "en": "Kafr El Sheikh"
+      },
+      "lat": 31.1107,
+      "lng": 30.9388
+    },
+    {
+      "k": "beheira",
+      "name": {
+        "ar": "البحيرة",
+        "en": "Beheira"
+      },
+      "lat": 31.0341,
+      "lng": 30.4682
+    },
+    {
+      "k": "damietta",
+      "name": {
+        "ar": "دمياط",
+        "en": "Damietta"
+      },
+      "lat": 31.4165,
+      "lng": 31.8133
+    },
+    {
+      "k": "portsaid",
+      "name": {
+        "ar": "بورسعيد",
+        "en": "Port Said"
+      },
+      "lat": 31.2653,
+      "lng": 32.3019
+    },
+    {
+      "k": "ismailia",
+      "name": {
+        "ar": "الإسماعيلية",
+        "en": "Ismailia"
+      },
+      "lat": 30.5965,
+      "lng": 32.2715
+    },
+    {
+      "k": "suez",
+      "name": {
+        "ar": "السويس",
+        "en": "Suez"
+      },
+      "lat": 29.9668,
+      "lng": 32.5498
+    },
+    {
+      "k": "faiyum",
+      "name": {
+        "ar": "الفيوم",
+        "en": "Faiyum"
+      },
+      "lat": 29.3084,
+      "lng": 30.8428
+    },
+    {
+      "k": "benisuef",
+      "name": {
+        "ar": "بني سويف",
+        "en": "Beni Suef"
+      },
+      "lat": 29.0661,
+      "lng": 31.0994
+    },
+    {
+      "k": "minya",
+      "name": {
+        "ar": "المنيا",
+        "en": "Minya"
+      },
+      "lat": 28.1099,
+      "lng": 30.7503
+    },
+    {
+      "k": "asyut",
+      "name": {
+        "ar": "أسيوط",
+        "en": "Asyut"
+      },
+      "lat": 27.1809,
+      "lng": 31.1837
+    },
+    {
+      "k": "sohag",
+      "name": {
+        "ar": "سوهاج",
+        "en": "Sohag"
+      },
+      "lat": 26.5591,
+      "lng": 31.6957
+    },
+    {
+      "k": "qena",
+      "name": {
+        "ar": "قنا",
+        "en": "Qena"
+      },
+      "lat": 26.1551,
+      "lng": 32.716
+    },
+    {
+      "k": "luxor",
+      "name": {
+        "ar": "الأقصر",
+        "en": "Luxor"
+      },
+      "lat": 25.6872,
+      "lng": 32.6396
+    },
+    {
+      "k": "aswan",
+      "name": {
+        "ar": "أسوان",
+        "en": "Aswan"
+      },
+      "lat": 24.0889,
+      "lng": 32.8998
+    },
+    {
+      "k": "redsea",
+      "name": {
+        "ar": "البحر الأحمر",
+        "en": "Red Sea"
+      },
+      "lat": 27.2579,
+      "lng": 33.8116
+    },
+    {
+      "k": "newvalley",
+      "name": {
+        "ar": "الوادي الجديد",
+        "en": "New Valley"
+      },
+      "lat": 25.451,
+      "lng": 30.5466
+    },
+    {
+      "k": "matrouh",
+      "name": {
+        "ar": "مطروح",
+        "en": "Matrouh"
+      },
+      "lat": 31.3543,
+      "lng": 27.2373
+    },
+    {
+      "k": "northsinai",
+      "name": {
+        "ar": "شمال سيناء",
+        "en": "North Sinai"
+      },
+      "lat": 31.1316,
+      "lng": 33.7984
+    },
+    {
+      "k": "southsinai",
+      "name": {
+        "ar": "جنوب سيناء",
+        "en": "South Sinai"
+      },
+      "lat": 28.241,
+      "lng": 33.622
+    }
+  ],
+  "NEWS": [
+    {
+      "date": "2026-11-20",
+      "icon": "factory",
+      "title": {
+        "ar": "افتتاح خط إنتاج الأسمدة السائلة الجديد",
+        "en": "New liquid fertilizer line opens"
+      },
+      "text": {
+        "ar": "خط جديد بطاقة 30 ألف لتر في اليوم لإنتاج العناصر الصغرى المخلبية والكالسيوم بورون.",
+        "en": "A new 30,000 L/day line for chelated micronutrients and calcium-boron."
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "icon": "sprout",
+      "title": {
+        "ar": "ندوة إرشادية لمزارعي المنيا عن تسميد القمح",
+        "en": "Wheat fertilization workshop for Minya farmers"
+      },
+      "text": {
+        "ar": "مهندسينا الزراعيين قابلوا أكتر من 300 مزارع وشرحوا برنامج التسميد الصح للموسم الجديد.",
+        "en": "Our agronomists met 300+ farmers to explain the right program for the new season."
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "icon": "award",
+      "title": {
+        "ar": "تجديد شهادات الأيزو للسنة السادسة على التوالي",
+        "en": "ISO certificates renewed for the 6th year"
+      },
+      "text": {
+        "ar": "نجحنا في مراجعة شهادات ISO 9001 و14001 و45001 من غير أي ملاحظات جوهرية.",
+        "en": "We passed the ISO 9001, 14001 and 45001 audits with no major findings."
+      }
+    }
+  ],
+  "CERTS": [
+    {
+      "num": "9001",
+      "year": "2015",
+      "icon": "award",
+      "title": {
+        "ar": "نظام إدارة الجودة",
+        "en": "Quality Management System"
+      },
+      "text": {
+        "ar": "معناها إن كل خطوة في المصنع – من استلام الخامات لحد ما الشيكارة توصلك – ليها نظام مكتوب ومتراجع.",
+        "en": "Every step in the factory – from raw materials to the bag reaching you – follows a written, audited system."
+      },
+      "you": {
+        "ar": "كل شيكارة زي اللي قبلها: نفس النسب ونفس الجودة.",
+        "en": "Every bag is like the last: same analysis, same quality."
+      }
+    },
+    {
+      "num": "14001",
+      "year": "2015",
+      "icon": "eco",
+      "title": {
+        "ar": "نظام الإدارة البيئية",
+        "en": "Environmental Management System"
+      },
+      "text": {
+        "ar": "المصنع بيقلل الانبعاثات والمخلفات ويعيد استخدام المية، وبيحافظ على الأرض والبيئة حواليه.",
+        "en": "The plant cuts emissions and waste, recycles water and protects the surrounding environment."
+      },
+      "you": {
+        "ar": "سماد متصنّع بطريقة مسؤولة تحافظ على أرضك للأجيال الجاية.",
+        "en": "Fertilizer made responsibly to protect your land for future generations."
+      }
+    },
+    {
+      "num": "45001",
+      "year": "2018",
+      "icon": "helmet",
+      "title": {
+        "ar": "نظام السلامة والصحة المهنية",
+        "en": "Occupational Health & Safety"
+      },
+      "text": {
+        "ar": "بيئة شغل آمنة للعمال والمهندسين، وإجراءات واضحة للتعامل مع المواد الكيماوية بأمان.",
+        "en": "A safe workplace for workers and engineers, with clear procedures for handling chemicals safely."
+      },
+      "you": {
+        "ar": "شريك ملتزم ومستقر بيقدر يوفّر طلبك في معاده.",
+        "en": "A committed, stable partner that delivers your order on time."
+      }
+    }
+  ],
+  "PRODUCTION_LINES": [
+    {
+      "icon": "layers",
+      "cap": 150000,
+      "unit": "t",
+      "name": {
+        "ar": "خط الأسمدة المحببة",
+        "en": "Granular fertilizers line"
+      },
+      "text": {
+        "ar": "يوريا ونترات وسلفات نشادر وسوبر فوسفات بحبيبات منتظمة.",
+        "en": "Urea, ammonium nitrate & sulfate and superphosphate with uniform granules."
+      }
+    },
+    {
+      "icon": "flask",
+      "cap": 50000,
+      "unit": "t",
+      "name": {
+        "ar": "خط الأسمدة الذائبة",
+        "en": "Water-soluble line"
+      },
+      "text": {
+        "ar": "MAP ونترات وسلفات بوتاسيوم وتركيبات NPK للتنقيط والرش.",
+        "en": "MAP, potassium nitrate & sulfate and NPK blends for drip and foliar."
+      }
+    },
+    {
+      "icon": "drop",
+      "cap": 30000,
+      "unit": "t",
+      "name": {
+        "ar": "خط الأسمدة السائلة",
+        "en": "Liquid fertilizers line"
+      },
+      "text": {
+        "ar": "عناصر صغرى مخلبية وكالسيوم بورون في عبوات من 1 لـ 20 لتر.",
+        "en": "Chelated micronutrients and calcium-boron in 1–20 L packs."
+      }
+    },
+    {
+      "icon": "package",
+      "cap": 20000,
+      "unit": "t",
+      "name": {
+        "ar": "خط التعبئة والتغليف",
+        "en": "Bagging & packing line"
+      },
+      "text": {
+        "ar": "تعبئة أوتوماتيك بأوزان دقيقة وشكاير مبطنة ضد الرطوبة.",
+        "en": "Automatic bagging with accurate weights and moisture-lined bags."
+      }
+    }
+  ],
+  "DEFICIENCY": {
+    "N": {
+      "ar": "اصفرار الورق القديم (اللي تحت) الأول، والنبات بيبقى ضعيف وتفريعه قليل.",
+      "en": "Older (lower) leaves yellow first; plants are weak with few tillers."
+    },
+    "P": {
+      "ar": "لون الورق أخضر غامق مايل للبنفسجي، والجذور ضعيفة والنضج بيتأخر.",
+      "en": "Dark green to purplish leaves, weak roots and delayed maturity."
+    },
+    "K": {
+      "ar": "حواف الورق القديم بتصفّر وتتحرق، والثمار صغيرة وجودتها أقل.",
+      "en": "Edges of older leaves yellow and scorch; small, lower-quality fruits."
+    },
+    "Zn": {
+      "ar": "ورق صغير ومتزاحم، وخطوط صفرا بين العروق، والنبات قزم.",
+      "en": "Small, crowded leaves, yellow stripes between veins, stunted plants."
+    },
+    "Fe": {
+      "ar": "الورق الجديد (اللي فوق) بيصفّر والعروق تفضل خضرا.",
+      "en": "Young (top) leaves turn yellow while veins stay green."
+    },
+    "Ca": {
+      "ar": "تعفن طرف الثمرة، وموت القمم النامية.",
+      "en": "Blossom-end rot and dying growing tips."
+    },
+    "B": {
+      "ar": "تشوه الثمار وتشققها، وتساقط الزهور، وتعفن القلب في البنجر.",
+      "en": "Deformed, cracked fruits, flower drop and heart rot in beet."
+    },
+    "Mg": {
+      "ar": "اصفرار بين العروق في الورق القديم والعروق تفضل خضرا.",
+      "en": "Yellowing between veins on older leaves while veins stay green."
+    }
+  },
+  "ABOUT": {
+    "story_title": {
+      "ar": "من مصنع صغير لواحد من أكبر مصانع الأسمدة في مصر",
+      "en": "From a small plant to one of Egypt’s leading fertilizer makers"
+    },
+    "story_p1": {
+      "ar": "بدأنا سنة 2001 بخط إنتاج واحد في العاشر من رمضان، وكان هدفنا بسيط: سماد مصري بجودة مستورد وبسعر يناسب الفلاح.",
+      "en": "We started in 2001 with a single line in 10th of Ramadan City, with a simple goal: Egyptian fertilizer with imported quality at a farmer-friendly price."
+    },
+    "story_p2": {
+      "ar": "النهارده عندنا 4 خطوط إنتاج، ومعمل تحاليل معتمد، وشبكة موزعين بتغطي أغلب محافظات مصر، وفريق مهندسين زراعيين بيلفّوا على الغيطان علشان يسمعوا من المزارع نفسه.",
+      "en": "Today we run 4 production lines, an accredited lab, a distributor network covering most of Egypt, and agronomists who visit the fields to hear directly from farmers."
+    },
+    "tl1": {
+      "ar": "تأسيس المصنع وأول خط للأسمدة المحببة",
+      "en": "Plant founded with first granular line"
+    },
+    "tl2": {
+      "ar": "إطلاق خط الأسمدة الذائبة للتنقيط",
+      "en": "Water-soluble line for drip launched"
+    },
+    "tl3": {
+      "ar": "الحصول على شهادات الأيزو الثلاثة",
+      "en": "Three ISO certifications obtained"
+    },
+    "tl4": {
+      "ar": "افتتاح خط الأسمدة السائلة والمخلبية",
+      "en": "Liquid & chelate line opened"
+    },
+    "vision_t": {
+      "ar": "نكون الاختيار الأول للمزارع المصري والعربي في الأسمدة، وشريك حقيقي في زيادة إنتاجية الأرض.",
+      "en": "To be the first choice in fertilizers for Egyptian and Arab farmers, and a true partner in raising land productivity."
+    },
+    "mission_t": {
+      "ar": "نقدّم أسمدة بجودة ثابتة وأسعار عادلة، ومعاها إرشاد زراعي بسيط يساعد الفلاح ياخد أحسن محصول بأقل تكلفة.",
+      "en": "To deliver consistent-quality fertilizers at fair prices, with simple agronomic advice that helps farmers get the best yield at the lowest cost."
+    },
+    "chair_q": {
+      "ar": "من أول يوم كان إيماننا إن الفلاح المصري يستاهل سماد بنفس جودة أي سماد في العالم. كل شيكارة بتطلع من مصنعنا عليها اسمنا ووعدنا: جودة ثابتة، ونسب مضمونة، ودعم فني لحد ما المحصول يتحصد. وإحنا مكمّلين نكبر مع شركائنا الموزعين والمزارعين.",
+      "en": "From day one we believed Egyptian farmers deserve fertilizer as good as any in the world. Every bag leaving our plant carries our name and our promise: consistent quality, guaranteed analysis, and technical support until harvest. We keep growing with our distributors and farmers."
+    },
+    "chair_name": {
+      "ar": "م. [اسم رئيس مجلس الإدارة]",
+      "en": "Eng. [Chairman name]"
+    },
+    "chair_role": {
+      "ar": "رئيس مجلس الإدارة",
+      "en": "Chairman of the Board"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+import type { GlobalConfig, TextField, TextFieldSingleValidation } from 'payload'
+
+import { allow, anyone, hiddenExcept } from '@/access'
+import { linesField, locationField } from '@/fields'
+import { groups, l } from '@/lib/labels'
+
+const internationalNumber: TextFieldSingleValidation = (value) =>
+  /^\d{10,15}$/.test(value || '') ||
+  'أرقام بس بكود الدولة، زي 201000000000 · Digits only with country code'
+
+const httpsLink: TextFieldSingleValidation = (value) =>
+  !value || /^https:\/\//.test(value) || 'الرابط لازم يبدأ بـ https · The link must start with https'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: l('إعدادات الموقع', 'Site settings'),
+  admin: { group: groups.system, hidden: hiddenExcept('admin') },
+  access: { read: anyone, update: allow('admin') },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: l('التواصل', 'Contact'),
+          fields: [
+            { name: 'phone', type: 'text', required: true, label: l('التليفون', 'Phone') },
+            { name: 'hotline', type: 'text', label: l('الخط الساخن', 'Hotline') },
+            { name: 'whatsapp', type: 'text', required: true, validate: internationalNumber, label: l('واتساب', 'WhatsApp') },
+            { name: 'email', type: 'email', required: true, label: l('الإيميل', 'Email') },
+            { name: 'address', type: 'text', localized: true, required: true, label: l('العنوان', 'Address') },
+            { name: 'hours', type: 'text', localized: true, label: l('مواعيد العمل', 'Working hours') },
+            locationField,
+            {
+              name: 'social',
+              type: 'group',
+              label: l('السوشيال', 'Social links'),
+              fields: ['facebook', 'instagram', 'youtube', 'linkedin'].map(
+                (name): TextField => ({ name, type: 'text', validate: httpsLink }),
+              ),
+            },
+          ],
+        },
+        {
+          name: 'stats',
+          label: l('أرقام الرئيسية', 'Home page numbers'),
+          fields: [
+            { name: 'founded', type: 'number', required: true, label: l('سنة التأسيس', 'Founded') },
+            { name: 'years', type: 'number', required: true, label: l('سنين الخبرة', 'Years of experience') },
+            { name: 'capacity', type: 'number', required: true, label: l('الطاقة الإنتاجية (طن في السنة)', 'Capacity (tons per year)') },
+            { name: 'governorates', type: 'number', required: true, label: l('عدد المحافظات', 'Governorates covered') },
+          ],
+        },
+        {
+          name: 'about',
+          label: l('عن المصنع', 'About'),
+          fields: [
+            { name: 'storyTitle', type: 'text', localized: true, label: l('عنوان القصة', 'Story title') },
+            linesField('story', 'فقرات القصة', 'Story paragraphs'),
+            { name: 'storyImage', type: 'upload', relationTo: 'media', label: l('صورة القصة', 'Story photo') },
+            {
+              name: 'timeline',
+              type: 'array',
+              label: l('محطات المصنع', 'Timeline'),
+              fields: [
+                { name: 'year', type: 'number', required: true, label: l('السنة', 'Year') },
+                { name: 'text', type: 'text', localized: true, required: true, label: l('الحدث', 'Event') },
+              ],
+            },
+            { name: 'vision', type: 'textarea', localized: true, label: l('الرؤية', 'Vision') },
+            { name: 'mission', type: 'textarea', localized: true, label: l('الرسالة', 'Mission') },
+            {
+              name: 'chairman',
+              type: 'group',
+              label: l('كلمة رئيس مجلس الإدارة', "Chairman's message"),
+              fields: [
+                { name: 'name', type: 'text', localized: true, label: l('الاسم', 'Name') },
+                { name: 'title', type: 'text', localized: true, label: l('المنصب', 'Title') },
+                { name: 'message', type: 'textarea', localized: true, label: l('الكلمة', 'Message') },
+                { name: 'photo', type: 'upload', relationTo: 'media', label: l('الصورة', 'Photo') },
+              ],
+            },
+            {
+              name: 'productionLines',
+              type: 'array',
+              label: l('خطوط الإنتاج', 'Production lines'),
+              fields: [
+                { name: 'name', type: 'text', localized: true, required: true, label: l('الاسم', 'Name') },
+                { name: 'text', type: 'text', localized: true, required: true, label: l('الوصف', 'Description') },
+                { name: 'capacity', type: 'number', required: true, label: l('الطاقة (طن في السنة)', 'Capacity (tons per year)') },
+                {
+                  name: 'icon',
+                  type: 'select',
+                  required: true,
+                  options: ['layers', 'flask', 'drop', 'package'],
+                  label: l('الأيقونة', 'Icon'),
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

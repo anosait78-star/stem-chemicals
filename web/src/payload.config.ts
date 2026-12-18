@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { seoPlugin } from '@payloadcms/plugin-seo'
 import { ar } from '@payloadcms/translations/languages/ar'
 import { en } from '@payloadcms/translations/languages/en'
 import path from 'path'
@@ -8,8 +9,18 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Applications } from './collections/Applications'
+import { Certificates } from './collections/Certificates'
+import { Crops } from './collections/Crops'
+import { Deficiencies } from './collections/Deficiencies'
+import { Distributors } from './collections/Distributors'
+import { Documents } from './collections/Documents'
 import { Media } from './collections/Media'
+import { Messages } from './collections/Messages'
+import { Posts } from './collections/Posts'
+import { Products } from './collections/Products'
 import { Users } from './collections/Users'
+import { SiteSettings } from './globals/SiteSettings'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -19,13 +30,37 @@ const env = (name: string) => {
   return value
 }
 
+const siteURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:30000'
+
+/** Collections with a public page, and where that page lives */
+const sitePaths: Record<string, string> = {
+  products: 'products',
+  crops: 'crops',
+  deficiencies: 'deficiencies',
+  posts: 'news',
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' | STEM Chemicals' },
   },
-  collections: [Users, Media],
+  collections: [
+    Products,
+    Crops,
+    Deficiencies,
+    Posts,
+    Certificates,
+    Applications,
+    Messages,
+    Distributors,
+    Documents,
+    Media,
+    Users,
+  ],
+  globals: [SiteSettings],
+  graphQL: { disable: true },
   db: postgresAdapter({ pool: { connectionString: env('DATABASE_URL') } }),
   editor: lexicalEditor(),
   email: nodemailerAdapter({
@@ -51,6 +86,19 @@ export default buildConfig({
     defaultLocale: 'ar',
     fallback: true,
   },
+  plugins: [
+    seoPlugin({
+      collections: Object.keys(sitePaths),
+      uploadsCollection: 'media',
+      generateTitle: ({ doc }) => `${doc?.name || doc?.title || ''} | STEM Chemicals`,
+      generateDescription: ({ doc }) =>
+        doc?.description || doc?.intro || doc?.symptoms || doc?.excerpt || '',
+      generateURL: ({ doc, collectionConfig, locale }) =>
+        `${siteURL}/${locale || 'ar'}/${sitePaths[collectionConfig?.slug || ''] || ''}/${doc?.slug || ''}`,
+    }),
+  ],
+  // Largest upload, for leaflets. Applicant documents have their own 5 MB limit.
+  upload: { limits: { fileSize: 20 * 1024 * 1024 } },
   secret: env('PAYLOAD_SECRET'),
   sharp,
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

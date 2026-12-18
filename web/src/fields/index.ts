@@ -1,0 +1,118 @@
+import type { CheckboxField, DateField, Field, GroupField, NumberField, TextField } from 'payload'
+
+import { l } from '@/lib/labels'
+
+export const slugField: TextField = {
+  name: 'slug',
+  type: 'text',
+  required: true,
+  unique: true,
+  index: true,
+  label: l('الاسم في الرابط', 'URL name'),
+  validate: (value: string | null | undefined) =>
+    /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value || '') ||
+    'حروف إنجليزي صغيرة وأرقام وشرطة بس، زي urea-46 · Lowercase letters, numbers and dashes only',
+  admin: {
+    position: 'sidebar',
+    description: l(
+      'زي urea-46. ما تغيّرهوش بعد النشر علشان الروابط القديمة ما تقفش.',
+      'Like urea-46. Do not change it after publishing, or old links will break.',
+    ),
+  },
+}
+
+export const colorField: TextField = {
+  name: 'color',
+  type: 'text',
+  required: true,
+  defaultValue: '#1F7A3A',
+  label: l('اللون', 'Color'),
+  validate: (value: string | null | undefined) =>
+    /^#[0-9a-f]{6}$/i.test(value || '') || 'اكتب اللون زي #1F7A3A · Use a color like #1F7A3A',
+  admin: { position: 'sidebar' },
+}
+
+export const orderField: NumberField = {
+  name: 'order',
+  type: 'number',
+  defaultValue: 100,
+  index: true,
+  label: l('الترتيب', 'Order'),
+  admin: { position: 'sidebar', description: l('الرقم الأصغر يظهر الأول.', 'Lower numbers come first.') },
+}
+
+/** Marks prototype data, so nothing made up is left when the site goes live */
+export const demoField: CheckboxField = {
+  name: 'demo',
+  type: 'checkbox',
+  defaultValue: false,
+  index: true,
+  label: l('بيانات تجريبية', 'Demo data'),
+  admin: {
+    position: 'sidebar',
+    description: l('شيل العلامة لما البيانات تبقى حقيقية.', 'Untick once the data is real.'),
+  },
+}
+
+export const reviewedField: CheckboxField = {
+  name: 'reviewed',
+  type: 'checkbox',
+  defaultValue: false,
+  label: l('راجعه مهندس زراعي', 'Reviewed by an agronomist'),
+  admin: {
+    position: 'sidebar',
+    description: l(
+      'طول ما هي مش متعلّمة، الصفحة بيظهر فيها تنبيه إن المحتوى مبدئي.',
+      'Until this is ticked, the page shows a notice that the content is preliminary.',
+    ),
+  },
+}
+
+const coordinate = (name: 'lat' | 'lng', min: number, max: number, ar: string, en: string): NumberField => ({
+  name,
+  type: 'number',
+  min,
+  max,
+  label: l(ar, en),
+  admin: { step: 0.0001, width: '50%' },
+})
+
+/** Limited to Egypt, so swapped or mistyped numbers are refused */
+export const locationField: GroupField = {
+  name: 'location',
+  type: 'group',
+  label: l('المكان على الخريطة', 'Map location'),
+  admin: {
+    description: l(
+      'من Google Maps: دوس كليك يمين على المكان وانسخ الرقمين.',
+      'In Google Maps, right-click the place and copy the two numbers.',
+    ),
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        coordinate('lat', 21, 32, 'خط العرض', 'Latitude'),
+        coordinate('lng', 24, 37, 'خط الطول', 'Longitude'),
+      ],
+    },
+  ],
+}
+
+/** A list of short translated lines */
+export const linesField = (name: string, ar: string, en: string): Field => ({
+  name,
+  type: 'array',
+  label: l(ar, en),
+  labels: { singular: l('سطر', 'Line'), plural: l('سطور', 'Lines') },
+  fields: [{ name: 'text', type: 'text', localized: true, required: true, label: l('النص', 'Text') }],
+})
+
+export const publishedAtField: DateField = {
+  name: 'publishedAt',
+  type: 'date',
+  index: true,
+  defaultValue: () => new Date().toISOString(),
+  label: l('تاريخ النشر', 'Publish date'),
+  admin: { position: 'sidebar' },
+}

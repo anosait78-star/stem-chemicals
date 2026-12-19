@@ -34,8 +34,8 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const otherName = (await getTranslations({ locale: locale === 'ar' ? 'en' : 'ar', namespace: 'site' }))('name')
   const { stats } = settings
   // The largest thing on the first screen, so the browser should not wait for the CSS to find it
-  preload('/hero-field-mobile.webp?v=2', { as: 'image', fetchPriority: 'high', media: '(max-width: 920px)' })
-  preload('/hero-field.svg?v=2', { as: 'image', fetchPriority: 'high', media: '(min-width: 921px)' })
+  preload('/hero-field-mobile.webp?v=3', { as: 'image', fetchPriority: 'high', media: '(max-width: 920px)' })
+  preload('/hero-field.svg?v=3', { as: 'image', fetchPriority: 'high', media: '(min-width: 921px)' })
   const codes = certificates.map((c) => c.code)
   const numbers = [
     { key: 'stat_years', icon: 'award', value: stats.years, prefix: '+' },

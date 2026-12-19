@@ -38,7 +38,7 @@ export async function pageMetadata({ locale, path, title, description, custom, i
   const url = absolute(`/${locale}${path}`)
   const fullTitle = custom?.title || `${title} | ${site('name')}`
   const summary = shorten(custom?.description || description)
-  const picture = image ? { url: absolute(image) } : { url: absolute(`/og-${locale}.jpg?v=2`), width: 1200, height: 630 }
+  const picture = image ? { url: absolute(image) } : { url: absolute(`/og-${locale}.jpg?v=3`), width: 1200, height: 630 }
 
   return {
     title: { absolute: fullTitle },

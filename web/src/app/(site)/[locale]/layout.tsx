@@ -38,7 +38,7 @@ type Props = { children: ReactNode; params: Promise<{ locale: string }> }
 
 export const generateStaticParams = () => (buildWithoutDatabase ? [] : routing.locales.map((locale) => ({ locale })))
 
-export const viewport: Viewport = { themeColor: '#3B4448' }
+export const viewport: Viewport = { themeColor: '#1F7A3A' }
 
 export async function generateMetadata({ params }: Omit<Props, 'children'>): Promise<Metadata> {
   const { locale } = await params
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
     metadataBase: new URL(siteURL),
     title: { default: `${t('tagline')} | ${t('name')}`, template: `%s | ${t('name')}` },
     description: t('description'),
-    icons: { icon: '/icon.svg?v=2' },
+    icons: { icon: '/icon.svg?v=3' },
     robots: indexable ? undefined : { index: false, follow: false },
     verification: googleVerification ? { google: googleVerification } : undefined,
   }

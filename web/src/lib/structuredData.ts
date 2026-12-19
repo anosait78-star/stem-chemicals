@@ -48,7 +48,7 @@ export const article = (post: Post, locale: Locale, image: string | null, name: 
   '@type': post.kind === 'news' ? 'NewsArticle' : 'Article',
   headline: post.title,
   description: post.excerpt,
-  image: [absolute(image ?? `/og-${locale}.jpg?v=2`)],
+  image: [absolute(image ?? `/og-${locale}.jpg?v=3`)],
   datePublished: post.publishedAt || post.createdAt,
   dateModified: post.updatedAt,
   inLanguage: locale,
@@ -61,7 +61,7 @@ export const stores = (distributors: DistributorSummary[], locale: Locale) => ({
   '@graph': distributors.map((d) => ({
     '@type': 'Store',
     name: d.name,
-    image: absolute(`/og-${locale}.jpg?v=2`),
+    image: absolute(`/og-${locale}.jpg?v=3`),
     telephone: `+${toInternational(d.phone)}`,
     address: {
       '@type': 'PostalAddress',

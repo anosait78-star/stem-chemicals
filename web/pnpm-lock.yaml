@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/cairo':
-        specifier: ^5.2.0
-        version: 5.3.1
       '@payloadcms/db-postgres':
         specifier: 3.97.0
         version: 3.97.0(payload@3.97.0(graphql@16.15.0)(typescript@5.7.3))
@@ -911,9 +908,6 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
-
-  '@fontsource-variable/cairo@5.3.1':
-    resolution: {integrity: sha512-OK1b4jHy0QU2Wuf/+BvO2rMjQjU9cXiiAq1D0tYewk6IS8ryLhbZf4JO8kbOQVu1DY34TcW9M90KTHk2e1DlMA==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -5547,8 +5541,6 @@ snapshots:
       tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.13': {}
-
-  '@fontsource-variable/cairo@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

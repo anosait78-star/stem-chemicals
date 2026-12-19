@@ -167,6 +167,7 @@ export function ProductFinder({ products, crops }: Props) {
             ))}
           </div>
         )}
+        <h2 className="sr">{t('results_h')}</h2>
         <p className="res-count muted" aria-live="polite">
           <b>{results.length}</b> {t('results')}
         </p>

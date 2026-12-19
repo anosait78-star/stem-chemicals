@@ -142,7 +142,7 @@ export function DistributorExplorer({ distributors, showGovernorates = true }: P
       </div>
       <div className="dlayout">
         <div className="dmap card" ref={mapBox}>
-          <MapView places={places} selected={selected} onSelect={setSelected} renderPopup={renderPopup} />
+          <MapView still places={places} selected={selected} onSelect={setSelected} renderPopup={renderPopup} />
         </div>
         <div className="dlist card">
           <h2 className="dlist-h">
@@ -159,21 +159,21 @@ export function DistributorExplorer({ distributors, showGovernorates = true }: P
             <ul className="dlist-in">
               {results.map((d) => (
                 <li className={`ditem ${selected === String(d.id) ? 'on' : ''}`} key={d.id}>
-                  <button type="button" onClick={() => show(d.id)} aria-label={t('show_on_map', { name: d.name })}>
-                    <b>{d.name}</b> {badge(d)}
+                  <button type="button" onClick={() => show(d.id)}>
+                    <b>{d.name}</b> {badge(d)} <span className="sr">{t('show_on_map')}</span>
                   </button>
                   <span>
                     <Icon name="pin" /> {place(d)}
                   </span>
                   <span className="dlinks">
-                    <a href={phoneLink(d.phone)} aria-label={`${t('call')}: ${d.name}`}>
+                    <a href={phoneLink(d.phone)} aria-label={`${d.phone} ${d.name}`}>
                       <Icon name="phone" /> <span className="ltr">{d.phone}</span>
                     </a>
                     <a
                       href={whatsappLink(toInternational(d.whatsapp))}
                       target="_blank"
                       rel="noopener"
-                      aria-label={`${t('whatsapp')}: ${d.name}`}
+                      aria-label={`${t('whatsapp')} ${d.name}`}
                     >
                       <Icon name="wa" /> {t('whatsapp')}
                     </a>

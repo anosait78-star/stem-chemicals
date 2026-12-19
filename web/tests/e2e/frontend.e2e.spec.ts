@@ -164,3 +164,11 @@ test('every block that fades in becomes visible when reached', async ({ page }) 
     await expect(blocks.nth(i)).toHaveCSS('opacity', '1')
   }
 })
+
+test('button text keeps its own color', async ({ page }) => {
+  await page.goto(`${base}/ar/crops/wheat`)
+  await expect(page.locator('a.btn-p').first()).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await page.goto(`${base}/ar/become-a-distributor`)
+  await expect(page.locator('button.btn-p')).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await expect(page.locator('.wa-float')).toHaveCSS('color', 'rgb(255, 255, 255)')
+})

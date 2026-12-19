@@ -4,14 +4,17 @@ import { getTranslations } from 'next-intl/server'
 import { Icon } from '@/components/Icon'
 import { DistributorBand, PageHead, Picture, SectionHead } from '@/components/ui'
 import { formatNumber } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 import { getSettings, pageLocale, photo } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/about'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await pageLocale(params)
-  const [t, { stats }] = await Promise.all([getTranslations('ui'), getSettings(locale)])
-  return { title: t('about_title'), description: t('about_sub', { years: stats.years }) }
+  const seo = await getTranslations('seo')
+  const t = await getTranslations('ui')
+  const { stats } = await getSettings(locale)
+  return pageMetadata({ locale, path: '/about', title: seo('about'), description: t('about_sub', { years: stats.years }) })
 }
 
 export default async function AboutPage({ params }: Props) {

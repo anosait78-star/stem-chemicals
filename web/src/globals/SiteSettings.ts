@@ -12,6 +12,13 @@ const internationalNumber: TextFieldSingleValidation = (value) =>
 const httpsLink: TextFieldSingleValidation = (value) =>
   !value || /^https:\/\//.test(value) || 'الرابط لازم يبدأ بـ https · The link must start with https'
 
+/** These end up in the page code, so only the exact shapes Google uses are accepted */
+const googleCode: TextFieldSingleValidation = (value) =>
+  !value || /^[\w-]{20,100}$/.test(value) || 'انسخ الكود اللي جوه content بس · Copy only the code inside content'
+
+const analyticsCode: TextFieldSingleValidation = (value) =>
+  !value || /^G-[A-Z0-9]{4,20}$/.test(value) || 'زي G-XXXXXXXXXX · Like G-XXXXXXXXXX'
+
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: l('إعدادات الموقع', 'Site settings'),
@@ -62,6 +69,35 @@ export const SiteSettings: GlobalConfig = {
             { name: 'years', type: 'number', required: true, label: l('سنين الخبرة', 'Years of experience') },
             { name: 'capacity', type: 'number', required: true, label: l('الطاقة الإنتاجية (طن في السنة)', 'Capacity (tons per year)') },
             { name: 'governorates', type: 'number', required: true, label: l('عدد المحافظات', 'Governorates covered') },
+          ],
+        },
+        {
+          label: l('جوجل', 'Google'),
+          fields: [
+            {
+              name: 'googleVerification',
+              type: 'text',
+              validate: googleCode,
+              label: l('كود تأكيد Search Console', 'Search Console verification code'),
+              admin: {
+                description: l(
+                  'من Search Console اختار طريقة "HTML tag" وانسخ اللي جوه content بس.',
+                  'In Search Console choose "HTML tag" and copy only what is inside content.',
+                ),
+              },
+            },
+            {
+              name: 'analyticsId',
+              type: 'text',
+              validate: analyticsCode,
+              label: l('رقم Google Analytics', 'Google Analytics ID'),
+              admin: {
+                description: l(
+                  'بيبدأ بـ G-. لو فاضي، الموقع ما بيعدّش الزيارات.',
+                  'Starts with G-. If empty, visits are not counted.',
+                ),
+              },
+            },
           ],
         },
         {

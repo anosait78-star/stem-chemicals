@@ -1,9 +1,10 @@
 'use client'
 
 import type { LayerGroup, Map as LeafletMap } from 'leaflet'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, preconnect } from 'react-dom'
 
 import type { Pin } from '@/lib/map'
 
@@ -18,11 +19,18 @@ type Props = {
   onSelect: (id: string | null) => void
   renderPopup: (id: string) => ReactNode
   zoom?: number
+  /** Show a picture of Egypt while the live map loads */
+  still?: boolean
 }
 
 const EGYPT: [number, number] = [27.6, 31]
 
-export function MapView({ places, selected, onSelect, renderPopup, zoom }: Props) {
+const tileHost = new URL(
+  (process.env.NEXT_PUBLIC_MAP_TILES || 'https://tile.openstreetmap.org').replace(/\{.*$/, ''),
+).origin
+
+export function MapView({ places, selected, onSelect, renderPopup, zoom, still }: Props) {
+  preconnect(tileHost)
   const t = useTranslations('ui')
   const box = useRef<HTMLDivElement>(null)
   const map = useRef<LeafletMap | null>(null)
@@ -30,6 +38,7 @@ export function MapView({ places, selected, onSelect, renderPopup, zoom }: Props
   const library = useRef<typeof import('@/lib/map') | null>(null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [drawn, setDrawn] = useState(false)
   // One box, filled by React for whichever place is open. Names are always text, never markup.
   const [popup, setPopup] = useState<HTMLDivElement | null>(null)
 
@@ -45,7 +54,7 @@ export function MapView({ places, selected, onSelect, renderPopup, zoom }: Props
           const lib = await import('@/lib/map')
           if (!active) return
           library.current = lib
-          map.current = lib.createMap(element, EGYPT, 6)
+          map.current = lib.createMap(element, EGYPT, 6, () => active && setDrawn(true))
           markers.current = lib.L.layerGroup().addTo(map.current)
           setPopup(document.createElement('div'))
           setReady(true)
@@ -100,6 +109,12 @@ export function MapView({ places, selected, onSelect, renderPopup, zoom }: Props
 
   return (
     <>
+      {still && !drawn && !failed && (
+        <div className="map-still" dir="ltr">
+          <Image src="/map-egypt.webp" alt="" fill sizes="(max-width: 920px) 92vw, 760px" preload />
+          <small>© OpenStreetMap contributors</small>
+        </div>
+      )}
       <div className="map" dir="ltr" ref={box} />
       {failed && (
         <div className="map-fallback">

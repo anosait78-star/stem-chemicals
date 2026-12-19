@@ -10,6 +10,7 @@ import type {
 function refreshSite(req: PayloadRequest) {
   try {
     revalidatePath('/', 'layout')
+    revalidatePath('/sitemap.xml')
   } catch (error) {
     // Expected outside the running site: the seed script and the tests have no page cache
     req.payload.logger.debug({ err: error, msg: 'Site pages were not refreshed' })

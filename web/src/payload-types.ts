@@ -1167,6 +1167,14 @@ export interface SiteSetting {
     capacity: number;
     governorates: number;
   };
+  /**
+   * In Search Console choose "HTML tag" and copy only what is inside content.
+   */
+  googleVerification?: string | null;
+  /**
+   * Starts with G-. If empty, visits are not counted.
+   */
+  analyticsId?: string | null;
   about?: {
     storyTitle?: string | null;
     story?:
@@ -1238,6 +1246,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         capacity?: T;
         governorates?: T;
       };
+  googleVerification?: T;
+  analyticsId?: T;
   about?:
     | T
     | {

@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 
 import { Icon } from '@/components/Icon'
 import { IsoBadge, PageHead, Picture, SectionHead } from '@/components/ui'
+import { pageMetadata } from '@/lib/seo'
 import { getCertificates, pageLocale, photo } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/quality'>
@@ -15,9 +16,10 @@ const STEPS = [
 ] as const
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
   const t = await getTranslations('ui')
-  return { title: t('quality_title'), description: t('quality_sub') }
+  return pageMetadata({ locale, path: '/quality', title: seo('quality'), description: t('quality_sub') })
 }
 
 export default async function QualityPage({ params }: Props) {

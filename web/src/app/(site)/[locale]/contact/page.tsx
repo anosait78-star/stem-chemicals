@@ -7,14 +7,15 @@ import { ContactForm } from '@/components/forms/ContactForm'
 import { Icon } from '@/components/Icon'
 import { PageHead } from '@/components/ui'
 import { mapsPlace, phoneLink, whatsappLink } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 import { getSettings, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/contact'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
-  const t = await getTranslations('ui')
-  return { title: t('contact_title'), description: t('contact_sub') }
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
+  return pageMetadata({ locale, path: '/contact', title: seo('contact'), description: seo('contact_text') })
 }
 
 function Item({ icon, label, children, href }: { icon: string; label: string; children: ReactNode; href?: string }) {

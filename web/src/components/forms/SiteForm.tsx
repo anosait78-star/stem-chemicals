@@ -15,6 +15,7 @@ import {
 } from 'react'
 
 import { Link } from '@/i18n/navigation'
+import { track } from '@/lib/analytics'
 import { checkForm, type FormErrors, type FormName, TRAP_FIELD } from '@/lib/forms'
 
 import { Icon } from '../Icon'
@@ -97,6 +98,7 @@ export function SiteForm({ name, submitLabel, children, success }: Props) {
       const body = (await response.json()) as { error?: string; errors?: FormErrors; reference?: string }
       if (response.ok) {
         touched.current.clear()
+        track('form_sent', { form: name })
         setResult({ reference: body.reference })
       } else reject(body.error ?? 'err_send', body.errors)
     } catch {

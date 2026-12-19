@@ -7,8 +7,10 @@ import type { Locale } from '@/i18n/routing'
 import { ELEMENTS, type ElementKey } from '@/lib/elements'
 import { forms, methods, optionLabel } from '@/lib/options'
 import type { Photo, ProductSummary } from '@/lib/site'
+import { breadcrumbs } from '@/lib/structuredData'
 
 import { Arrow, Icon } from './Icon'
+import { JsonLd } from './JsonLd'
 
 /** Sets CSS variables such as the product or crop color */
 export const vars = (values: Record<`--${string}`, string>) => values as CSSProperties
@@ -43,11 +45,14 @@ export function PageHead({
   children?: ReactNode
 }) {
   const t = useTranslations('ui')
+  const locale = useSiteLocale()
+  const trail = [{ label: t('nav_home'), href: '/' }, ...crumbs]
   return (
     <section className="phead">
+      <JsonLd data={breadcrumbs(locale, [...trail, { label: title }])} />
       <div className="wrap">
         <nav className="crumbs" aria-label={t('breadcrumbs')}>
-          {[{ label: t('nav_home'), href: '/' }, ...crumbs].map(({ label, href }) => (
+          {trail.map(({ label, href }) => (
             <span key={href} className="crumbs">
               <Link href={href}>{label}</Link>
               <Icon name="chev" className="flip" />

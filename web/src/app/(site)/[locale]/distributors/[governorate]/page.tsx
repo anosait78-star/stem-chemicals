@@ -4,12 +4,15 @@ import { notFound } from 'next/navigation'
 
 import { DistributorExplorer } from '@/components/DistributorExplorer'
 import { Icon } from '@/components/Icon'
+import { JsonLd } from '@/components/JsonLd'
 import { PageHead } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { distributorSummaries } from '@/lib/distributors'
 import { governorates, optionLabel } from '@/lib/options'
+import { pageMetadata } from '@/lib/seo'
 import { getDistributors, pageLocale } from '@/lib/site'
+import { stores } from '@/lib/structuredData'
 
 type Props = PageProps<'/[locale]/distributors/[governorate]'>
 
@@ -33,8 +36,10 @@ async function load(locale: Locale, governorate: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await pageLocale(params)
-  const page = await load(locale, (await params).governorate)
-  return page ? { title: page.title, description: page.text } : {}
+  const { governorate } = await params
+  const page = await load(locale, governorate)
+  if (!page) return {}
+  return pageMetadata({ locale, path: `/distributors/${governorate}`, title: page.title, description: page.text })
 }
 
 export default async function GovernoratePage({ params }: Props) {
@@ -45,6 +50,7 @@ export default async function GovernoratePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={stores(page.distributors, locale)} />
       <PageHead
         title={page.title}
         text={page.text}

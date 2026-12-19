@@ -1,13 +1,24 @@
+import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { preload } from 'react-dom'
 
 import { CountUp } from '@/components/CountUp'
 import { Arrow, Icon } from '@/components/Icon'
+import { JsonLd } from '@/components/JsonLd'
 import { LogoStage } from '@/components/LogoStage'
 import { PostCard } from '@/components/PostCard'
 import { CropTile, DistributorBand, IsoBadge, ProductCard, SectionHead } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 import { getCertificates, getCrops, getPosts, getProducts, getSettings, pageLocale, summarize } from '@/lib/site'
+import { organization } from '@/lib/structuredData'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
+  return pageMetadata({ locale, path: '', title: seo('home'), description: seo('home_text') })
+}
 
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const locale = await pageLocale(params)
@@ -20,7 +31,11 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
     getCertificates(locale),
     getPosts(locale),
   ])
+  const otherName = (await getTranslations({ locale: locale === 'ar' ? 'en' : 'ar', namespace: 'site' }))('name')
   const { stats } = settings
+  // The largest thing on the first screen, so the browser should not wait for the CSS to find it
+  preload('/hero-field-mobile.webp', { as: 'image', fetchPriority: 'high', media: '(max-width: 920px)' })
+  preload('/hero-field.svg', { as: 'image', fetchPriority: 'high', media: '(min-width: 921px)' })
   const codes = certificates.map((c) => c.code)
   const numbers = [
     { key: 'stat_years', icon: 'award', value: stats.years, prefix: '+' },
@@ -31,6 +46,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
 
   return (
     <>
+      <JsonLd data={organization(settings, site('name'), otherName, site('description'))} />
       <section className="hero">
         <div className="hero-bg" aria-hidden="true">
           <div className="ov" />

@@ -269,11 +269,13 @@
     "send_another": "Send another message",
     "privacy_consent": "By sending, you agree to our <link>privacy policy</link>.",
     "type_l": "Type",
-    "show_on_map": "Show {name} on the map",
+    "show_on_map": "show on the map",
     "gov_dist_title": "STEM fertilizer distributors in {name}",
     "gov_dist_sub": "{count, plural, one {# distributor} other {# distributors}} in {name}: addresses, phone numbers and directions.",
     "by_gov": "Distributors by governorate",
-    "all_dist": "All distributors"
+    "all_dist": "All distributors",
+    "crop_h1": "{name} fertilization program",
+    "results_h": "Products"
   },
   "privacy": {
     "title": "Privacy policy",
@@ -295,7 +297,32 @@
       "rights": {
         "title": "Your rights",
         "text": "You can ask to see, correct or delete your data. Contact us by the email or phone on the contact page."
+      },
+      "analytics": {
+        "title": "Visit statistics",
+        "text": "We may use Google Analytics to count visits and see which pages help people. It uses cookies. We do not use it for ads, and we do not send it your name or phone number."
       }
     }
+  },
+  "seo": {
+    "home": "Fertilizer manufacturer in Egypt: urea, NPK and potassium sulfate",
+    "home_text": "STEM Chemicals makes granular, soluble and liquid fertilizers in Egypt, with crop programs and distributors across the country.",
+    "about": "About our fertilizer factory in Egypt",
+    "products": "Fertilizers: urea, nitrates, potassium sulfate and NPK",
+    "products_text": "All STEM fertilizers in one place. Choose a crop, nutrient or application method to see the analysis and rates.",
+    "product": "{name}: composition and how to use",
+    "crops": "Crop fertilization programs for Egypt",
+    "crop": "{name} fertilization program: schedule and rates",
+    "crop_text": "{name} fertilization program by stage. {intro}",
+    "deficiencies": "Plant nutrient deficiency symptoms and treatment",
+    "deficiency": "{name} in plants: symptoms and treatment",
+    "distributors": "Fertilizer distributors and agents in Egypt",
+    "distributors_text": "Map of STEM fertilizer distributors and agents by governorate, with addresses, phone numbers and directions.",
+    "register": "Become a fertilizer distributor or agent in Egypt",
+    "register_text": "Apply for a STEM fertilizer agency in your governorate. Fill in the form online and our sales team will contact you.",
+    "quality": "Fertilizer quality and ISO certificates",
+    "news": "Fertilizer guides and factory news",
+    "contact": "Contact our fertilizer factory",
+    "contact_text": "Phone, WhatsApp and address of STEM Chemicals, and a form for questions about products and programs."
   }
 }

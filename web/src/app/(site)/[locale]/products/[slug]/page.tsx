@@ -8,6 +8,7 @@ import { CropChip, NutrientChip, PageHead, Picture, ProductCard, SectionHead, va
 import { ELEMENTS } from '@/lib/elements'
 import { whatsappLink } from '@/lib/format'
 import { forms, methods, optionLabel, stages } from '@/lib/options'
+import { pageMetadata } from '@/lib/seo'
 import {
   getProduct,
   getProducts,
@@ -28,7 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await pageLocale(params)
   const product = await getProduct((await params).slug, locale)
   if (!product) return {}
-  return { title: product.meta?.title || product.name, description: product.meta?.description || product.description }
+  const seo = await getTranslations('seo')
+  return pageMetadata({
+    locale,
+    path: `/products/${product.slug}`,
+    title: seo('product', { name: product.name }),
+    description: product.description,
+    custom: product.meta,
+    image: photo(product.image, 'large')?.url,
+  })
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -123,7 +132,7 @@ export default async function ProductPage({ params }: Props) {
                     <tr key={element}>
                       <td>{ELEMENTS[element][locale]}</td>
                       <td>
-                        <b className="ltr" style={{ color: ELEMENTS[element].color }}>
+                        <b className="ltr el-symbol" style={vars({ '--c': ELEMENTS[element].color })}>
                           {ELEMENTS[element].symbol}
                         </b>
                       </td>

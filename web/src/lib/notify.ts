@@ -4,8 +4,7 @@ import type { Locale } from '@/i18n/routing'
 import type { Application, Message } from '@/payload-types'
 
 import { distributorTypes, governorates, optionLabel } from './options'
-
-const siteURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:30000'
+import { siteURL } from './siteUrl'
 
 /** Plain text only, so nothing a visitor types can become a link or markup in the email */
 const lines = (rows: [string, unknown][]) =>

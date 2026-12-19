@@ -3,14 +3,16 @@ import { getTranslations } from 'next-intl/server'
 
 import { PostCard } from '@/components/PostCard'
 import { PageHead } from '@/components/ui'
+import { pageMetadata } from '@/lib/seo'
 import { getPosts, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/news'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
   const t = await getTranslations('ui')
-  return { title: t('nav_news'), description: t('news_sub') }
+  return pageMetadata({ locale, path: '/news', title: seo('news'), description: t('news_sub') })
 }
 
 export default async function NewsPage({ params }: Props) {

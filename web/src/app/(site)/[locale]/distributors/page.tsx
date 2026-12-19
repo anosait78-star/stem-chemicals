@@ -6,14 +6,15 @@ import { DistributorBand, PageHead, SectionHead } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { distributorSummaries } from '@/lib/distributors'
 import { governorates } from '@/lib/options'
+import { pageMetadata } from '@/lib/seo'
 import { getSettings, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/distributors'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
-  const t = await getTranslations('ui')
-  return { title: t('dist_title'), description: t('dist_sub') }
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
+  return pageMetadata({ locale, path: '/distributors', title: seo('distributors'), description: seo('distributors_text') })
 }
 
 export default async function DistributorsPage({ params }: Props) {

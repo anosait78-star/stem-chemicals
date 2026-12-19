@@ -39,7 +39,7 @@ export function LogoStage({ name }: { name: string }) {
       <div className="ls-card">
         <i className="ls-corner c1" />
         <i className="ls-corner c2" />
-        <Image src="/brand/logo-dark.png" alt={name} width={507} height={318} priority />
+        <Image src="/brand/logo-dark.png" alt={name} width={320} height={201} loading="eager" />
       </div>
     </div>
   )

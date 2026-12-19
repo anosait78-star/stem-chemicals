@@ -38,7 +38,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     <footer className="ftr">
       <div className="wrap ftr-grid">
         <div>
-          <Image src="/brand/logo-dark.png" alt={site('name')} width={507} height={318} style={{ width: 'auto' }} />
+          <Image src="/brand/logo-dark.png" alt={site('name')} width={102} height={64} style={{ width: 'auto' }} />
           <p>{t('footer_about', { year: String(settings.stats.founded) })}</p>
           {social.length > 0 && (
             <div className="soc">

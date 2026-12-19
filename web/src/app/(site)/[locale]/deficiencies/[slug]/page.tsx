@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { Icon } from '@/components/Icon'
 import { CropChip, PageHead, Picture, ProductCard, ReviewNote, SectionHead } from '@/components/ui'
 import { whatsappLink } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 import {
   getCropsWithDeficiency,
   getDeficiency,
@@ -23,9 +24,17 @@ export const generateStaticParams = () => publishedSlugs('deficiencies')
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await pageLocale(params)
-  const d = await getDeficiency((await params).slug, locale)
-  if (!d) return {}
-  return { title: d.meta?.title || d.title, description: d.meta?.description || d.symptoms }
+  const deficiency = await getDeficiency((await params).slug, locale)
+  if (!deficiency) return {}
+  const seo = await getTranslations('seo')
+  return pageMetadata({
+    locale,
+    path: `/deficiencies/${deficiency.slug}`,
+    title: seo('deficiency', { name: deficiency.title }),
+    description: deficiency.symptoms,
+    custom: deficiency.meta,
+    image: photo(deficiency.image, 'large')?.url,
+  })
 }
 
 export default async function DeficiencyPage({ params }: Props) {

@@ -52,6 +52,14 @@ Cloudflare Turnstile. Emails go to "Email that receives requests" in Site settin
 
 Accepting an application creates a hidden distributor. Sales set its place on the map, then make it visible.
 
+## Search engines
+
+Google is kept out (robots.txt and noindex) unless the site is **built** with `SITE_INDEXABLE=true`, so demo content never gets
+listed. Page titles come from the `seo` texts in `src/i18n/messages`, and the SEO fields in the panel override them.
+The Search Console code and the Google Analytics ID are in the panel, under Site settings > Google.
+
+To test what the live site sends: `SITE_INDEXABLE=true` for both `pnpm build` and `pnpm test:e2e`.
+
 ## When you change collections
 
 `pnpm dev` updates the local database by itself. If it asks whether a column was created or renamed, answer in the terminal.

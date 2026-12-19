@@ -5,14 +5,15 @@ import { ApplicationForm } from '@/components/forms/ApplicationForm'
 import { Icon } from '@/components/Icon'
 import { PageHead } from '@/components/ui'
 import { whatsappLink } from '@/lib/format'
+import { pageMetadata } from '@/lib/seo'
 import { getProducts, getSettings, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/become-a-distributor'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
-  const t = await getTranslations('ui')
-  return { title: t('reg_title'), description: t('reg_sub') }
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
+  return pageMetadata({ locale, path: '/become-a-distributor', title: seo('register'), description: seo('register_text') })
 }
 
 export default async function BecomeDistributorPage({ params }: Props) {

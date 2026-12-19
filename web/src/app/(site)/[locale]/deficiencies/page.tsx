@@ -5,14 +5,16 @@ import { Arrow } from '@/components/Icon'
 import { PageHead, ReviewNote, vars } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { ELEMENTS } from '@/lib/elements'
+import { pageMetadata } from '@/lib/seo'
 import { getDeficiencies, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/deficiencies'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
   const t = await getTranslations('ui')
-  return { title: t('def_title'), description: t('def_sub') }
+  return pageMetadata({ locale, path: '/deficiencies', title: seo('deficiencies'), description: t('def_sub') })
 }
 
 export default async function DeficienciesPage({ params }: Props) {

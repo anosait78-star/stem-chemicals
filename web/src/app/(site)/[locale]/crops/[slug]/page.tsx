@@ -7,7 +7,8 @@ import { PageHead, ProductCard, ReviewNote, SectionHead, vars } from '@/componen
 import { Link } from '@/i18n/navigation'
 import { ELEMENTS } from '@/lib/elements'
 import { optionLabel, stages } from '@/lib/options'
-import { getCrop, getProducts, loaded, pageLocale, publishedSlugs, summarize } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
+import { getCrop, getProducts, loaded, pageLocale, photo, publishedSlugs, summarize } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/crops/[slug]'>
 
@@ -19,7 +20,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await pageLocale(params)
   const crop = await getCrop((await params).slug, locale)
   if (!crop) return {}
-  return { title: crop.meta?.title || crop.name, description: crop.meta?.description || crop.intro }
+  const seo = await getTranslations('seo')
+  return pageMetadata({
+    locale,
+    path: `/crops/${crop.slug}`,
+    title: seo('crop', { name: crop.name }),
+    description: seo('crop_text', { name: crop.name, intro: crop.intro }),
+    custom: crop.meta,
+    image: photo(crop.image, 'large')?.url,
+  })
 }
 
 export default async function CropPage({ params }: Props) {
@@ -40,7 +49,7 @@ export default async function CropPage({ params }: Props) {
             <Icon name={crop.icon} />
           </span>
           <div>
-            <h1>{crop.name}</h1>
+            <h1>{t('crop_h1', { name: crop.name })}</h1>
             <p>{crop.season}</p>
           </div>
         </div>

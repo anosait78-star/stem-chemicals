@@ -117,7 +117,7 @@ test('from the application form to the map', async ({ page, browser }) => {
   // 5. Now everyone finds it
   await expect.poll(async () => (await page.goto(governoratePage))?.status(), { timeout: 15_000 }).toBe(200)
   await expect(page.locator('h1')).toContainText('الأقصر')
-  await page.getByRole('button', { name: `شوف ${company} على الخريطة` }).click()
+  await page.locator('.ditem').getByRole('button', { name: company }).click()
   await expect(page.locator('.leaflet-popup').getByText(company)).toBeVisible()
 })
 

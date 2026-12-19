@@ -4,14 +4,15 @@ import { Suspense } from 'react'
 
 import { ProductFinder, ProductGrid } from '@/components/ProductFinder'
 import { PageHead } from '@/components/ui'
+import { pageMetadata } from '@/lib/seo'
 import { getCrops, getProducts, pageLocale, summarize } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/products'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
-  const t = await getTranslations('ui')
-  return { title: t('products_title'), description: t('products_sub') }
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
+  return pageMetadata({ locale, path: '/products', title: seo('products'), description: seo('products_text') })
 }
 
 export default async function ProductsPage({ params }: Props) {

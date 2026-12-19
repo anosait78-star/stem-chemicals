@@ -28,11 +28,13 @@ const MORE = [
 const isCurrent = (pathname: string, href: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 
-export function Logo({ name }: { name: string }) {
+/** Drawn at twice the shown size at most. The dark one loads only when the theme needs it. */
+export function Logo({ name, eager }: { name: string; eager?: boolean }) {
+  const size = { width: 96, height: 60 }
   return (
     <>
-      <Image className="logo-l" src="/brand/logo-light.png" alt={name} width={507} height={318} priority />
-      <Image className="logo-d" src="/brand/logo-dark.png" alt={name} width={507} height={318} priority />
+      <Image className="logo-l" src="/brand/logo-light.png" alt={name} {...size} loading={eager ? 'eager' : 'lazy'} />
+      <Image className="logo-d" src="/brand/logo-dark.png" alt={name} {...size} loading="lazy" />
     </>
   )
 }
@@ -87,7 +89,7 @@ export function SiteHeader({ locale, name, whatsapp }: { locale: Locale; name: s
       <header className="hdr">
         <div className="wrap hdr-in">
           <Link className="brand" href="/">
-            <Logo name={name} />
+            <Logo name={name} eager />
           </Link>
           <nav className="nav" aria-label={t('menu')}>
             {NAV.map(([key, href]) => (

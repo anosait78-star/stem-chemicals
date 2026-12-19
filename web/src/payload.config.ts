@@ -21,6 +21,7 @@ import { Posts } from './collections/Posts'
 import { Products } from './collections/Products'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
+import { siteURL } from './lib/siteUrl'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -29,8 +30,6 @@ const env = (name: string) => {
   if (!value) throw new Error(`Missing environment variable ${name}. See .env.example`)
   return value
 }
-
-const siteURL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:30000'
 
 /** Collections with a public page, and where that page lives */
 const sitePaths: Record<string, string> = {

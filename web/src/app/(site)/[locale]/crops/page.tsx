@@ -4,14 +4,16 @@ import { getTranslations } from 'next-intl/server'
 import { Arrow, Icon } from '@/components/Icon'
 import { NutrientChip, PageHead, ReviewNote, vars } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
+import { pageMetadata } from '@/lib/seo'
 import { getCrops, pageLocale } from '@/lib/site'
 
 type Props = PageProps<'/[locale]/crops'>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await pageLocale(params)
+  const locale = await pageLocale(params)
+  const seo = await getTranslations('seo')
   const t = await getTranslations('ui')
-  return { title: t('crops_title'), description: t('crops_sub') }
+  return pageMetadata({ locale, path: '/crops', title: seo('crops'), description: t('crops_sub') })
 }
 
 export default async function CropsPage({ params }: Props) {

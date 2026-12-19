@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
     metadataBase: new URL(siteURL),
     title: { default: `${t('tagline')} | ${t('name')}`, template: `%s | ${t('name')}` },
     description: t('description'),
-    icons: { icon: '/icon.svg' },
+    icons: { icon: '/icon.svg?v=2' },
     robots: indexable ? undefined : { index: false, follow: false },
     verification: googleVerification ? { google: googleVerification } : undefined,
   }

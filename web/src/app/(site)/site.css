@@ -139,7 +139,7 @@
 /* Hero */
 .hero{position:relative;overflow:hidden;color:#fff;padding:90px 0 130px;background:var(--ink)}
 /* خلفية زراعية مرسومة SVG */
-.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(/hero-field.svg) center/cover}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(/hero-field.svg?v=2) center/cover}
 .hero-bg .ov{position:absolute;inset:0;background:linear-gradient(270deg,rgba(24,31,34,.9) 0%,rgba(24,31,34,.62) 50%,rgba(24,31,34,.28) 100%)}
 [dir="ltr"] .hero-bg .ov{background:linear-gradient(90deg,rgba(24,31,34,.9) 0%,rgba(24,31,34,.62) 50%,rgba(24,31,34,.28) 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--bg);clip-path:ellipse(75% 100% at 50% 100%)}
@@ -557,7 +557,7 @@ textarea.inp{min-height:110px;resize:vertical}
   .ls-glow{filter:none;animation:none}
   .ls-ring,.orb{animation:none}
   .ls-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(145deg,rgba(74,88,93,.92),rgba(43,52,56,.92))}
-  .hero-bg{background-image:url(/hero-field-mobile.webp)}
+  .hero-bg{background-image:url(/hero-field-mobile.webp?v=2)}
   .hero{padding:56px 0 120px}
   .hero-bg .ov,[dir="ltr"] .hero-bg .ov{background:linear-gradient(180deg,rgba(24,31,34,.78) 0%,rgba(24,31,34,.66) 45%,rgba(24,31,34,.3) 100%)}
   .hero-in{grid-template-columns:1fr;gap:40px}

@@ -26,7 +26,8 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/brand/**' }, { pathname: '/map-egypt.webp' }],
   },
-  // Files in public/ keep their names, so they are cached for a day and refreshed in the background
+  // Files in public/ keep their names, so they are cached for a day and refreshed in the background.
+  // After changing one, raise the ?v= number where it is used, so returning visitors see it at once.
   headers: async () => [
     { source: '/:path*', headers: securityHeaders },
     {

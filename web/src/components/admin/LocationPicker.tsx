@@ -55,7 +55,7 @@ export function LocationPicker() {
       marker.current = library.current.L.marker([lat, lng], {
         icon: library.current.L.divIcon({
           className: '',
-          html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1F7A3A;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)"></div>',
+          html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#23694A;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)"></div>',
           iconSize: [22, 22],
           iconAnchor: [11, 26],
         }),

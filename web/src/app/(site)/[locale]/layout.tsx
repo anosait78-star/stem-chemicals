@@ -38,7 +38,7 @@ type Props = { children: ReactNode; params: Promise<{ locale: string }> }
 
 export const generateStaticParams = () => (buildWithoutDatabase ? [] : routing.locales.map((locale) => ({ locale })))
 
-export const viewport: Viewport = { themeColor: '#1F7A3A' }
+export const viewport: Viewport = { themeColor: '#3B4448' }
 
 export async function generateMetadata({ params }: Omit<Props, 'children'>): Promise<Metadata> {
   const { locale } = await params

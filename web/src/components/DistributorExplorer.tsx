@@ -187,7 +187,7 @@ export function DistributorExplorer({ distributors, showGovernorates = true }: P
       <div className="legend">
         {distributorTypes.map((d) => (
           <span key={d.value}>
-            <i style={{ background: d.value === 'agent' ? 'var(--s)' : 'var(--p)' }} />
+            <i style={{ background: d.value === 'agent' ? 'var(--agent)' : 'var(--p)' }} />
             {d.label[locale]}
           </span>
         ))}

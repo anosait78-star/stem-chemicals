@@ -33,9 +33,14 @@ body.locked {
 }
 
 :where(a, button, summary):focus-visible {
-  outline: 3px solid var(--s);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Deep mint disappears on the dark areas */
+:is(.hero, .phead, .cta-box, .ftr) {
+  --focus: var(--s);
 }
 
 .skip-link {
@@ -46,7 +51,7 @@ body.locked {
   padding: 8px 16px;
   border-radius: 0 0 10px 10px;
   background: var(--s);
-  color: #231a05;
+  color: var(--on-s);
   font-weight: 700;
 }
 
@@ -129,7 +134,7 @@ body.locked {
 }
 
 [data-theme='dark'] .prose a {
-  color: #7fd69a;
+  color: #a6dbb9;
 }
 
 .cert .ph,
@@ -305,7 +310,7 @@ fieldset.field {
 
 .file:focus-within,
 .success:focus {
-  outline: 3px solid var(--s);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -325,7 +330,7 @@ dialog.quote {
 }
 
 dialog.quote::backdrop {
-  background: rgba(5, 15, 8, 0.55);
+  background: rgba(18, 23, 25, 0.55);
 }
 
 .quote-in {
@@ -394,7 +399,7 @@ h2.dlist-h {
 }
 
 [data-theme='dark'] .ditem .dlinks a {
-  color: #7fd69a;
+  color: #a6dbb9;
 }
 
 .gov-chip {
@@ -418,7 +423,7 @@ h2.dlist-h {
 
 /* Popups stay white in both themes */
 .pop {
-  color: #14251a;
+  color: #232b2e;
 }
 
 @media (max-width: 640px) {
@@ -468,4 +473,22 @@ h2.dlist-h {
 
 .map-still + .map.leaflet-container {
   background: transparent;
+}
+
+/* In the light theme the page headers have the colour of the factory walls */
+[data-theme='light'] .phead {
+  --focus: var(--on-s);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%23fff' stroke-opacity='.22'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #c3e2cf, var(--s));
+  color: var(--on-s);
+}
+
+[data-theme='light'] .crop-hero .crop-ic {
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--on-s);
+}
+
+[data-theme='dark'] .float-chip .ic {
+  color: #a6dbb9;
 }

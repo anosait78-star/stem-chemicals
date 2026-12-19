@@ -4,6 +4,7 @@ import { beforeAll, expect, it } from 'vitest'
 
 import config from '@/payload.config'
 import { seed } from '@/seed'
+import { keepGradeOrder } from '@/seed/articles'
 
 import { clear } from '../helpers/clear'
 
@@ -17,7 +18,7 @@ beforeAll(async () => {
 })
 
 it('adds everything from the prototype', () => {
-  expect(first).toMatchObject({ products: 12, crops: 9, deficiencies: 8, distributors: 15, posts: 3, certificates: 3 })
+  expect(first).toMatchObject({ products: 12, crops: 9, deficiencies: 8, distributors: 15, posts: 8, certificates: 3 })
 })
 
 it('keeps both languages, including inside lists', async () => {
@@ -49,9 +50,54 @@ it('links products and crops both ways, and publishes them', async () => {
   expect(docs[0].crops?.map((c) => (typeof c === 'object' ? c.slug : c))).toContain('wheat')
 })
 
+it('adds the guides as drafts that visitors cannot see, with working links', async () => {
+  const where = { kind: { equals: 'article' } } as const
+  expect((await payload.count({ collection: 'posts', where, overrideAccess: false })).totalDocs).toBe(0)
+
+  for (const locale of ['ar', 'en'] as const) {
+    const { docs } = await payload.find({ collection: 'posts', where, draft: true, locale, fallbackLocale: false, depth: 0 })
+    expect(docs).toHaveLength(5)
+    for (const post of docs) {
+      expect(post._status).toBe('draft')
+      expect(post.reviewNotes).toBeTruthy()
+      const json = JSON.stringify(post.content)
+      expect(json).toContain('"type":"heading"')
+      expect(json, post.slug).not.toMatch(/\]\(|\*\*/)
+      const links = [...json.matchAll(/"url":"([^"]+)"/g)].map((m) => m[1])
+      expect(links.length, post.slug).toBeGreaterThan(3)
+      for (const link of links) {
+        const [, language, section, slug] = link.split('/')
+        expect(language).toBe(locale)
+        if (!slug) continue
+        const { totalDocs } = await payload.count({
+          collection: section as 'products' | 'crops' | 'deficiencies',
+          where: { slug: { equals: slug } },
+          overrideAccess: false,
+        })
+        expect(totalDocs, link).toBe(1)
+      }
+    }
+  }
+})
+
+it('never shows review notes to visitors, even on a published guide', async () => {
+  const { docs } = await payload.find({ collection: 'posts', where: { slug: { equals: 'wheat-fertilization' } }, draft: true })
+  const { id } = docs[0]
+  await payload.update({ collection: 'posts', id, data: { _status: 'published' } })
+  const seen = await payload.findByID({ collection: 'posts', id, overrideAccess: false })
+  expect(seen.title).toBeTruthy()
+  expect(seen.reviewNotes).toBeUndefined()
+  await payload.update({ collection: 'posts', id, data: { _status: 'draft' } })
+})
+
 it('adds nothing and overwrites nothing the second time', async () => {
   const { docs } = await payload.find({ collection: 'products', where: { slug: { equals: 'urea-46' } } })
   await payload.update({ collection: 'products', id: docs[0].id, data: { grade: 'edited' } })
   expect(await seed(payload)).toEqual({})
   expect((await payload.findByID({ collection: 'products', id: docs[0].id })).grade).toBe('edited')
+})
+
+it('keeps fertilizer grades in order inside Arabic text', () => {
+  expect(keepGradeOrder('زي NPK 20-20-20 أو 46-0-0')).toBe('زي \u2066NPK 20-20-20\u2069 أو \u206646-0-0\u2069')
+  expect(keepGradeOrder('بعد 20-25 يوم')).toBe('بعد 20-25 يوم')
 })

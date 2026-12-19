@@ -94,8 +94,25 @@ body.locked {
   font-size: 17.5px;
 }
 
-.prose > * + * {
+.site .prose > * + * {
   margin-top: 1.1em;
+}
+
+.site .prose > * + :is(h2, h3) {
+  margin-top: 1.8em;
+}
+
+.site .prose > :is(h2, h3) + * {
+  margin-top: 0.5em;
+}
+
+.prose :is(ul, ol) {
+  margin-bottom: 0;
+  padding-inline-start: 1.5em;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
 }
 
 .prose h2 {

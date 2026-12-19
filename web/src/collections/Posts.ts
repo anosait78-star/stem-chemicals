@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { agronomistSavesDraftsOnly, reviewedContentAccess } from '@/access'
+import { agronomistSavesDraftsOnly, allowField, reviewedContentAccess } from '@/access'
 import { demoField, publishedAtField, slugField } from '@/fields'
 import { groups, l } from '@/lib/labels'
 import { refreshAfterChange, refreshAfterDelete } from '@/lib/revalidate'
@@ -32,6 +32,17 @@ export const Posts: CollectionConfig = {
       ],
       label: l('النوع', 'Type'),
       admin: { position: 'sidebar' },
+    },
+    {
+      name: 'reviewNotes',
+      type: 'textarea',
+      label: l('ملاحظات المراجعة والمصادر', 'Review notes and sources'),
+      // Posts are public once published, but these notes never are
+      access: { read: allowField('admin', 'agronomist') },
+      admin: {
+        rows: 12,
+        description: l('لفريق العمل بس. مش بتظهر في الموقع.', 'For the team only. Never shown on the site.'),
+      },
     },
     { name: 'title', type: 'text', localized: true, required: true, label: l('العنوان', 'Title') },
     { name: 'excerpt', type: 'textarea', localized: true, required: true, label: l('الملخص', 'Summary') },

@@ -2,6 +2,7 @@ import type { CollectionSlug, Payload, Where } from 'payload'
 
 import type { Locale } from '@/i18n/routing'
 
+import { articleContent, articles, keepGradeOrder } from './articles'
 import prototype from './prototype.json'
 
 type Text = { ar: string; en: string }
@@ -55,7 +56,7 @@ const newsSlugs = ['liquid-fertilizer-line', 'minya-wheat-workshop', 'iso-renewa
 
 /**
  * Loads the prototype content. Safe to run again: it only adds what is missing and never
- * changes a document that already exists. Everything it adds is marked as demo data.
+ * changes a document that already exists. Prototype content is marked as demo data.
  */
 export async function seed(payload: Payload) {
   const created: Record<string, number> = {}
@@ -190,6 +191,22 @@ export async function seed(payload: Payload) {
       title: n.title,
       excerpt: n.text,
       content: { ar: richText(n.text.ar, 'rtl'), en: richText(n.text.en, 'ltr') },
+    })
+  }
+
+  // Never published from here: an agronomist reviews them, then an admin publishes
+  for (const { slug, title, excerpt, reviewNotes, ...related } of articles) {
+    await add('posts', bySlug(slug), {
+      _status: 'draft',
+      demo: false,
+      slug,
+      kind: 'article',
+      title,
+      excerpt: { ...excerpt, ar: keepGradeOrder(excerpt.ar) },
+      reviewNotes,
+      content: { ar: await articleContent(payload, slug, 'ar'), en: await articleContent(payload, slug, 'en') },
+      products: productIds(related.products),
+      crops: related.crops.map((crop) => crops.get(crop)),
     })
   }
 

@@ -373,6 +373,10 @@ export interface Post {
    */
   demo?: boolean | null;
   kind: 'article' | 'news';
+  /**
+   * For the team only. Never shown on the site.
+   */
+  reviewNotes?: string | null;
   title: string;
   excerpt: string;
   image?: (number | null) | Media;
@@ -894,6 +898,7 @@ export interface PostsSelect<T extends boolean = true> {
   publishedAt?: T;
   demo?: T;
   kind?: T;
+  reviewNotes?: T;
   title?: T;
   excerpt?: T;
   image?: T;

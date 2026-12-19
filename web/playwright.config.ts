@@ -6,6 +6,13 @@ import { defineConfig, devices } from '@playwright/test'
  */
 import 'dotenv/config'
 
+import { base } from './tests/helpers/base'
+
+// The helpers open the database too. One made by migrations must not be reshaped the way `pnpm dev` does it.
+if (process.env.E2E_BASE_URL) process.env.PAYLOAD_MIGRATING = 'true'
+
+const rehearsal = base.startsWith('https://localhost')
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -21,20 +28,28 @@ export default defineConfig({
   reporter: 'list',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-    /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: 'http://localhost:30000',
+    /* The local rehearsal of the live server signs its own certificate */
+    ignoreHTTPSErrors: rehearsal,
+    launchOptions: { args: rehearsal ? ['--ignore-certificate-errors'] : [] },
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   },
   projects: [
     {
-      name: 'chromium',
+      name: 'desktop',
       use: { ...devices['Desktop Chrome'], channel: 'chrome' // installed browser, nothing to download
       },
     },
+    {
+      // Touch, a narrow screen and a phone browser. The panel and the search engine checks do not depend on these.
+      name: 'phone',
+      testMatch: /(frontend|forms)\.e2e/,
+      use: { ...devices['Pixel 7'], channel: 'chrome' },
+    },
   ],
-  webServer: {
+  // E2E_BASE_URL means the site is already running somewhere
+  webServer: process.env.E2E_BASE_URL ? undefined : {
     command: 'pnpm dev',
     reuseExistingServer: true,
     url: 'http://localhost:30000/ar',

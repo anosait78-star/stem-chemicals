@@ -6,3 +6,8 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - unrs-resolver
+# Fixed versions of libraries that Payload brings in. Remove a line once Payload itself moves past it.
+overrides:
+  dompurify: ^3.5.1
+  happy-dom: ^21.0.4
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0

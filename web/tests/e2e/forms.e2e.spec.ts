@@ -1,21 +1,24 @@
 import { type APIRequestContext, expect, type Page, test } from '@playwright/test'
 
+import { base } from '../helpers/base'
 import { tinyPdf } from '../helpers/pdf'
 import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
 
-const base = 'http://localhost:30000'
 const mailbox = 'http://127.0.0.1:18025/api/v1'
 const run = Date.now().toString().slice(-7)
 const company = `شركة اختبار ${run}`
 
 let staff: APIRequestContext
 
-/** Each test comes from its own address, so the rate limit of one does not stop another */
+/** Each test comes from its own address, new in every run, so the rate limit of one does not stop another */
+const network = `198.18.${Math.floor(Math.random() * 256)}`
 let address = 0
-const nextAddress = () => `198.51.100.${++address}`
+const nextAddress = () => `${network}.${++address}`
+// Locally the site reads x-real-ip. Behind Nginx it is Cloudflare's header that counts.
+const from = (ip: string) => ({ 'x-real-ip': ip, 'cf-connecting-ip': ip })
 const useAddress = async (page: Page, ip = nextAddress()) => {
   await page.route('**/api/forms/**', (route) =>
-    route.continue({ headers: { ...route.request().headers(), 'x-real-ip': ip } }),
+    route.continue({ headers: { ...route.request().headers(), ...from(ip) } }),
   )
 }
 
@@ -183,6 +186,25 @@ test('quote and contact forms are saved and emailed', async ({ page }) => {
   await expect.poll(async () => (await mails(run)).length, { timeout: 20_000 }).toBeGreaterThan(0)
 })
 
+test('the English application form works too', async ({ page }) => {
+  await useAddress(page)
+  await page.goto(`${base}/en/become-a-distributor`)
+  const send = page.getByRole('button', { name: 'Submit request' })
+  await send.click()
+  await expect(page.locator('.field .err')).toHaveCount(7)
+  await expect(page.getByText('This field is required').first()).toBeVisible()
+  await page.getByLabel('Full name').fill('Sara Mahmoud')
+  await page.getByLabel('Company or shop name').fill(`${company} English`)
+  await page.getByText('Authorized agent', { exact: true }).click()
+  await page.getByLabel('Governorate').selectOption('luxor')
+  await page.getByLabel('District or city').fill('Esna')
+  await page.locator('[name="address"]').fill('Station street 5')
+  await page.getByLabel('Mobile number').fill('01112345678')
+  await botCheckPassed(page)
+  await send.click()
+  await expect(page.getByRole('heading', { name: 'Your request was received' })).toBeVisible({ timeout: 20_000 })
+})
+
 test('without the bot check nothing is sent, and the visitor is told', async ({ page }) => {
   await page.route('https://challenges.cloudflare.com/**', (route) => route.abort())
   let sent = 0
@@ -202,7 +224,7 @@ test.describe('the server refuses', () => {
   const post = (request: APIRequestContext, multipart: object, options: { form?: string; headers?: object } = {}) =>
     request.post(`${base}/api/forms/${options.form ?? 'contact'}`, {
       multipart: multipart as never,
-      headers: { origin: base, 'x-real-ip': nextAddress(), ...options.headers } as never,
+      headers: { origin: base, ...from(nextAddress()), ...options.headers } as never,
     })
   const saved = async () => (await list('messages', `&where[name][equals]=${encodeURIComponent(contact.name)}`)).totalDocs
 
@@ -217,7 +239,7 @@ test.describe('the server refuses', () => {
     expect((await post(request, { ...contact, ...token, website: 'http://spam' })).status()).toBe(200)
     expect(await saved()).toBe(0)
 
-    const flood = { 'x-real-ip': nextAddress() }
+    const flood = from(nextAddress())
     const statuses: number[] = []
     for (let i = 0; i < 11; i++) statuses.push((await post(request, contact, { headers: flood })).status())
     expect(statuses.slice(0, 10)).not.toContain(429)

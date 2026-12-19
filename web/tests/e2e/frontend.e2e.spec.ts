@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test'
 import { getPayload } from 'payload'
 
 import config from '../../src/payload.config.js'
+import { base } from '../helpers/base'
 import { login } from '../helpers/login'
 import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
 
-const base = 'http://localhost:30000'
 const WIDTHS = [360, 768, 1280]
 
 for (const locale of ['ar', 'en']) {
@@ -14,6 +14,11 @@ for (const locale of ['ar', 'en']) {
     const problems: string[] = []
     let current = ''
     page.on('console', (m) => m.type() === 'error' && problems.push(`${current} console: ${m.text()}`))
+    // Leaving a page cancels what it was still loading, which is fine
+    page.on('requestfailed', (r) => {
+      const why = r.failure()?.errorText
+      if (why !== 'net::ERR_ABORTED') problems.push(`${current} request: ${r.url()} ${why}`)
+    })
     page.on('pageerror', (e) => problems.push(`${current} error: ${e.message}`))
 
     const queue = [`/${locale}`]
@@ -133,6 +138,7 @@ test.describe('editing in the panel', () => {
     await login({ page, user: testUser })
     const save = async (value: string, draft: boolean) => {
       const response = await page.request.patch(`${base}/api/products/${id}?draft=${draft}`, {
+        headers: { origin: base },
         data: { grade: value, _status: draft ? 'draft' : 'published' },
       })
       expect(response.status()).toBe(200)

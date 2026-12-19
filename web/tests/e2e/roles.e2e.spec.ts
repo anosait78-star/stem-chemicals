@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test'
 import { getPayload } from 'payload'
 
 import config from '../../src/payload.config.js'
+import { base } from '../helpers/base'
 
-const base = 'http://localhost:30000'
 const user = { name: 'E2E agronomist', email: 'e2e-agro@test.example', password: 'local-e2e-password', role: 'agronomist' as const }
 
 const remove = async () => {

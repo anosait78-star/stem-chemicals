@@ -84,8 +84,12 @@ export const getPost = cache(
     (await (await client()).find({ collection: 'posts', locale, depth: 1, ...visitor, ...bySlug(slug) })).docs[0],
 )
 
+/** The server image is built before any database exists. Its pages are made on their first visit instead. */
+export const buildWithoutDatabase = process.env.BUILD_WITHOUT_DATABASE === 'true'
+
 /** Pages to build ahead of time. New ones are built on their first visit. */
 export async function publishedSlugs(collection: 'products' | 'crops' | 'deficiencies' | 'posts') {
+  if (buildWithoutDatabase) return []
   const { docs } = await (await client()).find({ collection, depth: 0, select: { slug: true }, ...visitor })
   return docs.map(({ slug }) => ({ slug }))
 }

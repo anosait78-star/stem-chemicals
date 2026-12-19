@@ -6,7 +6,7 @@ const hits = new Map<string, number[]>()
 
 /**
  * At most 10 submissions per address every 10 minutes. Kept in memory, which fits one server.
- * Nginx must set X-Real-IP itself, so visitors cannot invent it (see deploy/ in phase 7).
+ * Nginx must set X-Real-IP itself, so visitors cannot invent it (see deploy/nginx).
  */
 export function tooManyRequests(key: string, now = Date.now()): boolean {
   const recent = (hits.get(key) ?? []).filter((time) => now - time < WINDOW)

@@ -15,7 +15,7 @@ import { Icon } from '@/components/Icon'
 import { RevealObserver } from '@/components/RevealObserver'
 import { direction, routing } from '@/i18n/routing'
 import { whatsappLink } from '@/lib/format'
-import { getSettings } from '@/lib/site'
+import { buildWithoutDatabase, getSettings } from '@/lib/site'
 import { indexable, siteURL } from '@/lib/siteUrl'
 
 // Two parts of the same font. Both load early, because every page mixes Arabic with Latin digits and names.
@@ -36,7 +36,7 @@ const latin = localFont({
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> }
 
-export const generateStaticParams = () => routing.locales.map((locale) => ({ locale }))
+export const generateStaticParams = () => (buildWithoutDatabase ? [] : routing.locales.map((locale) => ({ locale })))
 
 export const viewport: Viewport = { themeColor: '#1F7A3A' }
 

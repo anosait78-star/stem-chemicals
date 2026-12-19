@@ -1,6 +1,7 @@
 # STEM Chemicals website
 
-Next.js + Payload CMS + PostgreSQL. The full plan is in `../PLAN.md`, the design reference is `../index.html`.
+Next.js + Payload CMS + PostgreSQL. The full plan is in `../PLAN.md`, the design reference is `../index.html`,
+the guide for people who use the panel is `../PANEL-GUIDE.md`, and the server is in `deploy/README.md`.
 
 ## Run it
 
@@ -29,7 +30,8 @@ The first visit to `/admin` asks you to create the first user.
 | `pnpm build` | Production build |
 | `pnpm typecheck` / `pnpm lint` | Code checks |
 | `pnpm test:int` | Unit and integration tests (needs `pnpm db:up`; uses its own `stem_test` database) |
-| `pnpm test:e2e` | Browser tests, in the installed Google Chrome |
+| `pnpm test:e2e` | Browser tests on desktop and phone, in the installed Google Chrome. `E2E_BASE_URL` points them at a running copy |
+| `pnpm audit --prod` | Known security problems in the libraries. Run it every month |
 | `pnpm generate:types` | Run after changing collections |
 | `pnpm seed` | Load the prototype content. Safe to repeat: never changes existing content |
 | `pnpm db:down` | Stop the database. Data is kept |
@@ -63,4 +65,5 @@ To test what the live site sends: `SITE_INDEXABLE=true` for both `pnpm build` an
 ## When you change collections
 
 `pnpm dev` updates the local database by itself. If it asks whether a column was created or renamed, answer in the terminal.
-Production needs migrations instead: they are created in phase 7.
+The live server uses migrations instead, which run when it starts. When your change is done, create one and commit it:
+`pnpm payload migrate:create some-name`.

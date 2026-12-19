@@ -49,3 +49,8 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Server secrets, certificates and backups
+/deploy/certs
+/deploy/rehearsal/certs
+/deploy/backups

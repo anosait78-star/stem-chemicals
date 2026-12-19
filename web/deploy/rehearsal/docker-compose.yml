@@ -1,0 +1,9 @@
+# Added on top of ../docker-compose.yml for a trial run on your own computer. Never used on the server.
+services:
+  postgres:
+    ports: ['127.0.0.1:30432:5432'] # the browser tests look inside the database
+    networks: [private, public]
+  nginx:
+    volumes:
+      - ./rehearsal/trust-tests.conf:/etc/nginx/conf.d/trust-tests.conf:ro
+      - ./rehearsal/certs:/etc/nginx/certs:ro

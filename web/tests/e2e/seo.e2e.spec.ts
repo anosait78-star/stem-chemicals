@@ -1,8 +1,8 @@
 import { type APIRequestContext, expect, test } from '@playwright/test'
 
+import { base } from '../helpers/base'
 import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
 
-const base = 'http://localhost:30000'
 // Build with SITE_INDEXABLE=true to check what the live site sends. Without it, search engines are kept out.
 const live = process.env.SITE_INDEXABLE === 'true'
 

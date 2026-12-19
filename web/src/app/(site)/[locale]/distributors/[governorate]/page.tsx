@@ -11,12 +11,13 @@ import type { Locale } from '@/i18n/routing'
 import { distributorSummaries } from '@/lib/distributors'
 import { governorates, optionLabel } from '@/lib/options'
 import { pageMetadata } from '@/lib/seo'
-import { getDistributors, pageLocale } from '@/lib/site'
+import { buildWithoutDatabase, getDistributors, pageLocale } from '@/lib/site'
 import { stores } from '@/lib/structuredData'
 
 type Props = PageProps<'/[locale]/distributors/[governorate]'>
 
 export async function generateStaticParams() {
+  if (buildWithoutDatabase) return []
   const used = new Set((await getDistributors('ar')).map((d) => d.governorate))
   return [...used].map((governorate) => ({ governorate }))
 }

@@ -4,6 +4,7 @@ import { APIError } from 'payload'
 import { allow, allowField, hasRole, hiddenExcept } from '@/access'
 import { groups, l } from '@/lib/labels'
 import { roles } from '@/lib/options'
+import { siteURL } from '@/lib/siteUrl'
 
 const MIN_PASSWORD = 10
 
@@ -47,7 +48,25 @@ export const Users: CollectionConfig = {
     group: groups.system,
     hidden: hiddenExcept('admin'),
   },
-  auth: { maxLoginAttempts: 5, lockTime: 10 * 60 * 1000, tokenExpiration: 8 * 60 * 60 },
+  auth: {
+    maxLoginAttempts: 5,
+    lockTime: 10 * 60 * 1000,
+    tokenExpiration: 8 * 60 * 60,
+    cookies: { sameSite: 'Lax', secure: siteURL.startsWith('https:') },
+    forgotPassword: {
+      generateEmailSubject: () => 'تغيير كلمة السر · Reset your password — STEM Chemicals',
+      // The address comes from our settings, never from the request, so nobody can aim this link elsewhere
+      generateEmailHTML: (args) => {
+        const link = `${siteURL}/admin/reset/${args?.token}`
+        return `<div dir="rtl">
+<p>وصلنا طلب لتغيير كلمة سر حسابك في لوحة تحكم استيم كيميكالز. الرابط شغال لمدة ساعة:</p>
+<p><a href="${link}">${link}</a></p>
+<p>لو مش إنت اللي طلبت، تجاهل الرسالة. كلمة السر مش هتتغير.</p>
+</div>
+<div dir="ltr"><p>Use the link above to reset your admin password. It works for one hour. If you did not ask for this, ignore this email.</p></div>`
+      },
+    },
+  },
   access: {
     admin: ({ req }) => Boolean(req.user),
     read: adminOrSelf,

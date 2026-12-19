@@ -5,6 +5,9 @@ import { languageLinks } from '@/lib/seo'
 import { getCrops, getDeficiencies, getDistributors, getPosts, getProducts } from '@/lib/site'
 import { absolute } from '@/lib/siteUrl'
 
+/** Read from the database on each visit, so it is never out of date and the build needs no database */
+export const dynamic = 'force-dynamic'
+
 type Entry = { path: string; updated?: string }
 
 const newest = (dates: string[]) => dates.sort().at(-1)

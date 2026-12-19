@@ -1,12 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { getPayload } from 'payload'
 
-import config from '../../src/payload.config.js'
+import { base } from '../helpers/base'
 import { login } from '../helpers/login'
 import { tinyPdf } from '../helpers/pdf'
 import { cleanupTestUser, seedTestUser, testUser } from '../helpers/seedUser'
 
-const base = 'http://localhost:30000'
 
 test.beforeAll(seedTestUser)
 test.afterAll(cleanupTestUser)
@@ -27,13 +25,14 @@ test('admin can open every section', async ({ page }) => {
 })
 
 test('private documents open for staff only', async ({ page, playwright }) => {
-  const payload = await getPayload({ config })
   const data = tinyPdf()
-  const document = await payload.create({
-    collection: 'documents',
-    data: {},
-    file: { data, mimetype: 'application/pdf', name: 'tax-card.pdf', size: data.length },
+  await login({ page, user: testUser })
+  const uploaded = await page.request.post(`${base}/api/documents`, {
+    headers: { origin: base },
+    multipart: { _payload: '{}', file: { name: 'tax-card.pdf', mimeType: 'application/pdf', buffer: data } },
   })
+  expect(uploaded.status()).toBe(201)
+  const document = (await uploaded.json()).doc
   const url = `${base}/api/documents/file/${document.filename}`
   try {
     const visitor = await playwright.request.newContext()
@@ -41,11 +40,10 @@ test('private documents open for staff only', async ({ page, playwright }) => {
     expect((await visitor.get(`${base}/api/documents/${document.id}`)).status()).toBe(403)
     expect((await visitor.get(`${base}/api/applications`)).status()).toBe(403)
 
-    await login({ page, user: testUser })
-    const opened = await page.request.get(url)
+    const opened = await page.request.get(url, { headers: { origin: base } })
     expect(opened.status()).toBe(200)
     expect(Buffer.compare(await opened.body(), data)).toBe(0)
   } finally {
-    await payload.delete({ collection: 'documents', id: document.id })
+    await page.request.delete(`${base}/api/documents/${document.id}`, { headers: { origin: base } })
   }
 })

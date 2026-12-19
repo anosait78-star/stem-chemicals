@@ -1,0 +1,11 @@
+# Only what the build needs reaches the image. Secrets and uploads never do.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!public
+!src
+!deploy/create-admin.mjs

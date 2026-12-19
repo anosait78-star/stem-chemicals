@@ -22,6 +22,7 @@ import { Products } from './collections/Products'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { siteURL } from './lib/siteUrl'
+import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -60,7 +61,14 @@ export default buildConfig({
   ],
   globals: [SiteSettings],
   graphQL: { disable: true },
-  db: postgresAdapter({ pool: { connectionString: env('DATABASE_URL') } }),
+  // A signed-in session only counts for requests that come from the site itself
+  csrf: [siteURL],
+  db: postgresAdapter({
+    pool: { connectionString: env('DATABASE_URL') },
+    migrationDir: path.resolve(dirname, 'migrations'),
+    // The live server updates its tables when it starts. Locally `pnpm dev` does that instead.
+    prodMigrations: process.env.RUN_MIGRATIONS === 'true' ? migrations : undefined,
+  }),
   editor: lexicalEditor(),
   email: nodemailerAdapter({
     defaultFromAddress: env('EMAIL_FROM_ADDRESS'),
@@ -69,6 +77,7 @@ export default buildConfig({
     transportOptions: {
       host: env('SMTP_HOST'),
       port: Number(process.env.SMTP_PORT || 587),
+      secure: process.env.SMTP_PORT === '465',
       ...(process.env.SMTP_USER
         ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } }
         : {}),

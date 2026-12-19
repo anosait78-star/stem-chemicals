@@ -1,4 +1,4 @@
-# Local development services only. Production files live in deploy/ (phase 7).
+# Local development services only. Production files live in deploy/.
 name: stem-chemicals
 
 services:

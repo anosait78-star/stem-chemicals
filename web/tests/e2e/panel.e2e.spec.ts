@@ -116,3 +116,18 @@ test('the panel fits a phone', async ({ browser }) => {
   await shot(page, 'phone-list')
   await page.close()
 })
+
+test('the panel starts light on a dark device, and remembers a choice of dark', async ({ browser }) => {
+  test.setTimeout(120_000)
+  const page = await browser.newPage({ locale: 'ar', viewport: { width: 1600, height: 1000 }, colorScheme: 'dark' })
+  const first = await page.goto(`${base}/admin/login`)
+  expect(await first!.text()).toContain('data-theme="light"') // drawn light at once, no flash
+  await login({ page, user: testUser })
+  const html = page.locator('html')
+  await expect(html).toHaveAttribute('data-theme', 'light')
+  await page.locator('.stm-segment button').nth(1).click()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await page.reload()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await page.close()
+})

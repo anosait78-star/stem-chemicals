@@ -16,18 +16,15 @@ type Props = {
 }
 
 const words = {
-  ar: { home: 'الرئيسية', site: 'افتح الموقع', logout: 'خروج', light: 'فاتح', dark: 'داكن', auto: 'تلقائي', theme: 'شكل اللوحة', account: 'حسابي', waiting: 'مستني' },
-  en: { home: 'Home', site: 'View site', logout: 'Log out', light: 'Light', dark: 'Dark', auto: 'Auto', theme: 'Appearance', account: 'My account', waiting: 'waiting' },
+  ar: { home: 'الرئيسية', site: 'افتح الموقع', logout: 'خروج', light: 'فاتح', dark: 'داكن', theme: 'شكل اللوحة', account: 'حسابي', waiting: 'مستني' },
+  en: { home: 'Home', site: 'View site', logout: 'Log out', light: 'Light', dark: 'Dark', theme: 'Appearance', account: 'My account', waiting: 'waiting' },
 }
 
 export function NavClient({ adminRoute, groups, lang, user, waiting }: Props) {
   const pathname = usePathname()
   const { hydrated, navOpen, navRef, shouldAnimate } = useNav()
-  const { autoMode, setTheme, theme } = useTheme()
+  const { setTheme, theme } = useTheme()
   const t = words[lang]
-  // Payload accepts 'auto' here (its own account page uses it), but its type leaves it out
-  const choose = setTheme as (value: 'light' | 'dark' | 'auto') => void
-  const mode = autoMode ? 'auto' : theme
 
   const link = (href: string, label: string, icon: string, tone: string, id?: string, count = 0) => {
     const active = href === adminRoute ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
@@ -76,8 +73,8 @@ export function NavClient({ adminRoute, groups, lang, user, waiting }: Props) {
         </nav>
         <div className="stm-foot">
           <div className="stm-segment" role="group" aria-label={t.theme}>
-            {(['light', 'dark', 'auto'] as const).map((value) => (
-              <button key={value} type="button" aria-pressed={mode === value} onClick={() => choose(value)}>
+            {(['light', 'dark'] as const).map((value) => (
+              <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)}>
                 {t[value]}
               </button>
             ))}

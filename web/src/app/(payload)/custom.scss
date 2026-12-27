@@ -294,7 +294,7 @@ html[data-theme='dark'] .stm-pill {
 
 .stm-segment {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   padding: 3px;
   border-radius: 11px;
   background: var(--stm-hover);

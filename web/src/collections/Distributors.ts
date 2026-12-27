@@ -42,6 +42,7 @@ export const Distributors: CollectionConfig = {
       index: true,
       label: l('ظاهر على الخريطة', 'Visible on the map'),
       admin: {
+        components: { Cell: '/components/admin/PillCell#PillCell' },
         position: 'sidebar',
         description: l('حدد المكان الأول، وبعدين علّم هنا.', 'Set the location first, then tick this.'),
       },

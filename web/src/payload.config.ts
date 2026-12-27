@@ -44,7 +44,14 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' | STEM Chemicals' },
+    meta: { titleSuffix: ' | STEM Chemicals', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg?v=3' }] },
+    components: {
+      Nav: '/components/admin/Nav#Nav',
+      actions: ['/components/admin/Spotlight#Spotlight'],
+      beforeLogin: ['/components/admin/Brand#LoginIntro'],
+      graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Mark' },
+      views: { dashboard: { Component: '/components/admin/Dashboard#Dashboard' } },
+    },
   },
   collections: [
     Products,
@@ -58,8 +65,9 @@ export default buildConfig({
     Documents,
     Media,
     Users,
-  ],
-  globals: [SiteSettings],
+    // The API tab is for programmers, not for the people who run the site
+  ].map((collection) => ({ ...collection, admin: { ...collection.admin, hideAPIURL: true } })),
+  globals: [{ ...SiteSettings, admin: { ...SiteSettings.admin, hideAPIURL: true } }],
   graphQL: { disable: true },
   // A signed-in session only counts for requests that come from the site itself
   csrf: [siteURL],
@@ -84,7 +92,12 @@ export default buildConfig({
     },
   }),
   // Language of the admin panel itself
-  i18n: { supportedLanguages: { ar, en }, fallbackLanguage: 'ar' },
+  i18n: {
+    supportedLanguages: { ar, en },
+    fallbackLanguage: 'ar',
+    // Payload's own wording has a spelling mistake here
+    translations: { ar: { general: { createNew: 'إضافة جديد' } } },
+  },
   // Languages of the content
   localization: {
     locales: [

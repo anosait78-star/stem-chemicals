@@ -49,6 +49,7 @@ export const demoField: CheckboxField = {
   index: true,
   label: l('بيانات تجريبية', 'Demo data'),
   admin: {
+    components: { Cell: '/components/admin/PillCell#PillCell' },
     position: 'sidebar',
     description: l('شيل العلامة لما البيانات تبقى حقيقية.', 'Untick once the data is real.'),
   },

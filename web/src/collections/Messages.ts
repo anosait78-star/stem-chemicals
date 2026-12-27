@@ -28,7 +28,7 @@ export const Messages: CollectionConfig = {
       defaultValue: false,
       index: true,
       label: l('تم الرد', 'Handled'),
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', components: { Cell: '/components/admin/PillCell#PillCell' } },
     },
     {
       name: 'kind',
@@ -39,7 +39,7 @@ export const Messages: CollectionConfig = {
         { value: 'quote', label: l('طلب عرض سعر', 'Quote request') },
       ],
       label: l('النوع', 'Type'),
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', components: { Cell: '/components/admin/PillCell#PillCell' } },
     },
     {
       type: 'row',

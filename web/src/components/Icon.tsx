@@ -4,7 +4,7 @@ type Props = { name: string; className?: string }
 export function Icon({ name, className = '' }: Props) {
   return (
     <svg className={`ic ${className}`} aria-hidden="true">
-      <use href={`/icons.svg#i-${name}`} />
+      <use href={`/icons.svg?v=2#i-${name}`} />
     </svg>
   )
 }

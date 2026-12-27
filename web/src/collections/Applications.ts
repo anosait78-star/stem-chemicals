@@ -47,6 +47,7 @@ export const Applications: CollectionConfig = {
       options: applicationStatuses,
       label: l('الحالة', 'Status'),
       admin: {
+        components: { Cell: '/components/admin/PillCell#PillCell' },
         position: 'sidebar',
         description: l(
           'لما تختار "مقبول" بيتعمل موزع مخفي. افتحه من تحت، حدد مكانه، وعلّم "ظاهر على الخريطة".',

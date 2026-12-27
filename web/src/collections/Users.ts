@@ -104,6 +104,7 @@ export const Users: CollectionConfig = {
       defaultValue: 'sales',
       options: roles,
       label: l('الدور', 'Role'),
+      admin: { components: { Cell: '/components/admin/PillCell#PillCell' } },
       access: { create: allowField('admin'), update: allowField('admin') },
     },
   ],

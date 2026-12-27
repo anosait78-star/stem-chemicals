@@ -1,3 +1,4 @@
+import { PillCell as PillCell_7ef9ada20c8e888438069b7d0da72f5c } from '../../../components/admin/PillCell'
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
@@ -27,10 +28,17 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LocationPicker as LocationPicker_750ad03fcdac65bfe0e60bd8f6b921a8 } from '../../../components/admin/LocationPicker'
+import { Nav as Nav_965175d01b56876a09418037afb35340 } from '../../../components/admin/Nav'
+import { Mark as Mark_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
+import { Logo as Logo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
+import { Spotlight as Spotlight_34e0595091cd4231bc983a8d04d67f10 } from '../../../components/admin/Spotlight'
+import { LoginIntro as LoginIntro_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
+import { Dashboard as Dashboard_16b88e9b8c48e393fa86591406efd08f } from '../../../components/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/PillCell#PillCell": PillCell_7ef9ada20c8e888438069b7d0da72f5c,
   "@payloadcms/plugin-seo/client#OverviewComponent": OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
@@ -60,5 +68,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/LocationPicker#LocationPicker": LocationPicker_750ad03fcdac65bfe0e60bd8f6b921a8,
+  "/components/admin/Nav#Nav": Nav_965175d01b56876a09418037afb35340,
+  "/components/admin/Brand#Mark": Mark_81fda60f3e3709e861f40982a767707d,
+  "/components/admin/Brand#Logo": Logo_81fda60f3e3709e861f40982a767707d,
+  "/components/admin/Spotlight#Spotlight": Spotlight_34e0595091cd4231bc983a8d04d67f10,
+  "/components/admin/Brand#LoginIntro": LoginIntro_81fda60f3e3709e861f40982a767707d,
+  "/components/admin/Dashboard#Dashboard": Dashboard_16b88e9b8c48e393fa86591406efd08f,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

@@ -1,7 +1,7 @@
 # On a server that already runs other sites
 
 The files one folder up need an empty server, because they bring their own Nginx and take ports 80 and 443. These put the
-site beside others instead, with the Nginx, PostgreSQL and PM2 already there. Used for the trial at stem.om-elnoor.com.
+site beside others instead, with the Nginx, PostgreSQL and PM2 already there. Used for stem-ch.com.
 
 Everything of this site is in `~/stem-chemicals`:
 
@@ -13,8 +13,8 @@ Everything of this site is in `~/stem-chemicals`:
 | `backups` | Made before every new version. Copies stay 14 days |
 | `bin` | Its own Node, so the one the other sites use stays as it is |
 
-Outside that folder it only has a database and a role called `stem_chemicals`, one Nginx file and one certificate named after
-the domain, and `stem-chemicals` in PM2. It listens on 127.0.0.1 only. The scripts stop if another site has the port.
+Outside that folder it only has a database and a role called `stem_chemicals`, one Nginx file named after the
+domain, a certificate for each address, and `stem-chemicals` in PM2. It listens on 127.0.0.1 only. The scripts stop if another site has the port.
 
 ## First time
 
@@ -29,5 +29,12 @@ the domain, and `stem-chemicals` in PM2. It listens on 127.0.0.1 only. The scrip
 ## New versions
 
 Copy the new code over, then `./deploy.sh`. The same after any change in `shared/.env`. `./restore.sh` brings back a backup.
+
+## Another domain
+
+1. Point the new domain, and its `www`, at the server.
+2. In `shared/.env` change `DOMAIN`, `NEXT_PUBLIC_SITE_URL` and `EMAIL_FROM_ADDRESS`. Put the old domain and `www` in
+   `REDIRECT_DOMAINS`, so old links lead to the same page on the new one.
+3. `./build.sh`, then `sudo ./setup-root.sh`, then `SKIP_BUILD=true ./deploy.sh`.
 
 Nightly and off-server backups are not set up here. Do that before any real data goes in.

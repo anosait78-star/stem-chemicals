@@ -19,6 +19,8 @@ cat > "$file" << EOF
 DOMAIN=$domain
 PORT=$port
 NEXT_PUBLIC_SITE_URL=https://$domain
+# Other addresses that lead to this one, with spaces between them, like: www.example.com old.example.com
+REDIRECT_DOMAINS=
 
 # Lets Google in. Never set it to true on a trial address.
 SITE_INDEXABLE=false

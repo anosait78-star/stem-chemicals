@@ -1,4 +1,4 @@
-import type { Access, CollectionBeforeOperationHook, FieldAccess, PayloadRequest } from 'payload'
+import type { Access, CollectionBeforeOperationHook, FieldAccess, GlobalBeforeOperationHook, PayloadRequest } from 'payload'
 import { Forbidden } from 'payload'
 
 import type { User } from '@/payload-types'
@@ -57,4 +57,22 @@ export const reviewedContentAccess = {
   create: draftOnlyForAgronomist,
   update: draftOnlyForAgronomist,
   delete: allow('admin'),
+}
+
+/**
+ * Pages read the content on the server, so visitors never need the data API. Leaving it open lets
+ * one crafted query keep the whole site busy. Public files do not come through here.
+ */
+const refuseVisitors = ({ overrideAccess, req }: { overrideAccess?: boolean; req: PayloadRequest }) => {
+  if (req.payloadAPI === 'REST' && !req.user && !overrideAccess) throw new Forbidden(req.t)
+}
+
+export const staffOnlyApi: CollectionBeforeOperationHook = ({ args, operation, overrideAccess, req }) => {
+  if (operation === 'read' || operation === 'count') refuseVisitors({ overrideAccess, req })
+  return args
+}
+
+export const staffOnlyGlobalApi: GlobalBeforeOperationHook = ({ args, overrideAccess, req }) => {
+  refuseVisitors({ overrideAccess, req })
+  return args
 }

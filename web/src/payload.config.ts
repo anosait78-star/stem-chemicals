@@ -9,6 +9,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { staffOnlyApi, staffOnlyGlobalApi } from './access'
 import { Applications } from './collections/Applications'
 import { Certificates } from './collections/Certificates'
 import { Crops } from './collections/Crops'
@@ -66,8 +67,21 @@ export default buildConfig({
     Media,
     Users,
     // The API tab is for programmers, not for the people who run the site
-  ].map((collection) => ({ ...collection, admin: { ...collection.admin, hideAPIURL: true } })),
-  globals: [{ ...SiteSettings, admin: { ...SiteSettings.admin, hideAPIURL: true } }],
+  ].map((collection) => ({
+    ...collection,
+    admin: { ...collection.admin, hideAPIURL: true },
+    hooks: { ...collection.hooks, beforeOperation: [staffOnlyApi, ...(collection.hooks?.beforeOperation ?? [])] },
+  })),
+  globals: [
+    {
+      ...SiteSettings,
+      admin: { ...SiteSettings.admin, hideAPIURL: true },
+      hooks: { ...SiteSettings.hooks, beforeOperation: [staffOnlyGlobalApi, ...(SiteSettings.hooks?.beforeOperation ?? [])] },
+    },
+  ],
+  // Products, crops and deficiencies point at each other, so every extra level multiplies the work.
+  // Two is the most any page uses. Without this, one request can take the site down.
+  maxDepth: 2,
   graphQL: { disable: true },
   // A signed-in session only counts for requests that come from the site itself
   csrf: [siteURL],

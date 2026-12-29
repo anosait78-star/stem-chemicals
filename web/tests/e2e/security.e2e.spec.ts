@@ -45,6 +45,19 @@ test('visitors can read nothing private and write nothing at all', async ({ requ
   expect(settings).not.toContain('salesEmail')
 })
 
+test('visitors cannot use the data API, and nobody can make it load without end', async ({ request }) => {
+  for (const path of ['products', 'crops?depth=10&limit=0', 'deficiencies', 'posts', 'certificates', 'distributors', 'media', 'products/count', 'products/1', 'globals/site-settings']) {
+    expect((await request.get(`${base}/api/${path}`)).status(), path).toBe(403)
+  }
+  await signIn(request)
+  const read = async (depth: number) => {
+    const response = await request.get(`${base}/api/products?limit=0&depth=${depth}`, { headers: { origin: base }, timeout: 20_000 })
+    expect(response.status()).toBe(200)
+    return (await response.body()).length
+  }
+  expect(await read(10)).toBe(await read(2))
+})
+
 test('another site cannot use the session of someone signed in', async ({ request }) => {
   const cookie = (await signIn(request)).headers()['set-cookie']
   expect(cookie).toContain('HttpOnly')

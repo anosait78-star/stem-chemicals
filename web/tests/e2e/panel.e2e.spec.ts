@@ -114,6 +114,18 @@ test('the panel fits a phone', async ({ browser }) => {
   await page.waitForURL(/collections\/applications/)
   await noSidewaysScroll(page)
   await shot(page, 'phone-list')
+
+  // Forms, the text editor and long titles stay inside the screen too, on a phone and on a computer
+  const { docs } = await (await page.request.get(`${base}/api/posts?limit=1&depth=0&draft=true&sort=-title`, { headers: { origin: base } })).json()
+  for (const path of [`posts/${docs[0].id}`, 'products/create', 'crops/create', 'distributors/create']) {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(`${base}/admin/collections/${path}`)
+    await expect(page.locator('.document-fields')).toBeVisible()
+    if (path.startsWith('posts')) await expect(page.locator('.link-editor')).toBeAttached()
+    await noSidewaysScroll(page)
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await noSidewaysScroll(page)
+  }
   await page.close()
 })
 

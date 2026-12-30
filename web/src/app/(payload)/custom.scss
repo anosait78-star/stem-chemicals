@@ -1081,6 +1081,22 @@ html[data-theme='dark'] .stm-logo-dark {
 
 /* ---------- Small screens ---------- */
 
+/* The text editor parks its hidden link box 10,000px to the left. A right-to-left page grows to reach it. */
+.document-fields {
+  overflow-x: clip;
+}
+
+/* A long title in the top bar gives way instead of pushing the page sideways */
+.app-header__step-nav-wrapper,
+.app-header__step-nav,
+.app-header__step-nav > :is(a, .step-nav__last):not(.step-nav__home) {
+  min-width: 0;
+}
+
+.app-header__step-nav > :is(.step-nav__home, span:not(.step-nav__last)) {
+  flex: none;
+}
+
 @media (max-width: 1024px) {
   /* The list is a card here, so it scrolls inside itself instead of running past the screen edge */
   .collection-list .table {

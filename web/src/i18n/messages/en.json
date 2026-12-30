@@ -152,6 +152,8 @@
     "email_l": "Email",
     "address_l": "Address",
     "hours_l": "Working hours",
+    "tax_l": "Tax number",
+    "register_l": "Commercial register",
     "wa_l": "WhatsApp",
     "quick_links": "Quick links",
     "our_products": "Our products",

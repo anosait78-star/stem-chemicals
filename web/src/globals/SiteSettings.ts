@@ -1,13 +1,27 @@
-import type { GlobalConfig, TextField, TextFieldSingleValidation } from 'payload'
+import type { FieldHook, GlobalConfig, TextField, TextFieldSingleValidation } from 'payload'
 
 import { allow, allowField, anyone, hiddenExcept } from '@/access'
 import { linesField, locationField } from '@/fields'
 import { groups, l } from '@/lib/labels'
+import { toLatinDigits, whatsappNumber } from '@/lib/phone'
 import { refreshAfterGlobal } from '@/lib/revalidate'
 
 const internationalNumber: TextFieldSingleValidation = (value) =>
-  /^\d{10,15}$/.test(value || '') ||
-  'أرقام بس بكود الدولة، زي 201000000000 · Digits only with country code'
+  /^[1-9]\d{9,14}$/.test(whatsappNumber(value || '')) ||
+  'اكتب رقم الموبايل زي 01012345678، أو بكود الدولة لو من بره مصر · Type it like 01012345678, or with the country code'
+
+/** Saves a tidy value whatever way it was typed */
+const tidy =
+  (change: (value: string) => string): FieldHook =>
+  ({ value }) =>
+    typeof value === 'string' ? change(value.trim()) : value
+
+const taxDigits = (value: string) => toLatinDigits(value).replace(/[\s-]/g, '')
+
+const taxNumber: TextFieldSingleValidation = (value) =>
+  !value ||
+  /^\d{9}$/.test(taxDigits(value)) ||
+  'رقم التسجيل الضريبي 9 أرقام، زي 123-456-789 · The tax registration number has 9 digits'
 
 const httpsLink: TextFieldSingleValidation = (value) =>
   !value || /^https:\/\//.test(value) || 'الرابط لازم يبدأ بـ https · The link must start with https'
@@ -34,7 +48,15 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'phone', type: 'text', required: true, label: l('التليفون', 'Phone') },
             { name: 'hotline', type: 'text', label: l('الخط الساخن', 'Hotline') },
-            { name: 'whatsapp', type: 'text', required: true, validate: internationalNumber, label: l('واتساب', 'WhatsApp') },
+            {
+              name: 'whatsapp',
+              type: 'text',
+              required: true,
+              validate: internationalNumber,
+              hooks: { beforeValidate: [tidy(whatsappNumber)] },
+              label: l('واتساب', 'WhatsApp'),
+              admin: { description: l('اكتبه عادي زي 01012345678.', 'Type it as usual, like 01012345678.') },
+            },
             { name: 'email', type: 'email', required: true, label: l('الإيميل', 'Email') },
             {
               name: 'salesEmail',
@@ -50,6 +72,27 @@ export const SiteSettings: GlobalConfig = {
             },
             { name: 'address', type: 'text', localized: true, required: true, label: l('العنوان', 'Address') },
             { name: 'hours', type: 'text', localized: true, label: l('مواعيد العمل', 'Working hours') },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'taxNumber',
+                  type: 'text',
+                  validate: taxNumber,
+                  hooks: { beforeValidate: [tidy((value) => taxDigits(value).replace(/^(\d{3})(\d{3})(\d{3})$/, '$1-$2-$3'))] },
+                  label: l('الرقم الضريبي', 'Tax number'),
+                  admin: { description: l('بيظهر في الموقع. سيبه فاضي علشان يختفي.', 'Shown on the site. Leave it empty to hide it.') },
+                },
+                {
+                  name: 'commercialRegister',
+                  type: 'text',
+                  maxLength: 60,
+                  hooks: { beforeValidate: [tidy(toLatinDigits)] },
+                  label: l('السجل التجاري', 'Commercial register'),
+                  admin: { description: l('بيظهر في الموقع. سيبه فاضي علشان يختفي.', 'Shown on the site. Leave it empty to hide it.') },
+                },
+              ],
+            },
             locationField,
             {
               name: 'social',

@@ -1145,6 +1145,9 @@ export interface SiteSetting {
   id: number;
   phone: string;
   hotline?: string | null;
+  /**
+   * Type it as usual, like 01012345678.
+   */
   whatsapp: string;
   email: string;
   /**
@@ -1153,6 +1156,14 @@ export interface SiteSetting {
   salesEmail?: string | null;
   address: string;
   hours?: string | null;
+  /**
+   * Shown on the site. Leave it empty to hide it.
+   */
+  taxNumber?: string | null;
+  /**
+   * Shown on the site. Leave it empty to hide it.
+   */
+  commercialRegister?: string | null;
   /**
    * Click the place on the map, or type the two numbers from Google Maps.
    */
@@ -1229,6 +1240,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   salesEmail?: T;
   address?: T;
   hours?: T;
+  taxNumber?: T;
+  commercialRegister?: T;
   location?:
     | T
     | {

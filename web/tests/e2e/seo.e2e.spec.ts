@@ -83,7 +83,7 @@ test('every page in the sitemap is complete and unique for search engines', asyn
   expect(problems).toEqual([])
 })
 
-test.describe('Google settings in the panel', () => {
+test.describe('Site settings in the panel', () => {
   let staff: APIRequestContext
   const set = async (data: object) => {
     const response = await staff.post(`${base}/api/globals/site-settings`, { data })
@@ -102,7 +102,30 @@ test.describe('Google settings in the panel', () => {
     await cleanupTestUser()
   })
 
-  test('are refused unless they look right, then reach the pages and count contacts', async ({ page, request }) => {
+  test('contact and legal details change everywhere on the site', async ({ request }) => {
+    const read = async () => (await staff.get(`${base}/api/globals/site-settings?depth=0`)).json()
+    const { phone, whatsapp, email } = await read()
+    try {
+      expect(await set({ taxNumber: '12345' })).toBe(400)
+      expect(await set({ whatsapp: '12' })).toBe(400)
+      const details = { phone: '0554443322', whatsapp: '٠١٠١٢٣٤٥٦٧٨', email: 'new@test.example', taxNumber: '٩٨٧٦٥٤٣٢١', commercialRegister: '٤٥٦٧٨' }
+      expect(await set(details)).toBe(200)
+      expect(await read()).toMatchObject({ whatsapp: '201012345678', taxNumber: '987-654-321', commercialRegister: '45678' })
+      for (const path of ['/ar', '/en', '/ar/contact']) {
+        const page = async () => (await request.get(base + path)).text()
+        await expect.poll(page, { timeout: 20_000 }).toContain('987-654-321')
+        const html = await page()
+        for (const text of ['45678', '0554443322', 'wa.me/201012345678', 'mailto:new@test.example']) expect(html, path).toContain(text)
+        expect(html, path).not.toContain(`wa.me/${whatsapp}`)
+      }
+    } finally {
+      expect(await set({ phone, whatsapp, email, taxNumber: null, commercialRegister: null })).toBe(200)
+    }
+    // Empty fields leave nothing behind, not even their label
+    await expect.poll(async () => (await request.get(`${base}/ar/contact`)).text(), { timeout: 20_000 }).not.toMatch(/987-654-321|class="ftr-legal"/)
+  })
+
+  test('Google codes are refused unless they look right, then reach the pages and count contacts', async ({ page, request }) => {
     const home = async () => (await request.get(`${base}/ar`)).text()
     const before = await home()
     expect(before).not.toContain('googletagmanager')

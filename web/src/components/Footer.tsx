@@ -106,6 +106,20 @@ export async function Footer({ locale }: { locale: Locale }) {
         <span>
           © {new Date().getFullYear()} {site('name')} — {t('rights')}
         </span>
+        {(settings.taxNumber || settings.commercialRegister) && (
+          <span className="ftr-legal">
+            {settings.taxNumber && (
+              <span>
+                {t('tax_l')}: <bdi>{settings.taxNumber}</bdi>
+              </span>
+            )}
+            {settings.commercialRegister && (
+              <span>
+                {t('register_l')}: <bdi>{settings.commercialRegister}</bdi>
+              </span>
+            )}
+          </span>
+        )}
       </div>
     </footer>
   )

@@ -23,6 +23,7 @@ export function organization(settings: SiteSetting, name: string, otherName: str
         foundingDate: String(stats.founded),
         email: settings.email,
         telephone: settings.phone,
+        ...(settings.taxNumber ? { taxID: settings.taxNumber } : {}),
         address: { '@type': 'PostalAddress', streetAddress: address, addressCountry: 'EG' },
         ...(location?.lat && location.lng
           ? { location: { '@type': 'Place', geo: { '@type': 'GeoCoordinates', latitude: location.lat, longitude: location.lng } } }

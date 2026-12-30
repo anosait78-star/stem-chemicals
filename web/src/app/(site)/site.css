@@ -535,6 +535,7 @@ textarea.inp{min-height:110px;resize:vertical}
 .soc a{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);transition:.2s}
 .soc a:hover{background:var(--s);color:#231a05}
 .ftr-bot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px 24px;margin-top:48px;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;opacity:.75}
+.ftr-legal{display:flex;flex-wrap:wrap;gap:4px 20px}
 .nf{text-align:center;padding:100px 20px}
 .nf b{font-size:90px;color:var(--p);line-height:1;display:block}
 

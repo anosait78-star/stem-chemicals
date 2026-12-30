@@ -76,6 +76,18 @@ export default async function ContactPage({ params }: Props) {
               <b>{s.hours}</b>
             </Item>
           )}
+          {s.taxNumber && (
+            <Item icon="file" label={t('tax_l')}>
+              <b className="ltr">{s.taxNumber}</b>
+            </Item>
+          )}
+          {s.commercialRegister && (
+            <Item icon="shield" label={t('register_l')}>
+              <b>
+                <bdi>{s.commercialRegister}</bdi>
+              </b>
+            </Item>
+          )}
             </div>
             {place && <FactoryMap name={site('name')} address={s.address} {...place} />}
           </div>

@@ -140,6 +140,8 @@ export function ProductCard({ product }: { product: ProductSummary }) {
         </div>
         <p>{product.description}</p>
         <div className="tags">
+          {/* The labelled box shows it when there is no picture */}
+          {product.image && <span className="badge b-p ltr">{product.grade}</span>}
           {product.methods.map((method) => (
             <span key={method} className="badge">
               {optionLabel(methods, method, locale)}

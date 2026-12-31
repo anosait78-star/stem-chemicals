@@ -77,6 +77,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
             <div className="pd-info">
               <div className="tags">
+                {photo(product.image, 'large') && <span className="badge b-p ltr">{product.grade}</span>}
                 <span className="badge b-p">{optionLabel(forms, product.form, locale)}</span>
                 {product.methods.map((m) => (
                   <span className="badge" key={m}>

@@ -54,8 +54,8 @@ for (const locale of ['ar', 'en']) {
       }
     }
     expect(problems).toEqual([])
-    // 11 pages, 16 products, 9 crops, 8 deficiencies, 3 posts
-    expect(seen.size).toBeGreaterThanOrEqual(47)
+    // 11 pages, 16 products, 9 crops, 8 deficiencies, 10 guides
+    expect(seen.size).toBeGreaterThanOrEqual(54)
   })
 }
 

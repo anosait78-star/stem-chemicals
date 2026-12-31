@@ -17,16 +17,12 @@
     "hotline": "19000",
     "email": "info@stem-chemicals.example",
     "address": {
-      "ar": "المنطقة الصناعية الثالثة، مدينة العاشر من رمضان، الشرقية، مصر",
-      "en": "Industrial Zone 3, 10th of Ramadan City, Sharqia, Egypt"
+      "ar": "أسيوط - مصر",
+      "en": "Assiut - Egypt"
     },
     "hours": {
       "ar": "السبت – الخميس: 8 الصبح – 5 العصر",
       "en": "Sat – Thu: 8:00 AM – 5:00 PM"
-    },
-    "factory": {
-      "lat": 30.295,
-      "lng": 31.747
     },
     "stats": {
       "years": 25,
@@ -2646,44 +2642,6 @@
       "lng": 33.622
     }
   ],
-  "NEWS": [
-    {
-      "date": "2026-11-20",
-      "icon": "factory",
-      "title": {
-        "ar": "افتتاح خط إنتاج الأسمدة السائلة الجديد",
-        "en": "New liquid fertilizer line opens"
-      },
-      "text": {
-        "ar": "خط جديد بطاقة 30 ألف لتر في اليوم لإنتاج العناصر الصغرى المخلبية والكالسيوم بورون.",
-        "en": "A new 30,000 L/day line for chelated micronutrients and calcium-boron."
-      }
-    },
-    {
-      "date": "2026-10-05",
-      "icon": "sprout",
-      "title": {
-        "ar": "ندوة إرشادية لمزارعي المنيا عن تسميد القمح",
-        "en": "Wheat fertilization workshop for Minya farmers"
-      },
-      "text": {
-        "ar": "مهندسينا الزراعيين قابلوا أكتر من 300 مزارع وشرحوا برنامج التسميد الصح للموسم الجديد.",
-        "en": "Our agronomists met 300+ farmers to explain the right program for the new season."
-      }
-    },
-    {
-      "date": "2026-09-12",
-      "icon": "award",
-      "title": {
-        "ar": "تجديد شهادات الأيزو للسنة السادسة على التوالي",
-        "en": "ISO certificates renewed for the 6th year"
-      },
-      "text": {
-        "ar": "نجحنا في مراجعة شهادات ISO 9001 و14001 و45001 من غير أي ملاحظات جوهرية.",
-        "en": "We passed the ISO 9001, 14001 and 45001 audits with no major findings."
-      }
-    }
-  ],
   "CERTS": [
     {
       "num": "9001",
@@ -2831,8 +2789,8 @@
       "en": "From a small plant to one of Egypt’s leading fertilizer makers"
     },
     "story_p1": {
-      "ar": "بدأنا سنة 2001 بخط إنتاج واحد في العاشر من رمضان، وكان هدفنا بسيط: سماد مصري بجودة مستورد وبسعر يناسب الفلاح.",
-      "en": "We started in 2001 with a single line in 10th of Ramadan City, with a simple goal: Egyptian fertilizer with imported quality at a farmer-friendly price."
+      "ar": "بدأنا سنة 2001 بخط إنتاج واحد، وكان هدفنا بسيط: سماد مصري بجودة مستورد وبسعر يناسب الفلاح.",
+      "en": "We started in 2001 with a single line and a simple goal: Egyptian fertilizer with imported quality at a farmer-friendly price."
     },
     "story_p2": {
       "ar": "النهارده عندنا 4 خطوط إنتاج، ومعمل تحاليل معتمد، وشبكة موزعين بتغطي أغلب محافظات مصر، وفريق مهندسين زراعيين بيلفّوا على الغيطان علشان يسمعوا من المزارع نفسه.",

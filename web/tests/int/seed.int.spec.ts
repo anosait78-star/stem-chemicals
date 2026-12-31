@@ -18,7 +18,7 @@ beforeAll(async () => {
 })
 
 it('adds everything from the prototype', () => {
-  expect(first).toMatchObject({ products: 16, crops: 9, deficiencies: 8, distributors: 15, posts: 13, certificates: 3 })
+  expect(first).toMatchObject({ products: 16, crops: 9, deficiencies: 8, distributors: 15, posts: 10, certificates: 3 })
 })
 
 it('keeps both languages, including inside lists', async () => {

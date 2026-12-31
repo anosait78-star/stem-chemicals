@@ -53,6 +53,29 @@ export async function showcase(payload: Payload) {
     count('pictures')
   }
 
+  // The prototype's news was invented. The team's own news is never marked as demo.
+  const { docs: invented } = await payload.delete({
+    collection: 'posts',
+    where: { and: [{ kind: { equals: 'news' } }, { demo: { equals: true } }] },
+  })
+  if (invented.length) done['invented news removed'] = invented.length
+
+  // The factory is in Assiut, not where the prototype put it. The map stays hidden until its exact place is set.
+  for (const locale of locales) {
+    const { address, about } = await payload.findGlobal({ slug: 'site-settings', locale, depth: 0 })
+    if (!/العاشر من رمضان|10th of Ramadan/.test(address)) continue
+    const { CONFIG, ABOUT } = prototype
+    const story = about?.story?.map((row) =>
+      /العاشر من رمضان|10th of Ramadan/.test(row.text) ? { ...row, text: ABOUT.story_p1[locale] } : row,
+    )
+    await payload.updateGlobal({
+      slug: 'site-settings',
+      locale,
+      data: { address: CONFIG.address[locale], location: { lat: null, lng: null }, about: { ...about, story } },
+    })
+    count('address')
+  }
+
   // Wheat and potato: one set of numbers on the crop page, the product page and in the guide
   for (const slug of ['wheat', 'potato']) {
     const program = prototype.CROPS.find((c) => c.id === slug)!.schedule as Record<string, { ar: string; en: string; p: string[] }>

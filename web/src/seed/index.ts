@@ -33,14 +33,6 @@ function withRowIds(value: unknown, saved: unknown): unknown {
 
 const lines = ({ ar, en }: { ar: string[]; en: string[] }) => ar.map((text, i) => ({ text: { ar: text, en: en[i] } }))
 
-const richText = (text: string, direction: 'ltr' | 'rtl') => {
-  const block = { direction, format: '', indent: 0, version: 1 }
-  const leaf = { type: 'text', text, detail: 0, format: 0, mode: 'normal', style: '', version: 1 }
-  return {
-    root: { ...block, type: 'root', children: [{ ...block, type: 'paragraph', textFormat: 0, children: [leaf] }] },
-  }
-}
-
 const deficiencyPages: Record<keyof typeof prototype.DEFICIENCY, { slug: string; title: Text }> = {
   N: { slug: 'nitrogen', title: { ar: 'نقص النيتروجين', en: 'Nitrogen deficiency' } },
   P: { slug: 'phosphorus', title: { ar: 'نقص الفوسفور', en: 'Phosphorus deficiency' } },
@@ -52,7 +44,6 @@ const deficiencyPages: Record<keyof typeof prototype.DEFICIENCY, { slug: string;
   Mg: { slug: 'magnesium', title: { ar: 'نقص الماغنسيوم', en: 'Magnesium deficiency' } },
 }
 
-const newsSlugs = ['liquid-fertilizer-line', 'minya-wheat-workshop', 'iso-renewal']
 
 /**
  * Loads the prototype content. Safe to run again: it only adds what is missing and never
@@ -182,18 +173,6 @@ export async function seed(payload: Payload) {
     )
   }
 
-  for (const [i, n] of prototype.NEWS.entries()) {
-    await add('posts', bySlug(newsSlugs[i]), {
-      ...published,
-      slug: newsSlugs[i],
-      kind: 'news',
-      publishedAt: new Date(n.date).toISOString(),
-      title: n.title,
-      excerpt: n.text,
-      content: { ar: richText(n.text.ar, 'rtl'), en: richText(n.text.en, 'ltr') },
-    })
-  }
-
   // Never published from here: an agronomist reviews them, then an admin publishes
   for (const { slug, title, excerpt, reviewNotes, ...related } of articles) {
     await add('posts', bySlug(slug), {
@@ -229,7 +208,6 @@ export async function seed(payload: Payload) {
       email: CONFIG.email,
       address: CONFIG.address,
       hours: CONFIG.hours,
-      location: CONFIG.factory,
       stats: {
         founded: CONFIG.founded,
         years: CONFIG.stats.years,

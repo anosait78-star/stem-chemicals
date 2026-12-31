@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { Icon } from '@/components/Icon'
-import { CropChip, PageHead, Picture, ProductCard, ReviewNote, SectionHead } from '@/components/ui'
+import { CropChip, PageHead, Picture, ProductCard, SectionHead } from '@/components/ui'
 import { whatsappLink } from '@/lib/format'
 import { pageMetadata } from '@/lib/seo'
 import {
@@ -92,7 +92,6 @@ export default async function DeficiencyPage({ params }: Props) {
               </div>
             </div>
           )}
-          {!deficiency.reviewed && <ReviewNote />}
         </div>
       </section>
       {treatment.length > 0 && (

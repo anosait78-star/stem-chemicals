@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
 import { Arrow, Icon } from '@/components/Icon'
-import { NutrientChip, PageHead, ReviewNote, vars } from '@/components/ui'
+import { NutrientChip, PageHead, vars } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { pageMetadata } from '@/lib/seo'
 import { getCrops, pageLocale } from '@/lib/site'
@@ -59,7 +59,6 @@ export default async function CropsPage({ params }: Props) {
               <Icon name="alert" /> {t('all_deficiencies')}
             </Link>
           </div>
-          {crops.some((crop) => !crop.reviewed) && <ReviewNote />}
         </div>
       </section>
     </>

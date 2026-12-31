@@ -221,13 +221,3 @@ export function DistributorBand({ governorates }: { governorates: number }) {
     </section>
   )
 }
-
-export function ReviewNote() {
-  const t = useTranslations('ui')
-  return (
-    <div className="note" role="note">
-      <Icon name="alert" />
-      <span>{t('review_note')}</span>
-    </div>
-  )
-}

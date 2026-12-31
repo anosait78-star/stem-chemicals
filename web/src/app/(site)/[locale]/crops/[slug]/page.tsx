@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { Arrow, Icon } from '@/components/Icon'
-import { PageHead, ProductCard, ReviewNote, SectionHead, vars } from '@/components/ui'
+import { PageHead, ProductCard, SectionHead, vars } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { ELEMENTS } from '@/lib/elements'
 import { optionLabel, stages } from '@/lib/options'
@@ -155,7 +155,6 @@ export default async function CropPage({ params }: Props) {
               <Icon name="filter" /> {t('crop_products')}
             </Link>
           </div>
-          {!crop.reviewed && <ReviewNote />}
         </div>
       </section>
       {recommended.length > 0 && (

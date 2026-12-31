@@ -63,8 +63,8 @@ export const reviewedField: CheckboxField = {
   admin: {
     position: 'sidebar',
     description: l(
-      'طول ما هي مش متعلّمة، الصفحة بيظهر فيها تنبيه إن المحتوى مبدئي.',
-      'Until this is ticked, the page shows a notice that the content is preliminary.',
+      'علّمها بعد ما المهندس يراجع الصفحة. دي ليكم جوه اللوحة بس، والزوار مش بيشوفوها.',
+      'Tick it after an agronomist checks the page. It is for your team only. Visitors never see it.',
     ),
   },
 }

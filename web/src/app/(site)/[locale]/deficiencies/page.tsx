@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 
 import { Arrow } from '@/components/Icon'
-import { PageHead, ReviewNote, vars } from '@/components/ui'
+import { PageHead, vars } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { ELEMENTS } from '@/lib/elements'
 import { pageMetadata } from '@/lib/seo'
@@ -44,7 +44,6 @@ export default async function DeficienciesPage({ params }: Props) {
             </Link>
           ))}
         </div>
-        <div className="wrap">{deficiencies.some((d) => !d.reviewed) && <ReviewNote />}</div>
       </section>
     </>
   )

@@ -32,6 +32,25 @@ services() {
   done
 }
 
+# Two of Ubuntu's own groups were lost from /etc/group (blank lines in their place) but are still in /etc/gshadow, so
+# systemd could not be set up. They come back with their usual numbers and no members: nobody gains any rights.
+repair_groups() {
+  local file=$1 name id
+  for name in sudo:27 root:0; do
+    id=${name#*:} name=${name%:*}
+    grep -q "^$name:" "$file" && continue
+    if awk -F: -v id="$id" '$3 == id { found = 1 } END { exit !found }' "$file"; then
+      echo "group number $id is used by another group"
+      return 1
+    fi
+    echo "bringing back the group $name"
+    { echo "$name:x:$id:" && sed '/^$/d' "$file"; } > "$file.new" || return 1
+    # Everything that was there, and one line more
+    [ "$(wc -l < "$file.new")" = "$(($(grep -c . "$file") + 1))" ] || return 1
+    chown --reference="$file" "$file.new" && chmod --reference="$file" "$file.new" && mv "$file.new" "$file" || return 1
+  done
+}
+
 say "1/5 Saving the databases and settings first"
 umask 077
 SAVED=/root/before-updates-$(date +%Y%m%d-%H%M%S)
@@ -45,6 +64,8 @@ before=$(services)
 say "2/5 Repairing the update that got stuck"
 echo "--- what it said before"
 zgrep -hE -A3 'dpkg: error processing package systemd |Setting up systemd \(' /var/log/apt/term.log* 2>/dev/null | tail -20
+repair_groups /etc/group || stop "the group file could not be repaired"
+grpck -r
 apt update || stop "the update lists could not be fetched"
 dpkg --configure -a
 apt -f install

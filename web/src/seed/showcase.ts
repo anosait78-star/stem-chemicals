@@ -11,8 +11,22 @@ const locales = ['ar', 'en'] as const
 /** Nobody had edited the seeded content before this date. Anything changed later belongs to the team. */
 const UNTOUCHED_BEFORE = '2026-12-20'
 
+/** What each guide's picture shows, for screen readers and image search */
+const articlePictures: Record<string, { ar: string; en: string }> = {
+  'wheat-fertilization': { ar: 'مزارع بينثر السماد بإيده في غيط قمح أخضر', en: 'A farmer spreading fertilizer by hand in a green wheat field' },
+  'potato-fertilization': { ar: 'درنات بطاطس سليمة طالعة من الأرض مع جذورها', en: 'Healthy potatoes being lifted from the soil with their roots' },
+  'citrus-yellow-leaves': { ar: 'أوراق برتقال صفرا وعروقها خضرا جنب ورقة سليمة', en: 'Yellow orange tree leaves with green veins beside a healthy leaf' },
+  'corn-zinc-deficiency': { ar: 'نبات ذرة صغير على أوراقه خطوط صفرا فاتحة', en: 'A young corn plant with pale yellow stripes on its leaves' },
+  'how-to-read-fertilizer-bag': { ar: 'مهندس زراعي ومزارع جنب شكاير سماد في مخزن', en: 'An agricultural engineer and a farmer beside fertilizer bags in a store' },
+  'tomato-blossom-end-rot': { ar: 'ثمرة طماطم عليها بقعة بني غامق في طرفها، جنب ثمار سليمة', en: 'A tomato with a dark brown patch on its end beside healthy fruit' },
+  'mixing-fertilizers-drip': { ar: 'برطمان مية صافية جنب برطمان معكّر فيه راسب أبيض', en: 'A jar of clear water beside a cloudy jar with white sediment' },
+  'soil-sample-guide': { ar: 'مهندس بياخد عينة تربة بالبريمة من أرض محروثة', en: 'An engineer taking a soil sample from a plowed field with an auger' },
+  'saline-soil-fertilization': { ar: 'قشرة ملح بيضا على أرض مشققة وبعدها زرع أخضر سليم', en: 'White salt crust on cracked soil with healthy green rows behind it' },
+  'fertilizer-storage': { ar: 'مخزن سماد نضيف والشكاير مرصوصة على طبالي خشب', en: 'A clean fertilizer store with bags stacked on wooden pallets' },
+}
+
 /**
- * Fills the site so it can be judged as visitors will see it: temporary product pictures, the guides, and the
+ * Fills the site so it can be judged as visitors will see it: temporary product pictures, the guides with their pictures, and the
  * wheat and potato rates that now follow the guides' sources. Safe to run again: it never replaces a picture,
  * and never changes text that somebody edited.
  */
@@ -117,6 +131,16 @@ export async function showcase(payload: Payload) {
       data: { _status: 'published', publishedAt: new Date(Date.now() - i * 60_000).toISOString() },
     })
     count('guides published')
+  }
+
+  for (const [slug, alt] of Object.entries(articlePictures)) {
+    const post = await bySlug('posts', slug)
+    if (!post || post._status !== 'published' || ('image' in post && post.image)) continue
+    const filePath = fileURLToPath(new URL(`./images/articles/${slug}.webp`, import.meta.url))
+    const media = await payload.create({ collection: 'media', locale: 'ar', filePath, data: { alt: alt.ar } })
+    await payload.update({ collection: 'media', id: media.id, locale: 'en', data: { alt: alt.en } })
+    await payload.update({ collection: 'posts', id: post.id, data: { image: media.id } })
+    count('guide pictures')
   }
   return done
 }

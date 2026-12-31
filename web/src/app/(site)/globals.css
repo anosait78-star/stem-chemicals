@@ -72,6 +72,12 @@ body.locked {
   border-radius: 0;
 }
 
+/* The picture at the top of an article */
+.prose.news .photo {
+  margin-bottom: 28px;
+  border-radius: 18px;
+}
+
 .pc-top .photo {
   aspect-ratio: 16/10;
 }

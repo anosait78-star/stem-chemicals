@@ -37,4 +37,12 @@ Copy the new code over, then `./deploy.sh`. The same after any change in `shared
    `REDIRECT_DOMAINS`, so old links lead to the same page on the new one.
 3. `./build.sh`, then `sudo ./setup-root.sh`, then `SKIP_BUILD=true ./deploy.sh`.
 
-Nightly and off-server backups are not set up here. Do that before any real data goes in.
+A backup is also made every night by the server user's own schedule (`crontab -l`), and stays 14 days:
+
+```
+17 3 * * * $HOME/stem-chemicals/code/deploy/shared-server/backup.sh > $HOME/stem-chemicals/backups/last-night.log 2>&1
+```
+
+These copies are on this same server. A copy somewhere else is not set up. Do that before any real data goes in.
+
+`./add-content.sh` adds the temporary product pictures and the guides. It is safe to run again.

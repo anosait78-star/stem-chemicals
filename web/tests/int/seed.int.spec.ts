@@ -18,7 +18,7 @@ beforeAll(async () => {
 })
 
 it('adds everything from the prototype', () => {
-  expect(first).toMatchObject({ products: 12, crops: 9, deficiencies: 8, distributors: 15, posts: 8, certificates: 3 })
+  expect(first).toMatchObject({ products: 16, crops: 9, deficiencies: 8, distributors: 15, posts: 13, certificates: 3 })
 })
 
 it('keeps both languages, including inside lists', async () => {
@@ -56,7 +56,7 @@ it('adds the guides as drafts that visitors cannot see, with working links', asy
 
   for (const locale of ['ar', 'en'] as const) {
     const { docs } = await payload.find({ collection: 'posts', where, draft: true, locale, fallbackLocale: false, depth: 0 })
-    expect(docs).toHaveLength(5)
+    expect(docs).toHaveLength(10)
     for (const post of docs) {
       expect(post._status).toBe('draft')
       expect(post.reviewNotes).toBeTruthy()
@@ -70,9 +70,10 @@ it('adds the guides as drafts that visitors cannot see, with working links', asy
         expect(language).toBe(locale)
         if (!slug) continue
         const { totalDocs } = await payload.count({
-          collection: section as 'products' | 'crops' | 'deficiencies',
+          collection: (section === 'news' ? 'posts' : section) as 'products' | 'crops' | 'deficiencies' | 'posts',
           where: { slug: { equals: slug } },
-          overrideAccess: false,
+          // Guides link to each other, and they are all still drafts here
+          overrideAccess: section === 'news',
         })
         expect(totalDocs, link).toBe(1)
       }

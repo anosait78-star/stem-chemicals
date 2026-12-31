@@ -24,8 +24,8 @@ test('every page in the sitemap is complete and unique for search engines', asyn
   test.setTimeout(400_000)
   const xml = await (await request.get(`${base}/sitemap.xml`)).text()
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
-  // 11 pages, 12 products, 9 crops, 8 deficiencies, 3 posts, 15 governorates, in two languages
-  expect(urls.length).toBeGreaterThanOrEqual(116)
+  // 11 pages, 16 products, 9 crops, 8 deficiencies, 3 posts, 15 governorates, in two languages
+  expect(urls.length).toBeGreaterThanOrEqual(124)
   expect(new Set(urls).size).toBe(urls.length)
 
   const problems: string[] = []

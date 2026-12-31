@@ -54,8 +54,8 @@ for (const locale of ['ar', 'en']) {
       }
     }
     expect(problems).toEqual([])
-    // 11 pages, 12 products, 9 crops, 8 deficiencies, 3 posts
-    expect(seen.size).toBeGreaterThanOrEqual(43)
+    // 11 pages, 16 products, 9 crops, 8 deficiencies, 3 posts
+    expect(seen.size).toBeGreaterThanOrEqual(47)
   })
 }
 
@@ -80,22 +80,22 @@ test('product finder filters, searches, and keeps the filters in the address', a
   const cards = page.locator('.results .pcard')
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(`${base}/ar/products`)
-  await expect(cards).toHaveCount(12)
+  await expect(cards).toHaveCount(16)
   await page.getByText('بوتاسيوم', { exact: true }).click()
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(5)
   await page.getByText('سائل', { exact: true }).first().click()
   await expect(page.getByText('مفيش منتجات مطابقة')).toBeVisible()
   await expect(page).toHaveURL(/element=K&form=liquid/)
   await page.reload()
   await expect(page.getByText('مفيش منتجات مطابقة')).toBeVisible()
   await page.locator('.f-head .link').click()
-  await expect(cards).toHaveCount(12)
+  await expect(cards).toHaveCount(16)
   // Typed the way people type: hamza and ta marbuta should not matter
   await page.getByRole('searchbox').fill('يوريا')
-  await expect(cards).toHaveCount(1)
+  await expect(cards).toHaveCount(2)
   await page.goto(`${base}/ar/products?crop=wheat`)
   await expect(page.locator('select')).toHaveValue('wheat')
-  await expect(cards).toHaveCount(8)
+  await expect(cards).toHaveCount(9)
 })
 
 test('phone: menu and filter sheet open, close, and lead to pages', async ({ page }) => {

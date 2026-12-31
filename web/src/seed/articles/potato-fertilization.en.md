@@ -2,24 +2,26 @@ Potatoes need different nutrients at each stage: phosphorus for roots at the sta
 
 ## In short
 
-- **Before planting:** 300 kg superphosphate and 100 kg ammonium sulfate.
-- **First 40 days:** phosphorus and nitrogen through drip irrigation.
+- **Before planting:** 400 kg superphosphate, 100 kg ammonium sulfate and 50 kg potassium sulfate, with 20 cubic meters of organic manure.
+- **Canopy growth:** nitrogen and phosphorus through drip, in small doses.
 - **Tuber initiation:** cut back nitrogen and start potassium.
-- **Bulking:** 100–150 kg potassium sulfate in split doses.
+- **Bulking:** potassium in split doses.
+
+The pre-planting rates come from the Egyptian Ministry of Agriculture program for drip-irrigated potatoes.
 
 ## 1. Land preparation
 
-Add [superphosphate](/products/ssp-15) and [ammonium sulfate](/products/as-21) and mix them into the soil before planting.
+Add the manure, [superphosphate](/products/ssp-15), [ammonium sulfate](/products/as-21) and [potassium sulfate](/products/sop-50), and mix them into the soil before planting.
 
 ## 2. Canopy growth
 
-Through the drip system, use [MAP](/products/map-12-61) at 3–5 kg per feddan twice a week. Then move to [balanced NPK](/products/npk-20) at 3–4 kg, 3 times a week. Do not give both at the full rate in the same week.
+Through the drip system, start with [MAP](/products/map-12-61) for roots, then move to [balanced NPK](/products/npk-20). Small doses through the week are better than one large dose. Plant age and the soil test decide the amount.
 
 ## 3. Tuber initiation
 
-This is the most important stage. Too much nitrogen now keeps the plant growing leaves and delays tuber formation and maturity. Keep irrigation even, and start [potassium nitrate](/products/kno3) at 3–5 kg per feddan through the drip system.
+This is the most important stage. Too much nitrogen now keeps the plant growing leaves and delays tuber formation and maturity. Keep irrigation even, and start [potassium nitrate](/products/kno3) through the drip system.
 
-Spray [calcium boron](/products/cab-liquid) at 2–3 ml per liter. Do not mix calcium with phosphate or sulfate fertilizers in the same tank. They form solids that block drippers and nozzles.
+Spray [calcium boron](/products/cab-liquid) at the rate on the pack. Do not mix calcium with phosphate or sulfate fertilizers in the same tank. They form solids that block drippers and nozzles.
 
 ## 4. Bulking
 

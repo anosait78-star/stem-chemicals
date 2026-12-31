@@ -24,7 +24,7 @@ Herbicides and some diseases can cause similar stripes. A plant analysis confirm
 
 ## What to do now
 
-Spray [zinc chelate](/products/zinc-15) as soon as symptoms appear, at 0.5–1 g per liter of water. Spray early in the morning or late in the day, not in the heat. Watch the new leaves: if they come out green, it is working.
+Spray [zinc chelate](/products/zinc-15) as soon as symptoms appear, at the rate on the pack. Spray early in the morning or late in the day, not in the heat. Watch the new leaves: if they come out green, it is working.
 
 Spraying brings the color back, but it cannot recover everything that was lost if you start late.
 

@@ -87,12 +87,12 @@
       "usage": {
         "ar": [
           "تتنثر حوالين النباتات قبل الري على طول.",
-          "القمح والذرة: 75 – 100 كجم للفدان على دفعتين.",
+          "القمح: حوالي 150 كجم للفدان على 3 دفعات.",
           "ما تتحطش على ورق مبلول علشان ما يتحرقش."
         ],
         "en": [
           "Broadcast around plants right before irrigation.",
-          "Wheat & corn: 75–100 kg/feddan in two doses.",
+          "Wheat: about 150 kg/feddan in three doses.",
           "Do not apply on wet leaves to avoid burning."
         ]
       },
@@ -321,11 +321,11 @@
       "usage": {
         "ar": [
           "يتحط مع تجهيز الأرض قبل الزراعة ويتقلّب في التربة.",
-          "القمح: 150 كجم للفدان. البطاطس: 300 كجم للفدان."
+          "القمح: 150 – 200 كجم للفدان. البطاطس: 400 كجم للفدان."
         ],
         "en": [
           "Apply at land preparation and mix into the soil.",
-          "Wheat: 150 kg/feddan. Potato: 300 kg/feddan."
+          "Wheat: 150–200 kg/feddan. Potato: 400 kg/feddan."
         ]
       },
       "features": {
@@ -985,6 +985,313 @@
         "kids",
         "away"
       ]
+    },
+    {
+      "id": "calcium-nitrate",
+      "featured": false,
+      "color": "#0277BD",
+      "grade": "15.5-0-0 +19Ca",
+      "name": {
+        "ar": "نترات كالسيوم ستيم",
+        "en": "STEM Calcium Nitrate"
+      },
+      "nutrients": [
+        [
+          "N",
+          15.5
+        ],
+        [
+          "Ca",
+          19
+        ]
+      ],
+      "elements": [
+        "N"
+      ],
+      "methods": [
+        "drip",
+        "foliar"
+      ],
+      "form": "granular",
+      "stages": [
+        "growth",
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "citrus",
+        "grapes"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "كالسيوم ونيتروجين نتراتي بيدوبوا بالكامل. بيقوّي جدار الثمرة وبيقلل عفن الطرف الزهري مع الري المنتظم.",
+        "en": "Calcium and nitrate nitrogen that dissolve fully. Strengthens fruit walls and helps reduce blossom-end rot alongside even irrigation."
+      },
+      "usage": {
+        "ar": [
+          "في تانك لوحده. ما يتخلطش مع الفوسفات أو السلفات.",
+          "الكمية حسب تحليل التربة ومرحلة المحصول. اسأل مهندسينا."
+        ],
+        "en": [
+          "Use its own tank. Never mix with phosphate or sulfate.",
+          "The amount depends on your soil test and crop stage. Ask our agronomists."
+        ]
+      },
+      "features": {
+        "ar": [
+          "كالسيوم 19% سهل الامتصاص",
+          "نيتروجين نتراتي سريع",
+          "بيدوب بالكامل"
+        ],
+        "en": [
+          "19% readily available calcium",
+          "Fast nitrate nitrogen",
+          "Fully soluble"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids",
+        "away"
+      ]
+    },
+    {
+      "id": "magnesium-sulfate",
+      "featured": false,
+      "color": "#00838F",
+      "grade": "Mg 9.8% +13S",
+      "name": {
+        "ar": "سلفات ماغنسيوم ستيم",
+        "en": "STEM Magnesium Sulfate"
+      },
+      "nutrients": [
+        [
+          "Mg",
+          9.8
+        ],
+        [
+          "S",
+          13
+        ]
+      ],
+      "elements": [
+        "micro"
+      ],
+      "methods": [
+        "drip",
+        "foliar"
+      ],
+      "form": "powder",
+      "stages": [
+        "growth",
+        "flowering"
+      ],
+      "crops": [
+        "citrus",
+        "tomato",
+        "potato",
+        "grapes",
+        "corn",
+        "cotton"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "ماغنسيوم وكبريت لعلاج اصفرار الورق القديم وتقوية التمثيل الضوئي.",
+        "en": "Magnesium and sulfur to correct yellowing on older leaves and support photosynthesis."
+      },
+      "usage": {
+        "ar": [
+          "رش أو مع التنقيط. ما يتخلطش مع نترات الكالسيوم.",
+          "الكمية حسب تحليل التربة ومرحلة المحصول. اسأل مهندسينا."
+        ],
+        "en": [
+          "Foliar or through drip. Never mix with calcium nitrate.",
+          "The amount depends on your soil test and crop stage. Ask our agronomists."
+        ]
+      },
+      "features": {
+        "ar": [
+          "بيعالج اصفرار الورق القديم",
+          "فيه 13% كبريت",
+          "بيدوب بسرعة"
+        ],
+        "en": [
+          "Corrects yellowing on older leaves",
+          "Contains 13% sulfur",
+          "Dissolves quickly"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids",
+        "away"
+      ]
+    },
+    {
+      "id": "urea-phosphate",
+      "featured": false,
+      "color": "#D84315",
+      "grade": "17-44-0",
+      "name": {
+        "ar": "يوريا فوسفات ستيم",
+        "en": "STEM Urea Phosphate"
+      },
+      "nutrients": [
+        [
+          "N",
+          17
+        ],
+        [
+          "P",
+          44
+        ]
+      ],
+      "elements": [
+        "N",
+        "P"
+      ],
+      "methods": [
+        "drip"
+      ],
+      "form": "powder",
+      "stages": [
+        "planting",
+        "growth"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "citrus",
+        "grapes",
+        "corn"
+      ],
+      "packaging": {
+        "ar": "شيكارة 25 كجم",
+        "en": "25 kg bag"
+      },
+      "desc": {
+        "ar": "فوسفور ونيتروجين بتأثير حامضي. مناسب للأراضي الجيرية وبيساعد على نضافة النقاطات.",
+        "en": "Phosphorus and nitrogen with an acidic effect. Suits calcareous soils and helps keep drippers clean."
+      },
+      "usage": {
+        "ar": [
+          "مع التنقيط. ما يتخلطش مع أسمدة الكالسيوم.",
+          "الكمية حسب تحليل التربة ومرحلة المحصول. اسأل مهندسينا."
+        ],
+        "en": [
+          "Through drip. Never mix with calcium fertilizers.",
+          "The amount depends on your soil test and crop stage. Ask our agronomists."
+        ]
+      },
+      "features": {
+        "ar": [
+          "فوسفور 44% بيدوب بالكامل",
+          "بيقلل pH مية الري",
+          "مناسب للأراضي الجيرية"
+        ],
+        "en": [
+          "44% fully soluble phosphorus",
+          "Lowers irrigation water pH",
+          "Suits calcareous soils"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "kids",
+        "away"
+      ]
+    },
+    {
+      "id": "npk-15",
+      "featured": false,
+      "color": "#33691E",
+      "grade": "15-15-15",
+      "name": {
+        "ar": "ستيم NPK محبب متوازن",
+        "en": "STEM Granular NPK"
+      },
+      "nutrients": [
+        [
+          "N",
+          15
+        ],
+        [
+          "P",
+          15
+        ],
+        [
+          "K",
+          15
+        ]
+      ],
+      "elements": [
+        "N",
+        "P",
+        "K"
+      ],
+      "methods": [
+        "soil"
+      ],
+      "form": "granular",
+      "stages": [
+        "planting",
+        "growth"
+      ],
+      "crops": [
+        "wheat",
+        "corn",
+        "rice",
+        "cotton",
+        "potato",
+        "sugarbeet"
+      ],
+      "packaging": {
+        "ar": "شيكارة 50 كجم",
+        "en": "50 kg bag"
+      },
+      "desc": {
+        "ar": "التلات عناصر الأساسية في حبيبة واحدة. بيتوزّع بالتساوي مع تجهيز الأرض.",
+        "en": "All three main nutrients in one granule, for even spreading at land preparation."
+      },
+      "usage": {
+        "ar": [
+          "يتنثر مع تجهيز الأرض ويتقلّب في التربة.",
+          "الكمية حسب تحليل التربة ومرحلة المحصول. اسأل مهندسينا."
+        ],
+        "en": [
+          "Broadcast at land preparation and mix into the soil.",
+          "The amount depends on your soil test and crop stage. Ask our agronomists."
+        ]
+      },
+      "features": {
+        "ar": [
+          "التلات عناصر في كل حبيبة",
+          "توزيع متساوي في الأرض",
+          "حبيبات ما بتتكتلش"
+        ],
+        "en": [
+          "All three nutrients in every granule",
+          "Even distribution in the field",
+          "Granules that do not cake"
+        ]
+      },
+      "storage": [
+        "dry",
+        "sun",
+        "stack",
+        "kids"
+      ]
     }
   ],
   "CROPS": [
@@ -1030,16 +1337,17 @@
       },
       "schedule": {
         "planting": {
-          "ar": "مع تجهيز الأرض: 150 كجم سوبر فوسفات للفدان + 50 كجم سلفات نشادر.",
-          "en": "At land prep: 150 kg superphosphate + 50 kg ammonium sulfate per feddan.",
+          "ar": "مع تجهيز الأرض: 150 – 200 كجم سوبر فوسفات و25 كجم سلفات بوتاسيوم للفدان، وأول دفعة يوريا (30 كجم) قبل رية الزراعة.",
+          "en": "At land prep: 150–200 kg superphosphate and 25 kg potassium sulfate per feddan, plus the first urea dose (30 kg) before the planting irrigation.",
           "p": [
             "ssp-15",
-            "as-21"
+            "sop-50",
+            "urea-46"
           ]
         },
         "growth": {
-          "ar": "يوريا 100 كجم للفدان على دفعتين: مع رية المحاياة والرية التانية. رش زنك لو الورق صفّر.",
-          "en": "Urea 100 kg/feddan in two doses at the 1st and 2nd irrigations. Spray zinc if leaves yellow.",
+          "ar": "يوريا 120 كجم للفدان على دفعتين متساويتين: مع رية المحاياة والرية اللي بعدها. رش زنك لو ظهر نقصه.",
+          "en": "Urea 120 kg/feddan in two equal doses, at the 1st irrigation and the next one. Spray zinc if a deficiency shows.",
           "p": [
             "urea-46",
             "zinc-15"
@@ -1387,11 +1695,12 @@
       },
       "schedule": {
         "planting": {
-          "ar": "سوبر فوسفات 300 كجم + سلفات نشادر 100 كجم مع التجهيز.",
-          "en": "Superphosphate 300 kg + ammonium sulfate 100 kg at land prep.",
+          "ar": "400 كجم سوبر فوسفات + 100 كجم سلفات نشادر + 50 كجم سلفات بوتاسيوم للفدان مع التجهيز.",
+          "en": "400 kg superphosphate + 100 kg ammonium sulfate + 50 kg potassium sulfate per feddan at land prep.",
           "p": [
             "ssp-15",
-            "as-21"
+            "as-21",
+            "sop-50"
           ]
         },
         "growth": {
@@ -1411,8 +1720,8 @@
           ]
         },
         "fruiting": {
-          "ar": "سلفات بوتاسيوم 100 – 150 كجم للفدان على دفعات.",
-          "en": "Potassium sulfate 100–150 kg/feddan in split doses.",
+          "ar": "بوتاسيوم على دفعات حسب تحليل التربة.",
+          "en": "Potassium in split doses, based on the soil test.",
           "p": [
             "sop-50",
             "npk-k"

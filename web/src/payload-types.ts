@@ -273,7 +273,7 @@ export interface Crop {
   icon: 'wheat' | 'corn' | 'rice' | 'cotton' | 'potato' | 'tomato' | 'citrus' | 'grape' | 'beet';
   color: string;
   /**
-   * Until this is ticked, the page shows a notice that the content is preliminary.
+   * Tick it after an agronomist checks the page. It is for your team only. Visitors never see it.
    */
   reviewed?: boolean | null;
   /**
@@ -332,7 +332,7 @@ export interface Deficiency {
    */
   order?: number | null;
   /**
-   * Until this is ticked, the page shows a notice that the content is preliminary.
+   * Tick it after an agronomist checks the page. It is for your team only. Visitors never see it.
    */
   reviewed?: boolean | null;
   /**

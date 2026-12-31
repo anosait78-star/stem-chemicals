@@ -46,3 +46,6 @@ A backup is also made every night by the server user's own schedule (`crontab -l
 These copies are on this same server. A copy somewhere else is not set up. Do that before any real data goes in.
 
 `./add-content.sh` adds the temporary product pictures and the guides. It is safe to run again.
+
+`sudo ./update-server.sh` installs Ubuntu's security updates on the whole server. It saves the databases and settings in
+`/root` first, never reboots by itself, and writes to `/var/log/server-security-updates.log`.
